@@ -20,16 +20,28 @@ Specifics of key parts of the project are described in the following sections.
 
 ## Capabilities
 
-TODO
-- editování - textové, v podobě mřížky
-- spouštění - prostě spuštění, krokování, krokování s časovačem
-- práce s programy - načítání a ukládání jako textové soubory
+The interpreter will be capable of the following key operations:
+
+- Befunge programs will be possible to edit from the main playfield grid view. Navigation through the playfield will be done via arrow or mouse controls.
+
+- Not only will written programs be possible to simply execute, but the editor will also provide a stepping option, going one instruction at a time manually, and stepping through on a timer instead of doing the whole execution at once.
+
+- Programs will be possible to save and load as text files with appropriate validation.
 
 ## GUI characteristics
 
-TODO
-- základní statické okno s podokny - playfield, zásobník, vstupy, výstupy, informace (režim, směr, pozice), další možnosti dostupné např přístupem do burger menu
-- cílem je rozlišitelnost režimů a přehlednost při krokování
+- The whole program will function as a window application with fixed size.
+
+- The graphical user interface will contain subviews for key elements of the interpreter. Those are:
+    - The playfield
+    - Stack
+    - Text inputs
+    - Text outputs
+    - Runtime information (such as current execution mode, program counter direction and position, etc.)
+
+- Other aspects will be available via a standard menu (burger menu or another typically used kind).
+
+- The graphical aspects of the user interface are purposefully left unspecified. Nontheless the ease of use of the resulting application must be ensured.
 
 ## Tools
 
@@ -37,8 +49,7 @@ TODO
 
 ## General remarks
 
-TODO
-- v opodstatnitelně nutných případech mohu zadání upravit pro zajištení jeho splnitelnosti
+The implementation description above may be adjusted within reasonable boundaries in clearly justified situations or extended.
 
 ## License
 
