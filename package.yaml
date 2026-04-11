@@ -1,14 +1,13 @@
 name:                afp-befunge
 version:             0.1.0.0
-github:              "githubuser/afp-befunge"
-license:             BSD-3-Clause
-author:              "Author name here"
-maintainer:          "example@example.com"
-copyright:           "2026 Author name here"
+github:              "jaburma1/afp-befunge"
+license:             MIT
+author:              "Martin Jabůrek"
+maintainer:          "jaburma1@fit.cvut.cz"
+copyright:           "2026 Martin Jabůrek"
 
 extra-source-files:
 - README.md
-- CHANGELOG.md
 
 # Metadata used when publishing your package
 # synopsis:            Short description of your package

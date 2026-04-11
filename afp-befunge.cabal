@@ -1,4 +1,4 @@
-cabal-version: 2.2
+cabal-version: 1.12
 
 -- This file has been generated from package.yaml by hpack version 0.38.1.
 --
@@ -7,28 +7,25 @@ cabal-version: 2.2
 name:           afp-befunge
 version:        0.1.0.0
 description:    Please see the README on GitHub at <https://github.com/githubuser/afp-befunge#readme>
-homepage:       https://github.com/githubuser/afp-befunge#readme
-bug-reports:    https://github.com/githubuser/afp-befunge/issues
-author:         Author name here
-maintainer:     example@example.com
-copyright:      2026 Author name here
-license:        BSD-3-Clause
+homepage:       https://github.com/jaburma1/afp-befunge#readme
+bug-reports:    https://github.com/jaburma1/afp-befunge/issues
+author:         Martin Jabůrek
+maintainer:     jaburma1@fit.cvut.cz
+copyright:      2026 Martin Jabůrek
+license:        MIT
 license-file:   LICENSE
 build-type:     Simple
 extra-source-files:
     README.md
-    CHANGELOG.md
 
 source-repository head
   type: git
-  location: https://github.com/githubuser/afp-befunge
+  location: https://github.com/jaburma1/afp-befunge
 
 library
   exposed-modules:
       Lib
   other-modules:
-      Paths_afp_befunge
-  autogen-modules:
       Paths_afp_befunge
   hs-source-dirs:
       src
@@ -40,8 +37,6 @@ library
 executable afp-befunge-exe
   main-is: Main.hs
   other-modules:
-      Paths_afp_befunge
-  autogen-modules:
       Paths_afp_befunge
   hs-source-dirs:
       app
@@ -55,8 +50,6 @@ test-suite afp-befunge-test
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   other-modules:
-      Paths_afp_befunge
-  autogen-modules:
       Paths_afp_befunge
   hs-source-dirs:
       test
