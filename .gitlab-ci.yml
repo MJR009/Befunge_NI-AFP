@@ -1,0 +1,18 @@
+image: haskell:latest
+
+variables:
+  STACK_ROOT: "${CI_PROJECT_DIR}/.stack"
+
+cache:
+  paths:
+    - .stack
+    - .stack-work
+    - target
+
+stages:
+  - test
+
+test:
+  stage: test
+  script:
+    - stack test

@@ -8,6 +8,18 @@ The ([Esolang wiki](https://esolangs.org/wiki/Befunge)) describes the Befunge pr
 
 The goal of this project is to implement an interactive GUI interpreter of the original <b>Befunge-93</b> esoteric programming language capable of not only running Befunge programs, but also providing other capabilities to customize the way programs can be edited and controlled.
 
+## Build and run
+
+# TODO
+
+## Usage
+
+# TODO
+
+## Documentation
+
+# TODO
+
 ## License
 
 Just like tasks assigned during the semester, this project is licensed under the MIT License (see [LICENSE](LICENSE)).
