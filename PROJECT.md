@@ -4,7 +4,8 @@ The implementation will adhere to the Befunge-93 language definition as it is de
 https://esolangs.org/wiki/Befunge
 
 Formal project requirements are described in the general assignment available at: <br>
-https://courses.fit.cvut.cz/NI-AFP/semester-project.html
+https://courses.fit.cvut.cz/NI-AFP/semester-project.html <br>
+These regard mainly the mandatory implementation of tests, documentation and correct separation of GUI and core logic.
 
 Specifics of key parts of the project are described in the following sections.
 
