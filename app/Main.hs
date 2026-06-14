@@ -4,11 +4,8 @@
 module Main (main) where
 
 import Control.Lens
-import Data.Maybe
-import Data.Text (Text)
-import Lib -- TODO
+-- import Lib -- TODO
 import Monomer
-import qualified Monomer.Lens as L
 import TextShow
 
 newtype AppModel = AppModel
@@ -27,7 +24,7 @@ buildUI ::
     WidgetEnv AppModel AppEvent ->
     AppModel ->
     WidgetNode AppModel AppEvent
-buildUI wenv model = widgetTree
+buildUI _ model = widgetTree
     where
         widgetTree =
             vstack
@@ -47,7 +44,7 @@ handleEvent ::
     AppModel ->
     AppEvent ->
     [AppEventResponse AppModel AppEvent]
-handleEvent wenv node model evt = case evt of
+handleEvent _ _ model evt = case evt of
     AppInit -> []
     AppIncrease -> [Model (model & clickCount +~ 1)]
 
