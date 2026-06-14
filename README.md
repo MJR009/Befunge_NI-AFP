@@ -11,6 +11,7 @@ The goal of this project is to implement an interactive GUI interpreter of the o
 ## Build and run
 
 # TODO
+# TODO describe DEPENDENCIES
 
 ## Usage
 

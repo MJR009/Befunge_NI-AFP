@@ -1,4 +1,4 @@
-image: ${CI_REGISTRY}/ni-afp/images/images/haskell:9.6.7
+image: haskell:9.10.3
 
 variables:
   STACK_ROOT: "${CI_PROJECT_DIR}/.stack"

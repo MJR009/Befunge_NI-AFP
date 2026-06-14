@@ -1,10 +1,11 @@
 # Assignment tasks
 
-The implementation will adhere to the Befunge-93 language definition as it is desribed by the Esolang wiki:<br>
+The implementation will adhere to the Befunge-93 language definition as it is desribed by the Esolang wiki: <br>
 https://esolangs.org/wiki/Befunge
 
 Formal project requirements are described in the general assignment available at: <br>
-https://courses.fit.cvut.cz/NI-AFP/semester-project.html <br>
+https://courses.fit.cvut.cz/NI-AFP/semester-project.html
+
 These regard mainly the mandatory implementation of tests, documentation and correct separation of GUI and core logic.
 
 Specifics of key parts of the project are described in the following sections.
@@ -36,7 +37,12 @@ The interpreter will be capable of the following key operations:
 
 ## Tools
 
-TODO
+The project is a GUI application. User interface is implemented via the Haskell `monomer` library: <br>
+https://hackage.haskell.org/package/monomer <br>
+https://github.com/fjvallarino/monomer
+
+Initially, this example application from the librarys author was used as a reference: <br>
+https://github.com/fjvallarino/monomer-starter
 
 ## General remarks
 

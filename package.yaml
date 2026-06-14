@@ -1,6 +1,6 @@
 name:                afp-befunge
 version:             0.1.0.0
-github:              "jaburma1/afp-befunge"
+github:              "jaburma1/ni-afp_befunge"
 license:             MIT
 author:              "Martin Jabůrek"
 maintainer:          "jaburma1@fit.cvut.cz"
@@ -20,6 +20,10 @@ description:         Please see the README on GitHub at <https://github.com/gith
 
 dependencies:
 - base >= 4.7 && < 5
+- monomer
+- lens
+- text
+- text-show
 
 ghc-options:
 - -Wall
