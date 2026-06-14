@@ -3,6 +3,11 @@ image: haskell:9.10.3
 variables:
   STACK_ROOT: "${CI_PROJECT_DIR}/.stack"
 
+# the following were installed also locally before running
+before_script:
+  - apt-get update -yq
+  - apt-get install -yq libsdl2-dev libglew-dev libgl1-mesa-dev pkg-config libfreetype6-dev
+
 cache:
   paths:
     - .stack

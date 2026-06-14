@@ -11,7 +11,7 @@ The goal of this project is to implement an interactive GUI interpreter of the o
 ## Build and run
 
 # TODO
-# TODO describe DEPENDENCIES
+# TODO describe DEPENDENCIES # they can be viewed in the `.gitlab-ci.yml` file
 
 ## Usage
 

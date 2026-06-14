@@ -65,6 +65,7 @@ test-suite afp-befunge-test
   build-depends:
       afp-befunge
     , base >=4.7 && <5
+    , hspec
     , lens
     , monomer
     , text

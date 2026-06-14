@@ -1,2 +1,10 @@
+import Test.Hspec
+
 main :: IO ()
-main = putStrLn "Test suite not yet implemented"
+main = hspec spec
+
+spec :: Spec
+spec = do
+    describe "TODO" $ do
+        it "todo" $ do
+            not False `shouldBe` True
