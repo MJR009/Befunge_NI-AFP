@@ -33,7 +33,9 @@ buildUI _ model = widgetTree
                   hstack
                     [ label $ "Click count: " <> showt (model ^. clickCount),
                       spacer,
-                      button "Increase count" AppIncrease
+                      button "Increase count" AppIncrease,
+                      spacer,
+                      button "Decrease count" AppDecrease
                     ]
                 ]
                 `styleBasic` [padding 10]

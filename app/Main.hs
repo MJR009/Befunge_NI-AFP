@@ -27,13 +27,16 @@ import Types
 -- The app needs elements analogical to the Elm MVU architecture
 -- to run. Additionally, details are described in the `config`
 -- structure, most importantly the initialization function.
+--
+-- The font used was taken from:
+-- https://fonts.google.com/specimen/Courier+Prime?query=courier&preview.script=Latn
 main :: IO ()
 main = startApp model handleEvent buildUI config
     where
         config =
             [ appWindowTitle "Befunge Interpreter",
               appTheme lightTheme,
-              appFontDef "Regular" "./assets/fonts/Roboto-Regular.ttf",
+              appFontDef "Regular" "./assets/fonts/CourierPrime-Regular.ttf",
               appInitEvent AppInit
             ]
         model = AppModel 0

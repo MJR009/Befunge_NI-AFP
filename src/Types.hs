@@ -20,4 +20,5 @@ import Model
 data AppEvent
     = AppInit
     | AppIncrease
+    | AppDecrease
     deriving (Eq, Show)

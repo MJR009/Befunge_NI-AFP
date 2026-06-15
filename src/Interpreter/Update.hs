@@ -29,3 +29,4 @@ handleEvent ::
 handleEvent _ _ model evt = case evt of
     AppInit -> []
     AppIncrease -> [Model (model & clickCount +~ 1)]
+    AppDecrease -> [Model (model & clickCount -~ 1)]
