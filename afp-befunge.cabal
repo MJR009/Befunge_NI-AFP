@@ -24,7 +24,10 @@ source-repository head
 
 library
   exposed-modules:
-      Lib
+      GUI.View
+      Interpreter.Update
+      Model
+      Types
   other-modules:
       Paths_afp_befunge
   hs-source-dirs:

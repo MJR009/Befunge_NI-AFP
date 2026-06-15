@@ -1,59 +1,37 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 
+{- |
+Module: app/Main.hs
+Description: Entry point for the Befunge interpreter application
+Copyright: (c) 2026 Martin Jabůrek
+License: MIT
+Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
+
+The application implements an interpreter of the two dimensional esoteric
+programming language Befunge according to its Befunge-93 version.
+
+For functionality description, refer to the included README.md and PROJECT.md files.
+For examples, refer to the TODO
+-}
 module Main (main) where
 
-import Control.Lens
--- import Lib -- TODO
+import GUI.View (buildUI)
+import Interpreter.Update (handleEvent)
+import Model
 import Monomer
-import TextShow
+import Types
 
-newtype AppModel = AppModel
-    { _clickCount :: Int
-    }
-    deriving (Eq, Show)
-
-data AppEvent
-    = AppInit
-    | AppIncrease
-    deriving (Eq, Show)
-
-makeLenses 'AppModel
-
-buildUI ::
-    WidgetEnv AppModel AppEvent ->
-    AppModel ->
-    WidgetNode AppModel AppEvent
-buildUI _ model = widgetTree
-    where
-        widgetTree =
-            vstack
-                [ label "Hello world.",
-                  spacer,
-                  hstack
-                    [ label $ "Click count: " <> showt (model ^. clickCount),
-                      spacer,
-                      button "Increase count" AppIncrease
-                    ]
-                ]
-                `styleBasic` [padding 10]
-
-handleEvent ::
-    WidgetEnv AppModel AppEvent ->
-    WidgetNode AppModel AppEvent ->
-    AppModel ->
-    AppEvent ->
-    [AppEventResponse AppModel AppEvent]
-handleEvent _ _ model evt = case evt of
-    AppInit -> []
-    AppIncrease -> [Model (model & clickCount +~ 1)]
-
+-- | Original application entry point
+--
+-- The app needs elements analogical to the Elm MVU architecture
+-- to run. Additionally, details are described in the `config`
+-- structure, most importantly the initialization function.
 main :: IO ()
-main = do
-    startApp model handleEvent buildUI config
+main = startApp model handleEvent buildUI config
     where
         config =
-            [ appWindowTitle "Hello world!",
+            [ appWindowTitle "Befunge Interpreter",
               appTheme lightTheme,
               appFontDef "Regular" "./assets/fonts/Roboto-Regular.ttf",
               appInitEvent AppInit
