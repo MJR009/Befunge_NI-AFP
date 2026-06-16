@@ -11,6 +11,7 @@ Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
 module Types
     ( module Model,
       AppEvent (..),
+      MoveDirection (..),
       placeholderChar,
       playfieldWidth,
       playfieldHeight,
@@ -22,8 +23,16 @@ import Model
 -- | Events used to pass messages between GUI and the interpreter
 data AppEvent
     = AppInit
-    | Increment
-    | Decrement
+    | SetPos Int Int
+    | ShiftPos MoveDirection
+    deriving (Eq, Show)
+
+-- | TODO
+data MoveDirection
+    = MoveUp
+    | MoveDown
+    | MoveLeft
+    | MoveRight
     deriving (Eq, Show)
 
 placeholderChar :: Char

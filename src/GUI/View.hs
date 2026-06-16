@@ -27,16 +27,26 @@ buildUI ::
     WidgetNode AppModel AppEvent
 buildUI _ model = widgetTree
     where
+        coordinates = (show (model ^. posX)) ++ ", " ++ (show (model ^. posY))
         widgetTree =
-            vstack
-                [ buildPlayfield model,
-                  spacer,
-                  hstack
-                    [ label $ "Click count: " <> showt ((show (model ^. posX)) ++ ", " ++ (show (model ^. posY))),
+            keyboardInteract $
+                vstack
+                    [ buildPlayfield model,
                       spacer,
-                      button "x++" Increment,
-                      spacer,
-                      button "y++" Decrement
+                      hstack
+                        [ label $ "Position: " <> showt coordinates
+                        ]
                     ]
-                ]
-                `styleBasic` [padding 10]
+                    `styleBasic` [padding 10]
+
+-- | TODO
+--
+-- TODO details
+keyboardInteract :: WidgetNode s AppEvent -> WidgetNode s AppEvent
+keyboardInteract =
+    keystroke
+        [ ("Up", ShiftPos MoveUp),
+          ("Down", ShiftPos MoveDown),
+          ("Left", ShiftPos MoveLeft),
+          ("Right", ShiftPos MoveRight)
+        ]

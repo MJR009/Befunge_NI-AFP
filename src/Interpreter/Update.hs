@@ -28,5 +28,21 @@ handleEvent ::
     [AppEventResponse AppModel AppEvent]
 handleEvent _ _ model evt = case evt of
     AppInit -> []
-    Increment -> [Model (posX +~ 1 $ model)]
-    Decrement -> [Model (posY +~ 1 $ model)]
+    SetPos x y -> [Model (posX .~ x $ posY .~ y $ model)]
+    ShiftPos d -> case d of
+        MoveUp -> [Model (over posY shiftUp $ model)]
+        MoveDown -> [Model (over posY shiftDown $ model)]
+        MoveLeft -> [Model (over posX shiftLeft $ model)]
+        MoveRight -> [Model (over posX shiftRight $ model)]
+
+shiftUp :: Int -> Int
+shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1
+
+shiftDown :: Int -> Int
+shiftDown y = if y == (playfieldHeight - 1) then 0 else y + 1
+
+shiftLeft :: Int -> Int
+shiftLeft x = if x == 0 then playfieldWidth - 1 else x - 1
+
+shiftRight :: Int -> Int
+shiftRight x = if x == (playfieldWidth - 1) then 0 else x + 1

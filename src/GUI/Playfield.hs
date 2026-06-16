@@ -49,10 +49,10 @@ buildCell ::
     AppModel ->
     WidgetNode AppModel AppEvent
 buildCell x y model =
-    box_ [onClick (Increment)] cellText
+    box_ [onClick (SetPos x y)] cellText
         `styleBasic` [ width $ fromIntegral cellWidth,
                        height $ fromIntegral cellHeight,
-                       bgColor gray,
+                       bgColor $ getCellColor x y model,
                        border 0.5 darkGray
                      ]
     where
@@ -71,3 +71,15 @@ getCell :: Int -> Int -> AppModel -> Char
 getCell x y model = case Map.lookup (x, y) (model ^. playfield) of
     Just c -> c
     Nothing -> placeholderChar
+
+-- | TODO
+--
+-- TODO details
+getCellColor :: Int -> Int -> AppModel -> Color
+getCellColor x y model =
+    if (x == model ^. posX) && (y == model ^. posY)
+        then rgb 255 180 0
+        else
+            if (x == model ^. posX) || (y == model ^. posY)
+                then rgb 180 170 160
+                else gray
