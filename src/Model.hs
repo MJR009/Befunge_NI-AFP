@@ -15,12 +15,15 @@ module Model
       playfield,
       posX,
       posY,
+      programInput,
+      programOutput,
       getCell,
     )
 where
 
 import Control.Lens
 import qualified Data.Map as Map
+import Data.Text
 
 -- | Model desription
 --
@@ -28,7 +31,9 @@ import qualified Data.Map as Map
 data AppModel = AppModel
     { _playfield :: Map.Map (Int, Int) Char,
       _posX :: Int,
-      _posY :: Int
+      _posY :: Int,
+      _programInput :: Text,
+      _programOutput :: Text
     }
     deriving (Eq, Show)
 

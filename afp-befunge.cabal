@@ -24,6 +24,7 @@ source-repository head
 
 library
   exposed-modules:
+      GUI.IOfields
       GUI.Playfield
       GUI.View
       Interpreter.Update

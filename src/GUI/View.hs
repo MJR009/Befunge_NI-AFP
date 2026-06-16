@@ -13,6 +13,7 @@ TODO details
 module GUI.View (buildUI) where
 
 import Control.Lens
+import GUI.IOfields (ioFieldsUI)
 import GUI.Playfield (buildPlayfield)
 import Monomer
 import TextShow
@@ -31,6 +32,8 @@ buildUI _ model = widgetTree
         windowLayout =
             vstack
                 [ buildPlayfield model,
+                  spacer,
+                  ioFieldsUI,
                   spacer,
                   label $ "Position: " <> showt coordinates
                 ]
