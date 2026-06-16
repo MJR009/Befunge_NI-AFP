@@ -13,6 +13,7 @@ TODO details
 module GUI.View (buildUI) where
 
 import Control.Lens
+import GUI.Playfield (buildPlayfield)
 import Monomer
 import TextShow
 import Types
@@ -28,14 +29,14 @@ buildUI _ model = widgetTree
     where
         widgetTree =
             vstack
-                [ label "Hello world.",
+                [ buildPlayfield model,
                   spacer,
                   hstack
-                    [ label $ "Click count: " <> showt (model ^. clickCount),
+                    [ label $ "Click count: " <> showt ((show (model ^. posX)) ++ ", " ++ (show (model ^. posY))),
                       spacer,
-                      button "Increase count" AppIncrease,
+                      button "x++" Increment,
                       spacer,
-                      button "Decrease count" AppDecrease
+                      button "y++" Decrement
                     ]
                 ]
                 `styleBasic` [padding 10]

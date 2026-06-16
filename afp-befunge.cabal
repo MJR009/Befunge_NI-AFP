@@ -24,6 +24,7 @@ source-repository head
 
 library
   exposed-modules:
+      GUI.Playfield
       GUI.View
       Interpreter.Update
       Model
@@ -35,6 +36,7 @@ library
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
   build-depends:
       base >=4.7 && <5
+    , containers
     , lens
     , monomer
     , text
@@ -51,6 +53,7 @@ executable afp-befunge-exe
   build-depends:
       afp-befunge
     , base >=4.7 && <5
+    , containers
     , lens
     , monomer
     , text
@@ -68,6 +71,7 @@ test-suite afp-befunge-test
   build-depends:
       afp-befunge
     , base >=4.7 && <5
+    , containers
     , hspec
     , lens
     , monomer

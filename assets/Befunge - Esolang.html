@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<!-- saved from url=(0033)https://esolangs.org/wiki/Befunge -->
+<html class="client-js" lang="en" dir="ltr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Befunge - Esolang</title>
+<script>(function(){var className="client-js";var cookie=document.cookie.match(/(?:^|; )esolang_wikimwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}document.documentElement.className=className;}());RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"f3dd942e9f5089b83dffb867","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Befunge","wgTitle":"Befunge","wgCurRevisionId":183135,"wgRevisionId":183135,"wgArticleId":1005,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Languages","Stack-based",
+"Push-down automata","Turing complete","Two-dimensional languages","Implemented","Low-level","Self-modifying","1993"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Befunge","wgRelevantArticleId":1005,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgCheckUserClientHintsHeadersJsApi":["architecture","bitness","brands","fullVersionList","mobile","model","platform","platformVersion"]};RLSTATE={"site.styles":"ready","user.styles":"ready","user":"ready","user.options":"loading","skins.vector.styles.legacy":"ready"};RLPAGEMODULES=["site","mediawiki.page.ready","mediawiki.toc","skins.vector.legacy.js","ext.checkUser.clientHints"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+}];});});</script>
+<link rel="stylesheet" href="./Befunge - Esolang_files/load.php">
+<script async="" src="./Befunge - Esolang_files/load(1).php"></script>
+<style>
+@media screen {
+	.toctoggle{-moz-user-select:none;-webkit-user-select:none;-ms-user-select:none;user-select:none;font-size:94%}}
+#mw-teleport-target{position:absolute;z-index:450}</style><meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="./Befunge - Esolang_files/load(2).php">
+<meta name="generator" content="MediaWiki 1.42.1">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=1000">
+<link rel="icon" href="https://esolangs.org/favicon.ico">
+<link rel="search" type="application/opensearchdescription+xml" href="https://esolangs.org/w/opensearch_desc.php" title="Esolang (en)">
+<link rel="EditURI" type="application/rsd+xml" href="https://esolangs.org/w/api.php?action=rsd">
+<link rel="canonical" href="https://esolangs.org/wiki/Befunge">
+<link rel="license" href="https://esolangs.org/wiki/Esolang:Copyrights">
+<link rel="alternate" type="application/atom+xml" title="Esolang Atom feed" href="https://esolangs.org/w/index.php?title=Special:RecentChanges&amp;feed=atom">
+</head>
+<body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Befunge rootpage-Befunge skin-vector action-view"><div id="mw-page-base" class="noprint"></div>
+<div id="mw-head-base" class="noprint"></div>
+<div id="content" class="mw-body" role="main">
+	<a id="top"></a>
+	<div id="siteNotice"><div id="localNotice" data-nosnippet=""><div class="sitenotice" lang="en" dir="ltr"><p><b>We are currently working on new rules for what content should and shouldn't be allowed on this website, and are looking for feedback! See <a href="https://esolangs.org/wiki/Esolang:2026_topicality_proposal" title="Esolang:2026 topicality proposal">Esolang:2026 topicality proposal</a> to view and give feedback on the current draft.</b>
+</p></div></div></div>
+	<div class="mw-indicators">
+	</div>
+	<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">Befunge</span></h1>
+	<div id="bodyContent" class="vector-body">
+		<div id="siteSub" class="noprint">From Esolang</div>
+		<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+		<div id="contentSub2"></div>
+		
+		<div id="jump-to-nav"></div>
+		<a class="mw-jump-link" href="https://esolangs.org/wiki/Befunge#mw-head">Jump to navigation</a>
+		<a class="mw-jump-link" href="https://esolangs.org/wiki/Befunge#searchInput">Jump to search</a>
+		<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><table style="float:right;border:1px solid silver;background-color:rgb(249, 249, 249);max-width:256px;padding:5px;">
+<caption><b>Befunge</b></caption>
+
+<tbody><tr>
+<th style="text-align: left;vertical-align: top;"><a href="https://esolangs.org/wiki/Esolang:Categorization#Paradigm" title="Esolang:Categorization">Paradigm(s)</a></th>
+<td>imperative</td>
+</tr>
+<tr>
+<th style="text-align: left;vertical-align: top;">Designed by</th>
+<td><a href="https://esolangs.org/wiki/Chris_Pressey" title="Chris Pressey">Chris Pressey</a></td>
+</tr>
+<tr>
+<th style="text-align: left;vertical-align: top;"><a href="https://esolangs.org/wiki/Category:Years" title="Category:Years">Appeared in</a></th>
+<td><a href="https://esolangs.org/wiki/Category:1993" title="Category:1993">1993</a></td>
+</tr>
+
+<tr>
+<th style="text-align: left;vertical-align: top;"><a href="https://esolangs.org/wiki/Esolang:Categorization#Memory" title="Esolang:Categorization">Memory system</a></th>
+<td>stack-based</td>
+</tr>
+<tr>
+<th style="text-align: left;vertical-align: top;"><a href="https://esolangs.org/wiki/Esolang:Categorization#Dimensions" title="Esolang:Categorization">Dimensions</a></th>
+<td><a href="https://esolangs.org/wiki/Category:Two-dimensional_languages" title="Category:Two-dimensional languages">two-dimensional</a></td>
+</tr>
+<tr>
+<th style="text-align: left;vertical-align: top;"><a href="https://esolangs.org/wiki/Computational_class" title="Computational class">Computational class</a></th>
+<td><a href="https://esolangs.org/wiki/Category:Turing_complete" title="Category:Turing complete">Turing complete</a> (Befunge-98)</td>
+</tr>
+<tr>
+<th style="text-align: left;vertical-align: top;">Reference implementation</th>
+<td><a rel="nofollow" class="external text" href="https://codeberg.org/catseye/Befunge-93">Befunge-93</a></td>
+</tr>
+<tr>
+<th style="text-align: left;vertical-align: top;">Dialects</th>
+<td>Befunge-93, <a href="https://esolangs.org/wiki/Funge-98" title="Funge-98">Funge-98</a></td>
+</tr>
+
+
+<tr>
+<th style="text-align: left;vertical-align: top;">File extension(s)</th>
+<td><code>.be</code>, <code>.bf</code>, <code>.b93</code>, <code>.b98</code>,  <code>.befunge</code></td>
+</tr>
+</tbody></table><p><b>Befunge</b> is a two-dimensional <a href="https://esolangs.org/wiki/Esoteric_programming_language" title="Esoteric programming language">esoteric programming language</a> invented in 1993 by <a href="https://esolangs.org/wiki/Chris_Pressey" title="Chris Pressey">Chris Pressey</a> with the goal of being as difficult to compile as possible.  Code is laid out on a two-dimensional grid of instructions, and execution can proceed in any direction of that grid.
+</p><div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none"><div class="toctitle" lang="en" dir="ltr"><h2 id="mw-toc-heading">Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="https://esolangs.org/wiki/Befunge#Language_overview"><span class="tocnumber">1</span> <span class="toctext">Language overview</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="https://esolangs.org/wiki/Befunge#History"><span class="tocnumber">2</span> <span class="toctext">History</span></a>
+<ul>
+<li class="toclevel-2 tocsection-3"><a href="https://esolangs.org/wiki/Befunge#Etymology"><span class="tocnumber">2.1</span> <span class="toctext">Etymology</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-4"><a href="https://esolangs.org/wiki/Befunge#Instructions"><span class="tocnumber">3</span> <span class="toctext">Instructions</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="https://esolangs.org/wiki/Befunge#Computational_class"><span class="tocnumber">4</span> <span class="toctext">Computational class</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="https://esolangs.org/wiki/Befunge#Compilation"><span class="tocnumber">5</span> <span class="toctext">Compilation</span></a></li>
+<li class="toclevel-1 tocsection-7"><a href="https://esolangs.org/wiki/Befunge#Examples"><span class="tocnumber">6</span> <span class="toctext">Examples</span></a>
+<ul>
+<li class="toclevel-2 tocsection-8"><a href="https://esolangs.org/wiki/Befunge#Befunge-93_and_Befunge-98"><span class="tocnumber">6.1</span> <span class="toctext">Befunge-93 and Befunge-98</span></a>
+<ul>
+<li class="toclevel-3 tocsection-9"><a href="https://esolangs.org/wiki/Befunge#Hello,_World!"><span class="tocnumber">6.1.1</span> <span class="toctext">Hello, World!</span></a></li>
+<li class="toclevel-3 tocsection-10"><a href="https://esolangs.org/wiki/Befunge#Cat_program"><span class="tocnumber">6.1.2</span> <span class="toctext">Cat program</span></a></li>
+<li class="toclevel-3 tocsection-11"><a href="https://esolangs.org/wiki/Befunge#Truth_Machine"><span class="tocnumber">6.1.3</span> <span class="toctext">Truth Machine</span></a></li>
+<li class="toclevel-3 tocsection-12"><a href="https://esolangs.org/wiki/Befunge#Factorial"><span class="tocnumber">6.1.4</span> <span class="toctext">Factorial</span></a></li>
+<li class="toclevel-3 tocsection-13"><a href="https://esolangs.org/wiki/Befunge#Fibonacci_sequence"><span class="tocnumber">6.1.5</span> <span class="toctext">Fibonacci sequence</span></a></li>
+<li class="toclevel-3 tocsection-14"><a href="https://esolangs.org/wiki/Befunge#Fizz_Buzz"><span class="tocnumber">6.1.6</span> <span class="toctext">Fizz Buzz</span></a></li>
+<li class="toclevel-3 tocsection-15"><a href="https://esolangs.org/wiki/Befunge#Number_Guessing_Game_(from_1_to_3)"><span class="tocnumber">6.1.7</span> <span class="toctext">Number Guessing Game (from 1 to 3)</span></a></li>
+<li class="toclevel-3 tocsection-16"><a href="https://esolangs.org/wiki/Befunge#DNA-code"><span class="tocnumber">6.1.8</span> <span class="toctext">DNA-code</span></a></li>
+<li class="toclevel-3 tocsection-17"><a href="https://esolangs.org/wiki/Befunge#Compact_DNA-code"><span class="tocnumber">6.1.9</span> <span class="toctext">Compact DNA-code</span></a></li>
+<li class="toclevel-3 tocsection-18"><a href="https://esolangs.org/wiki/Befunge#Sieve_of_Eratosthenes"><span class="tocnumber">6.1.10</span> <span class="toctext">Sieve of Eratosthenes</span></a></li>
+<li class="toclevel-3 tocsection-19"><a href="https://esolangs.org/wiki/Befunge#Quine"><span class="tocnumber">6.1.11</span> <span class="toctext">Quine</span></a></li>
+<li class="toclevel-3 tocsection-20"><a href="https://esolangs.org/wiki/Befunge#Simple_game_(%22Less_or_More%22)"><span class="tocnumber">6.1.12</span> <span class="toctext">Simple game ("Less or More")</span></a></li>
+<li class="toclevel-3 tocsection-21"><a href="https://esolangs.org/wiki/Befunge#Another_simple_game(Tic-Tac-Toe)"><span class="tocnumber">6.1.13</span> <span class="toctext">Another simple game(Tic-Tac-Toe)</span></a></li>
+<li class="toclevel-3 tocsection-22"><a href="https://esolangs.org/wiki/Befunge#Calculator"><span class="tocnumber">6.1.14</span> <span class="toctext">Calculator</span></a></li>
+<li class="toclevel-3 tocsection-23"><a href="https://esolangs.org/wiki/Befunge#99_Bottles_of_Beer"><span class="tocnumber">6.1.15</span> <span class="toctext">99 Bottles of Beer</span></a></li>
+<li class="toclevel-3 tocsection-24"><a href="https://esolangs.org/wiki/Befunge#Random_Number_Generator"><span class="tocnumber">6.1.16</span> <span class="toctext">Random Number Generator</span></a></li>
+<li class="toclevel-3 tocsection-25"><a href="https://esolangs.org/wiki/Befunge#A+B_Problem"><span class="tocnumber">6.1.17</span> <span class="toctext">A+B Problem</span></a></li>
+<li class="toclevel-3 tocsection-26"><a href="https://esolangs.org/wiki/Befunge#Do_Nothing"><span class="tocnumber">6.1.18</span> <span class="toctext">Do Nothing</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-27"><a href="https://esolangs.org/wiki/Befunge#Befunge-98"><span class="tocnumber">6.2</span> <span class="toctext">Befunge-98</span></a>
+<ul>
+<li class="toclevel-3 tocsection-28"><a href="https://esolangs.org/wiki/Befunge#Hello,_world!_(without_string_reversion)"><span class="tocnumber">6.2.1</span> <span class="toctext">Hello, world! (without string reversion)</span></a></li>
+<li class="toclevel-3 tocsection-29"><a href="https://esolangs.org/wiki/Befunge#Shorter_version_of_the_previous_one"><span class="tocnumber">6.2.2</span> <span class="toctext">Shorter version of the previous one</span></a></li>
+<li class="toclevel-3 tocsection-30"><a href="https://esolangs.org/wiki/Befunge#One_character_shorter"><span class="tocnumber">6.2.3</span> <span class="toctext">One character shorter</span></a></li>
+<li class="toclevel-3 tocsection-31"><a href="https://esolangs.org/wiki/Befunge#Multi-line_Hello_World_without_string_reversion"><span class="tocnumber">6.2.4</span> <span class="toctext">Multi-line Hello World without string reversion</span></a></li>
+<li class="toclevel-3 tocsection-32"><a href="https://esolangs.org/wiki/Befunge#Yet_another_%22Hello,_world%22"><span class="tocnumber">6.2.5</span> <span class="toctext">Yet another "Hello, world"</span></a></li>
+<li class="toclevel-3 tocsection-33"><a href="https://esolangs.org/wiki/Befunge#1D_Factorial"><span class="tocnumber">6.2.6</span> <span class="toctext">1D Factorial</span></a></li>
+<li class="toclevel-3 tocsection-34"><a href="https://esolangs.org/wiki/Befunge#Convert_binary_number_to_decimal"><span class="tocnumber">6.2.7</span> <span class="toctext">Convert binary number to decimal</span></a></li>
+<li class="toclevel-3 tocsection-35"><a href="https://esolangs.org/wiki/Befunge#Looping_counter_(with_newlines)"><span class="tocnumber">6.2.8</span> <span class="toctext">Looping counter (with newlines)</span></a></li>
+<li class="toclevel-3 tocsection-36"><a href="https://esolangs.org/wiki/Befunge#The_Twelve_Days_of_Befungemas"><span class="tocnumber">6.2.9</span> <span class="toctext">The Twelve Days of Befungemas</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-37"><a href="https://esolangs.org/wiki/Befunge#Interpreters"><span class="tocnumber">7</span> <span class="toctext">Interpreters</span></a>
+<ul>
+<li class="toclevel-2 tocsection-38"><a href="https://esolangs.org/wiki/Befunge#Befunge-93_Self-Interpreter"><span class="tocnumber">7.1</span> <span class="toctext">Befunge-93 Self-Interpreter</span></a></li>
+<li class="toclevel-2 tocsection-39"><a href="https://esolangs.org/wiki/Befunge#befunge93.js"><span class="tocnumber">7.2</span> <span class="toctext">befunge93.js</span></a></li>
+<li class="toclevel-2 tocsection-40"><a href="https://esolangs.org/wiki/Befunge#BefunExec"><span class="tocnumber">7.3</span> <span class="toctext">BefunExec</span></a></li>
+<li class="toclevel-2 tocsection-41"><a href="https://esolangs.org/wiki/Befunge#jsFunge_IDE"><span class="tocnumber">7.4</span> <span class="toctext">jsFunge IDE</span></a></li>
+<li class="toclevel-2 tocsection-42"><a href="https://esolangs.org/wiki/Befunge#Befunge_JavaScript_interpreter"><span class="tocnumber">7.5</span> <span class="toctext">Befunge JavaScript interpreter</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-43"><a href="https://esolangs.org/wiki/Befunge#Related_languages"><span class="tocnumber">8</span> <span class="toctext">Related languages</span></a></li>
+<li class="toclevel-1 tocsection-44"><a href="https://esolangs.org/wiki/Befunge#External_resources"><span class="tocnumber">9</span> <span class="toctext">External resources</span></a>
+<ul>
+<li class="toclevel-2 tocsection-45"><a href="https://esolangs.org/wiki/Befunge#Befunge-93"><span class="tocnumber">9.1</span> <span class="toctext">Befunge-93</span></a></li>
+<li class="toclevel-2 tocsection-46"><a href="https://esolangs.org/wiki/Befunge#Befunge-98_and_beyond"><span class="tocnumber">9.2</span> <span class="toctext">Befunge-98 and beyond</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Language_overview">Language overview</span></h2>
+<p>A Befunge program is laid out on a two-dimensional <i>playfield</i> of fixed size.  The playfield is a rectangular grid of ASCII characters, each generally representing an instruction.  The playfield is initially loaded with the program.  
+</p><p>Execution proceeds by the means of a <i>program counter</i> (-93) or <i>instruction pointer</i> (-<a href="https://esolangs.org/wiki/Funge-98" title="Funge-98">98</a>).  This points to a grid cell on the playfield.  The instruction pointer has inertia: it can travel to any of the four cardinal directions, and keep traveling that way until an instruction changes the direction.  The instruction pointer begins at a set location (the upper-left corner of the playfield) and is initially travelling in a set direction (right).  As it encounters instructions, they are executed.  Befunge-93 has no jumps farther than two cells, so  control flow is done by altering the direction of the program counter, sending it to different literal code paths.  (Befunge-98 has far jumps, but because of inertia in the community, these are rarely used.)  The following, for example, is an <a href="https://esolangs.org/wiki/Infinite_loop" title="Infinite loop">infinite loop</a>:
+</p>
+<pre>&gt;v
+^&lt;
+</pre>
+<p>Befunge programs mostly store data on a <a href="https://esolangs.org/wiki/Stack" title="Stack">stack</a> in the manner of Forth, but they can also read and write the contents of any cell in the playfield, given its coordinates, thus Befunge code can be self-modifying.
+</p>
+<h2><span class="mw-headline" id="History">History</span></h2>
+<p>Befunge is believed to be the first two-dimensional, ASCII-based, general-purpose (in the sense of "you could plausibly write <a href="https://en.wikipedia.org/wiki/Hunt_the_Wumpus" class="extiw" title="wikipedia:Hunt the Wumpus">Hunt the Wumpus</a> in it" <a rel="nofollow" class="external autonumber" href="https://catseye.tc/view/befunge-93/eg/wumpus.bf">[1]</a>) programming language.  Its form was influenced in part by the multimedia scripting application AmigaVision, and in part by <a href="https://esolangs.org/wiki/Forth" title="Forth">Forth</a>.
+</p><p>The original Befunge (known as "Befunge-93" to distinguish it from others) has spawned many descendants and <a href="https://esolangs.org/wiki/Befunge#Related_languages">remote cousins</a>.  The closest commonly recognized relative, and most direct extension, of Befunge-93 is Befunge-98 of the <a href="https://esolangs.org/wiki/Funge-98" title="Funge-98">Funge-98</a> family of languages. However, Funge-98 actually derives from Funge-97, which derives from Befunge-96, which is in turn derived from Befunge-93. <a href="https://esolangs.org/wiki/Befunge/96_and_97" title="Befunge/96 and 97">This page</a> contains the original specs for these variants as well as a functioning link to a combined Befunge-93/Befunge-96/Funge-97 interpreter called MTFI. Each Funge extends the central concepts of Befunge to a given number of dimensions (for example, Unefunge is one-dimensional, Trefunge is three-dimensional, Nefunge is <i>n</i>-dimensional, etc.).
+</p><p>Today, Befunge powers fungot, an IRC bot that enjoys some popularity in the esoteric programming community.  Its source code is so small that it fits on a T-shirt.
+</p>
+<h3><span class="mw-headline" id="Etymology">Etymology</span></h3>
+<p>The word "Befunge" started life as a typographical error for the word "before", typed by Curtis Coleman at 4AM on a BBS chat system.
+</p><p>It was then reverse-endowed with a fictional morphology where it took on the meaning <i>Be-</i> (a corruption of the prefix <i>bi-</i>, for "two") + <i>funge</i> (fictional root of the word <a rel="nofollow" class="external text" href="http://dictionary.reference.com/search?q=fungible">fungible</a>, i.e. "interchangeable").  That is, to interchange (program codes with data) in two (dimensions).
+</p><p>The name is pronounced /biː'fʌndʒ/.
+</p>
+<h2><span class="mw-headline" id="Instructions">Instructions</span></h2>
+<p>Befunge-93 has the following commands:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Cmd
+</th>
+<th>Description
+</th></tr>
+<tr>
+<td><code>+</code>
+</td>
+<td>Addition: Pop two values a and b, then push the result of a+b
+</td></tr>
+<tr>
+<td><code>-</code>
+</td>
+<td>Subtraction: Pop two values a and b, then push the result of b-a
+</td></tr>
+<tr>
+<td><code>*</code>
+</td>
+<td>Multiplication: Pop two values a and b, then push the result of a*b
+</td></tr>
+<tr>
+<td><code>/</code>
+</td>
+<td>Integer division: Pop two values a and b, then push the result of b/a, rounded down. According to the specifications, if a is zero, ask the user what result they want.
+</td></tr>
+<tr>
+<td><code>%</code>
+</td>
+<td>Modulo: Pop two values a and b, then push the remainder of the integer division of b/a.
+</td></tr>
+<tr>
+<td><code>!</code>
+</td>
+<td>Logical NOT: Pop a value. If the value is zero, push 1; otherwise, push zero.
+</td></tr>
+<tr>
+<td><code>`</code>
+</td>
+<td>Greater than: Pop two values a and b, then push 1 if b&gt;a, otherwise zero.
+</td></tr>
+<tr>
+<td><code>&gt;</code>
+</td>
+<td>PC direction right
+</td></tr>
+<tr>
+<td><code>&lt;</code>
+</td>
+<td>PC direction left
+</td></tr>
+<tr>
+<td><code>^</code>
+</td>
+<td>PC direction up
+</td></tr>
+<tr>
+<td><code>v</code>
+</td>
+<td>PC direction down
+</td></tr>
+<tr>
+<td><code>?</code>
+</td>
+<td>Random PC direction
+</td></tr>
+<tr>
+<td><code>_</code>
+</td>
+<td>Horizontal IF: pop a value; set direction to right if value=0, set to left otherwise
+</td></tr>
+<tr>
+<td><code>|</code>
+</td>
+<td>Vertical IF: pop a value; set direction to down if value=0, set to up otherwise
+</td></tr>
+<tr>
+<td><code>"</code>
+</td>
+<td>Toggle stringmode (push each character's ASCII value all the way up to the next <code>"</code>)
+</td></tr>
+<tr>
+<td><code>:</code>
+</td>
+<td>Duplicate top stack value
+</td></tr>
+<tr>
+<td><code>\</code>
+</td>
+<td>Swap top stack values
+</td></tr>
+<tr>
+<td><code>$</code>
+</td>
+<td>Pop top of stack and discard
+</td></tr>
+<tr>
+<td><code>.</code>
+</td>
+<td>Pop top of stack and output as integer
+</td></tr>
+<tr>
+<td><code>,</code>
+</td>
+<td>Pop top of stack and output as ASCII character
+</td></tr>
+<tr>
+<td><code>#</code>
+</td>
+<td>Bridge: jump over next command in the current direction of the current PC
+</td></tr>
+<tr>
+<td><code>g</code>
+</td>
+<td>A "get" call (a way to retrieve data in storage). Pop two values y and x, then push the ASCII value of the character at that position in the program. If (x,y) is out of bounds, push 0
+</td></tr>
+<tr>
+<td><code>p</code>
+</td>
+<td>A "put" call (a way to store a value for later use). Pop three values y, x and v, then change the character at the position (x,y) in the program to the character with ASCII value v
+</td></tr>
+<tr>
+<td><code>&amp;</code>
+</td>
+<td>Get integer from user and push it
+</td></tr>
+<tr>
+<td><code>~</code>
+</td>
+<td>Get character from user and push it
+</td></tr>
+<tr>
+<td><code>@</code>
+</td>
+<td>End program
+</td></tr>
+<tr>
+<td><code>0</code> – <code>9</code>
+</td>
+<td>Push corresponding number onto the stack
+</td></tr></tbody></table>
+<p>See <a href="https://esolangs.org/wiki/Funge-98#Instructions" title="Funge-98">the separate Funge-98 article</a> for the instructions of that dialect.
+</p>
+<h2><span class="mw-headline" id="Computational_class">Computational class</span></h2>
+<p>Because Befunge-93 programs are given an explicit limit of 80x25 cells on the size of their playfield, but are also given a working stack, any Befunge-93 program should be simulatable by a <a href="https://esolangs.org/wiki/Push-down_automaton" title="Push-down automaton">push-down automaton</a>.
+</p><p>However, the converse is not true; there surely exist some push-down automata which cannot be simulated by any Befunge-93 program (because they contain more states than can be encoded in the 80x25 playfield).
+</p><p>Befunge-98 removes the fixed-size restriction on the playfield, and thus should be <a href="https://esolangs.org/wiki/Turing-complete" title="Turing-complete">Turing-complete</a>.
+</p>
+<h2><span class="mw-headline" id="Compilation">Compilation</span></h2>
+<p>As stated, the design goal for Befunge was to create a language which was difficult to compile.  This was realized by two main features:
+</p>
+<ul><li>self-modifying – the <code>p</code> instruction can write new instructions into the playfield; and</li>
+<li>multi-dimensional – the same instruction can be executed in four different contexts (in a left-to-right series of instructions, or right-to-left, or upward or downward.)</li></ul>
+<p>Nevertheless, these obstacles have been overcome to some degree, and Befunge compilers have been written, using appropriate techniques.
+</p><p>The bf2c compiler included with the standard Befunge-93 distribution uses <i>threaded code</i>: each instruction is compiled to a snippet of C code, and control flows through the snippets just as it does in a Befunge interpreter (that is, conditionally on the value of some 'direction' register.)  This does not result in a significant advantage over a good interpreter.  Note that the bf2c compiler is not correct since it does not handle <code>p</code> correctly, but it would not be impossible to make it do so (although the C language might not be well-suited for this.)
+</p><p>The Betty compiler, for example, treats every possible straight line of instructions as a subprogram, and if a <code>p</code> instruction alters that subprogram, that subprogram is recompiled. This is an interesting variation on just-in-time compilation, and it results in a much better advantage over an interpreter, since many instructions can be executed in native code without making intervening decisions on the 'direction' register.
+</p><p>The Befunjit and Bejit compilers, similarly to the Betty compiler, split the original code into subprograms which are lazily compiled and executed. They, however, divide the original playfield into "static paths" - code paths which do not contain instructions that conditionally change direction (i.e. <code>|</code>, <code>_</code> or <code>?</code>). The "static paths" may span on more cells than the "straight line paths" of Betty, which results in fewer and longer subprograms. Thus, there are fewer context jumps between the compiler and the compiled code and allows more optimisations.
+</p><p>There are also programs which combine a Befunge interpreter and a copy of a given Befunge program into a single executable which runs the Befunge program when started.  For Befunge-93 this can easily be done by having a preallocated 80×25 cell storage space in the interpreter, and filling it in with the chosen Befunge program.  This might be considered a sort of pathological version of threaded code, and while it produces a similar effect to a compiler, that is, it generates a "native executable", it is not really considered the same thing.  Sometimes such a tool is called a <i>pseudo-compiler</i> or <i>linker</i>.  <a rel="nofollow" class="external text" href="http://quadium.net/funge/tbc/">TBC (Tim's Befunge Compiler)</a>, and BFC (BeFunge Compiler) written by Uranium-239, are examples of such tools.
+</p>
+<h2><span class="mw-headline" id="Examples">Examples</span></h2>
+<h3><span class="mw-headline" id="Befunge-93_and_Befunge-98">Befunge-93 and Befunge-98</span></h3>
+<h4><span id="Hello.2C_World.21"></span><span class="mw-headline" id="Hello,_World!"><a href="https://esolangs.org/wiki/Hello,_World!" class="mw-redirect" title="Hello, World!">Hello, World!</a></span></h4>
+<pre> &gt;              v
+ v"Hello World!"&lt;
+ &gt;:v
+ ^,_@
+</pre>
+<p>Here is another one by <a href="https://esolangs.org/wiki/User:None1" title="User:None1">User:None1</a>:
+</p>
+<pre>"!dlroW olleH",,,,,,,,,,,,@
+</pre>
+<p>And an even shorter one, also by <a href="https://esolangs.org/wiki/User:None1" title="User:None1">User:None1</a>:
+</p>
+<pre>"!dlroW olleH"&gt;:#,_@
+</pre>
+<p>Without usage of letters or loops:
+</p>
+<pre>89*,52*5*2*1+,92*6*,92*6*,52*1+52**1+,48*,52*8*7+,52*1+52**1+,52*1+52**4+,v
+v                                                                         &lt;
+&gt;52*52**8+,52*52**,48*1+,@
+</pre>
+<p>Without directly Changing to a Certain direction:
+</p>
+<pre>?0|0
+0 0  @,,,,,,,,,,,,,_
+_0_"!dlroW ,olleH"0|
+0                  1
+</pre>
+<p>Without text nor numbers:
+</p>
+<pre>v   &gt; v
+&gt; &amp;!|
+    &gt;!&gt;!::++:*:+:+:+,!!::::++++:*:+:+:!!+:,:!!:::::+++++++:::,,!!::+++,!!::::::::::++++++++++:+:+,!!:+:+:+:+:+::,!!::::::::::::::++++++++++++++:+:!!-:!!::++*,:!!:::::::::+++++++++::!!+*:!!+:,:!!::+++,:!!::++::**:+:+,:!!::::++++:*,:!!+,@
+</pre>
+<h4><span class="mw-headline" id="Cat_program"><a href="https://esolangs.org/wiki/Cat_program" title="Cat program">Cat program</a></span></h4>
+<pre>~:1+!#@_,
+</pre>
+<h4><span class="mw-headline" id="Truth_Machine"><a href="https://esolangs.org/wiki/Truth_Machine" class="mw-redirect" title="Truth Machine">Truth Machine</a></span></h4>
+<pre>&amp;#::_.@#
+</pre>
+<h4><span class="mw-headline" id="Factorial"><a href="https://esolangs.org/wiki/Factorial" title="Factorial">Factorial</a></span></h4>
+<pre>&amp;&gt;:1-:v v *_$.@ 
+ ^    _$&gt;\:^
+</pre>
+<h4><span class="mw-headline" id="Fibonacci_sequence"><a href="https://esolangs.org/wiki/Fibonacci_sequence" title="Fibonacci sequence">Fibonacci sequence</a></span></h4>
+<pre>0:09p1&gt;09g\:09p+:.84*,v
+      ^               &lt;
+</pre>
+<h4><span class="mw-headline" id="Fizz_Buzz"><a href="https://esolangs.org/wiki/Fizz_Buzz" class="mw-redirect" title="Fizz Buzz">Fizz Buzz</a></span></h4>
+<pre>&gt;0099+p67+,1+:3%!#v_&gt;:5%!#v_099+g#v_v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+                    ,     "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                    ,     z                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                    ,     z                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                    ,     u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                  " p     B                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                  z +     "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                  z 9                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+                  i 9              &nbsp;:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+                  F 0     ,         .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+                  " 1     ,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                  &gt; ^     ,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                          ,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+^                         &lt;       &lt; &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+</pre>
+<h4><span id="Number_Guessing_Game_.28from_1_to_3.29"></span><span class="mw-headline" id="Number_Guessing_Game_(from_1_to_3)">Number Guessing Game (from 1 to 3)</span></h4>
+<pre>&gt;&gt;v
+v1?2v
+  3
+&gt; &gt; &gt;: v
+    |-&amp;&lt;
+    $
+    &gt;"!tcerroC"&gt;:v
+               |,&lt;
+               @
+</pre>
+<h4><span class="mw-headline" id="DNA-code">DNA-code</span></h4>
+<p>Output a string of 56 As,Cs,Gs, and Ts.
+</p>
+<pre>7^DN&gt;vA
+v_#v? v
+7^&lt;""""
+3  ACGT
+90!""""
+4*:&gt;&gt;&gt;v
++8^-1,&lt;
+&gt; ,+,@)
+</pre>
+<h4><span class="mw-headline" id="Compact_DNA-code">Compact DNA-code</span></h4>
+<p>Output a string of 68 As, Cs, Gs, and Ts.
+</p>
+<pre>vDN&gt;"A"v
+&gt;#v?"C"v
+  v&gt;"G"v
+@ &gt;&gt;"T"v
+|!p01-&lt;,
+ 10g:1^&gt;
+</pre>
+<h4><span class="mw-headline" id="Sieve_of_Eratosthenes">Sieve of Eratosthenes</span></h4>
+<pre>2&gt;:3g" "-!v\  g30          &lt;
+ |!`"O":+1_:.:03p&gt;03g+:"O"`|
+ @               ^  p3\" ":&lt;
+2 234567890123456789012345678901234567890123456789012345678901234567890123456789
+</pre>
+<h4><span class="mw-headline" id="Quine"><a href="https://esolangs.org/wiki/Quine" title="Quine">Quine</a></span></h4>
+<pre>01-&gt;1# +#&nbsp;:# 0# g# ,#&nbsp;:# 5# 8# *# 4# +# -# _@
+</pre>
+<p>Another one using string mode to put the program on the stack:
+</p>
+<pre>0 v
+ "&lt;@_ #! #: #,&lt;*2-1*92,*84,*25,+*92*4*55.0                                      
+</pre>
+<p>A short quine that doesn't use <code>g</code>:
+</p>
+<pre>&lt;@,*86,+2*48_,#! #:&lt;$"0
+</pre>
+<p>A slightly shorter version with a trailing space:
+</p>
+<pre>&lt;@.,+2*48_,#! #:&lt;$$"0 
+</pre>
+<p>One that includes a bit of text of a pre-decided length: 
+</p>
+<pre>:0g,:"~"`#@_1+0"Quines are Fun"&gt;_
+</pre>
+<p>Arbitrary text can be inserted in between the second set of quotes, though the text is limited to 58 characters.
+</p><p>A pseudo-quine which uses some Befunge-97 commands:
+</p>
+<pre>      060p070                                                           p'O80v
+    pb2*90p4$4&gt;                                                         $4$&gt;v&gt;
+  v4$&gt;4$&gt;4$&gt;4$&gt;#                                                        ARGH&gt;!
+ &lt;{[BEFUNGE_97]}&gt;                                                       FUNGE!
+ ##:-:##   #####*         4$*&gt;4$      &gt;060p&gt;    60g80g -!#v_  60g1+     60p60v
+ #vOOGAH               **&gt;4$&gt;^!!eg    nufeB^    $4$4$4 $4&lt;v#&lt;&lt;v-*2a::   v7-1g&lt;
+ #&gt;70g&gt;90g-!          #@_^Befunge!!   123456    123456 VvVv!#!&gt;Weird!   &gt;0ggv*
+  ^$4$4p07+1g07      ,a&lt;$4&lt;   &lt;$4$4&lt;  &lt;$4$4&lt;    &lt;$4$4&lt; &lt;&lt;#&lt;*-=-=-=-=-*  -=-=v*
+  &nbsp;::48*-#v_&gt;,4$&gt;    4$4$4     $4$4$  4$4$4$    4$4$4$ 4$^*!*   XXXXXX   XXX&gt; 
+     BOINK&gt;$60g1-7  0g+d2*    &nbsp;%'A+,1 $1$1$1    $1$1$1 $&gt;^&lt;$     HAR!!!  8888 
+        Befunge_is  such_a     pretty langua    ge,_is n't_i     t?_It_  8888 
+           looks_so much_l     ike_li ne_noi    se_and it's_     STILL_  ‘88’ 
+Turing-     Complet e!_Cam     ouflag e_your    code!! Confu     se_the       
+hell_out   of_every one_re     ading_ your_co  de._Oh, AND_y     ou.:-) ,o88o.
+ Once_this_thing_i   s_code   d,_rea  ding_it_back_ver ges_on   the_imp 888888
+  ossible._Obfusc     ate_the_obfus    cated!_Befunge_ debuggers_are__  888888
+   your_friends!       By:_Alexios     Chouchou las... X-X-X-X-X-X-X!   888888
+      -=*##*=-           \*****/         9797*  -=97=-&nbsp;!@-*=  *****     ‘"88P’
+                                                       *!@-*                  
+                                                       =*!@-                  
+                                                       -=*!@                  
+                                                       @-=*!                  
+</pre>
+<p>And it prints out:
+</p>
+<pre>      GHIJKLM                                                           UVWXYZ 
+    FGHIJKLMNOP                                                         VWXYZA 
+  EFGHIJKLMNOPQR                                                        WXYZAB 
+ EFGHIJKLMNOPQRST                                                       XYZABC 
+ FGHIJKL   PQRSTU         EFGHIJ      QRSTUV    ABCDEF HIJKL  OPQRS     YZABCD 
+ GHIJKLM               CDEFGHIJKLM    RSTUVW    BCDEFG IJKLMNOPQRSTUV   ZABCDE 
+ HIJKLMNOPQR          CDEFGHIJKLMNO   STUVWX    CDEFGH JKLMNOPQRSTUVW   ABCDEF 
+  JKLMNOPQRSTUV      CDEFGH   LMNOPQ  TUVWXY    DEFGHI KLMNOPQRSTUVWXY  BCDEFG 
+   LMNOPQRSTUVWXY    DEFGH     NOPQR  UVWXYZ    EFGHIJ LMNOPQ   UVWXYZ   DEFG  
+     OPQRSTUVWXYZA  DEFGHI     OPQRST VWXYZA    FGHIJK MNOPQ     WXYZAB  EFGH  
+        STUVWXYZAB  EFGHIJ     PQRSTU WXYZAB    GHIJKL NOPQR     XYZABC  FGHI  
+           WXYZABCD FGHIJK     QRSTUV XYZABC    HIJKLM OPQRS     YZABCD  GHIJ  
+MNOPQRS     YZABCDE GHIJKL     RSTUVW YZABCD    IJKLMN PQRST     ZABCDE        
+NOPQRSTU   YZABCDEF HIJKLM     STUVWX ZABCDEF  IJKLMNO QRSTU     ABCDEF HIJKLM 
+ PQRSTUVWXYZABCDEF   JKLMNO   STUVWX  ABCDEFGHIJKLMNOP RSTUVW   ABCDEFG IJKLMN 
+  RSTUVWXYZABCDEF     LMNOPQRSTUVWX    CDEFGHIJKLMNOPQ STUVWXYZABCDEFG  JKLMNO 
+   TUVWXYZABCDEF       NOPQRSTUVWX     DEFGHIJK MNOPQR TUVWXYZABCDEFG   KLMNOP 
+      XYZABCDE           QRSTUVW         GHIJK  NOPQRS UVWXY  BCDEF     LMNOPQ 
+                                                       VWXYZ                   
+                                                       WXYZA                   
+                                                       XYZAB                   
+                                                       YZABC
+</pre>
+<h4><span id="Simple_game_.28.22Less_or_More.22.29"></span><span class="mw-headline" id="Simple_game_(&quot;Less_or_More&quot;)">Simple game ("Less or More")</span></h4>
+<pre>vv  &lt;      &lt;                                                                   
+    2                                                                          
+    ^  v&lt;                                                                      
+ v1&lt;?&gt;3v4                                                                      
+    ^   ^                                                                      
+&gt;  &gt;?&gt; &nbsp;?&gt;5^                                                                   
+    v   v                                                                      
+ v9&lt;?&gt;7v6                                                                      
+    v  v&lt;                                                                      
+    8                                                                          
+    &gt;  &gt;   ^                                                                   
+ vv  &lt;      &lt;                                                                  
+     2                                                                         
+     ^  v&lt;                                                                     
+  v1&lt;?&gt;3v4                                                                     
+     ^   ^                                                                     
+ &gt;  &gt;?&gt; &nbsp;?&gt;5^                                                                  
+     v   v      v          ,*25         &lt;&lt;                                     
+  v9&lt;?&gt;7v6                              ,,                                     
+     v  v&lt;                              ""                                     
+     8                                  &gt;&lt;                                     
+     &gt;  &gt;   ^                           ""v                                    
+  &gt;*: &gt;0"!rebmun tupnI"&gt;:#,_$25*,:&amp;:99p`|^&lt;       _0"!niw uoY"&gt;:#,_$25*,@      
+      ^         &lt;                       &gt;:99g01-*+^
+</pre>
+<p>Another one (inspired by the one above):
+</p>
+<pre>v&gt;&gt;&gt; &gt; v&gt;&gt;&gt; &gt; v
+ 012 3  012 3
+ ^?^    ^?^
+&gt;&gt;?#v?4&gt;&gt;?#v?4v
+ v?v    v?v
+ 98765  98765
+ &gt;&gt;&gt;&gt;&gt; ^&gt;&gt;&gt;&gt;&gt; v
+v 0 + * +&nbsp;: 5 &lt;
+&gt;"!sseuG"&gt;:#,_v
+0v_v#:-&amp;:,+:5$&lt;
+, v&gt;0"!niw uoY"
++0&gt;:#,_$5:+,@
+:&gt;`0\"!"\v
+ v"small"_"gib"
+^&gt;" ooT"&gt;:#,_$5
+</pre>
+<h4><span id="Another_simple_game.28Tic-Tac-Toe.29"></span><span class="mw-headline" id="Another_simple_game(Tic-Tac-Toe)">Another simple game(Tic-Tac-Toe)</span></h4>
+<p>Create by User::PhongEsolang369
+</p>
+<pre>&gt;"EOT-CAT-CIT"&gt;:#,_52*,v                     
+x???v,gg20g10&lt;&lt;p20p10:1&lt;                         
+y???&gt;01g1+:01v|-4p20&lt;&gt;1."?",v                 
+t???XYv_v#-4p&lt;&gt;52*,#:^v&amp;p34&amp;&lt;                 
+&gt;1g03v  5&gt;$101p02g1+^$&gt;:43g\gv                
+gvg2g&lt;&gt;#2    vv:&amp;p34&lt;|   -"?"&lt;               
+3&gt;03g3gv*,v&lt;  &gt;43g\v&amp;&gt;"X"\43g\pv              
+0&gt;v#:++&lt;&gt;^"|! -"?"g&lt;^,"?".2,*25&lt;            
+^ &gt;"X"3*-vO&gt;$ 2."?",^                   
+p        &gt;""# #v_0"!NIW X"&gt;:#,_@        
+^301p\g34\5#&lt;  &gt;"O"3*-#v_0"!NIW O"&gt;:#,_@
+          2 , v-4:+1g30&lt;      v                                                 
+          &gt;*^#&gt;#v_103p&gt;103ggv  v&lt;                                               
+^            p30&lt;vgg303gg302&lt; &gt;  v                                              
+                 &gt;++: # "X"3*-^#^_0"!NIW X"&gt;:#,_@                               
+                  v!:&lt; "O WIN!"_v#!-*&lt;                                          
+                 @_, ^^ p&lt;     &gt; "O"3^                                          
+                      &gt;03^      v                                               
+                      | -4:+1g30&lt;                                               
+                      &gt;11g22g33g++:"X"3*-#v_0"!NIW X"&gt;:#,_@                     
+                         "O WIN!"_v#!*3"O"&lt;                                     
+               v-*3"X":++g13g22g31&lt;                                             
+               &gt;#v_0"!NIW X"&gt;:#,_@                                              
+                 &gt;"O"3*#v_"!NIW O"&gt;:#,_@                                        
+             #         v&gt;$$$$
+</pre>
+<h4><span class="mw-headline" id="Calculator">Calculator</span></h4>
+<p>Type 1 to add, 2 to subtract, 3 to multiply, 4 to divide.
+</p>
+<pre>"rotaluclaC egnufeB"&gt;:v
+                    |,&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+                    &gt;52*:,,"/4 *3 -2 +1"&gt;:v     ^^^^
+                                        |,&lt;     ^^^^
+                                        &gt;52*:,,v^^^^
+                                        v&lt;&lt;&lt;&lt;&lt;&lt;&lt;^^^^
+                                        &amp;       ^^^^
+                                       &nbsp;:       ^^^^
+                                        1       ^^^^
+                                        -       ^^^^
+                                       v_$&amp;&amp;+.$&gt;^^^^
+                                      &nbsp;:         ^^^
+                                       2         ^^^
+                                       -         ^^^
+                                      v_$&amp;&amp;-.$&gt;&gt;&gt;^^^
+                                     &nbsp;:           ^^
+                                      3           ^^
+                                      -           ^^
+                                     v_$&amp;&amp;*.$&gt;&gt;&gt;&gt;&gt;^^
+                                    &nbsp;:             ^
+                                     4             ^
+                                     -             ^
+                                    @_$&amp;&amp;/.$&gt;&gt;&gt;&gt;&gt;&gt;&gt;^
+</pre>
+<p>And another one:
+</p>
+<pre>025*"rotaluclaC egnufeB"&gt;:#,_&amp;&amp;&amp;v   &gt;v   &gt;v   &gt;v   &gt;0"!dilav toN"&gt;:#,_@
+                                &gt;:1-|&gt;:2-|&gt;:3-|&gt;:4-|
+                                    $    $    $    $
+                                    +    -    *    /
+                                    &gt;    &gt;    &gt;    &gt;.@
+</pre>
+<h4><span class="mw-headline" id="99_Bottles_of_Beer">99 Bottles of Beer</span></h4>
+<p>Unfortunately, it doesn't work on some Befunge-93 interpreters (since the code is too large to fit in the 80x25 playfield), but it will still work on most interpreters.
+</p>
+<pre>v           &gt;v                                            &gt;v                                                                            &gt;v     &gt;v
+&gt;992+*&gt;:.:1`|&gt;0" ,llaw eht no reeb fo selttob"&gt;:#,_$&gt;:.:1`|&gt;0".reeb fo selttob"&gt;:#,_$&gt;91+,0" ,dnuora ti ssap dna nwod eno ekaT"&gt;:#,_$1-:|&gt;:.:1`|&gt;0".llaw eht no reeb fo selttob"&gt;:#,_$&gt;91+:,,v
+            &gt;0" ,llaw eht no reeb fo elttob"&gt;:#,_$  ^     &gt;0".reeb fo elttob"&gt;:#,_$  ^                                                  v      &gt;0".llaw eht no reeb fo elttob"&gt;:#,_$  ^
+                                                                                                                                        &gt;0".llaw eht no reeb fo selttob erom on"&gt;:#,_$v
+      ^                                                                                                                                                                                      &lt;
+                               &gt;  v                                                                         &gt;  v                                                                          
+                             @&lt;|,:&lt;"Go to the store and buy some more, 99 bottles of beer on the wall.",+91&lt;|,:&lt;"No more bottles of beer on the wall, no more bottles of beer."0,,:+91&lt;
+                              ^&lt;                                                                           ^&lt;
+</pre>
+<p>Here's one that DOES work on all interpreters (80x25 playfield): (by <a href="https://esolangs.org/wiki/User:Tomrs123_2" title="User:Tomrs123 2">User:Tomrs123_2</a>)
+</p>
+<pre>55+55+*1-&gt;:." ,llaw eht no reeb fo selttob"v
+            v,,,,,,,,,,,,,,,,,,,,,,,,,,,,, &lt;
+            &gt;:.".reeb fo selttob"v
+               v,,,,,,,,,,,,,,,, &lt;
+               &gt;55+," ,dnuora ti ssap dna nwod eno ekaT"v
+                    v,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,, &lt;
+                    &gt;1-:.".llaw eht no reeb fo selttob"v
+                         v,,,,,,,,,,,,,,,,,,,,,,,,,,,, &lt;
+                         &gt;55+:,,:2-v
+         ^                         _v
+v                                +55&lt;
+&gt;".reeb fo selttob 2 ,llaw eht no reeb fo selttob 2"v
+v ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,, &lt;
+&gt;:,".llaw eht no reeb fo elttob 1 ,dnuora ti ssap dna nwod eno ekaT"v
+v ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   &lt;
+&gt;::,,".reeb fo elttob 1 ,llaw eht no reeb fo elttob 1"v
+v,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,      &lt;
+&gt;:,".llaw eht no reeb fo selttob erom on ,dnuora ti ssap dna nwod eno ekaT"v
+v,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   &lt;
+&gt;55+:,".reeb fo selttob erom on ,llaw eht no reeb fo selttob erom oN"v
+v,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,       &lt;
+&gt;,".llaw eht no reeb fo selttob 99 ,erom emos yub dna erots eht ot oG"v
+@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   &lt;
+</pre>
+<p>And here's one that's even shorter! (By <a href="https://esolangs.org/wiki/User:Darkloyd255" title="User:Darkloyd255">user:Darkloyd255</a>)
+</p>
+<pre>29+9*&gt;:. 0 " ,llaw eht no reeb fo selttob " &gt;:#,_ $v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+      v                                            &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+      &gt;&nbsp;:. 0 49+ "!reeb fo selttob " &gt;:#,_ $       v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+      v                                            &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+      &gt; 0 " ,dnuora ti ssap ,nwod eno ekaT" &gt;:#,_ $ 1- v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+   &gt; ^v                                                &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+   ^_v&gt;&nbsp;:. 0 49+ ".llaw eht no reeb fo selttob " &gt;:#,_ $  v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+    ^:                                                    &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+     &gt; 0 " ,llaw eht no reeb fo selttob erom oN" &gt;:#,_    v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+     v                                                    &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+     &gt; 49+ "...reeb fo selttob erom on"   &gt;:#,_ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+     v                                          &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+     &gt;",erom emos yub ,erots eht ot oG" &gt;:#,_  v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+     v                                         &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+     &gt; "!llaw eht no reeb fo selttob 99"&gt;:#,_$@      
+</pre>
+<h4><span class="mw-headline" id="Random_Number_Generator">Random Number Generator</span></h4>
+<p>Input a positive integer n and output an integer chosen uniformly at random from [0,n)
+</p>
+<pre>&amp; :v&gt;00g2/.@
+v00_^#!`/2g00:&lt;
+&gt;0p:1&gt;&gt;:10p`&nbsp;!|
+&gt;+00p^?&lt;*2g01:&lt;
+^ g00:&lt;
+</pre>
+<h4><span id="A.2BB_Problem"></span><span class="mw-headline" id="A+B_Problem"><a href="https://esolangs.org/wiki/A%2BB_Problem" title="A+B Problem">A+B Problem</a></span></h4>
+<pre>&amp;&amp;+.@
+</pre>
+<h4><span class="mw-headline" id="Do_Nothing">Do Nothing</span></h4>
+<pre>v@
+&gt;^
+</pre>
+<p>Or simply:
+</p>
+<pre>@
+</pre>
+<h3><span class="mw-headline" id="Befunge-98">Befunge-98</span></h3>
+<dl><dd><i>Main article: <a href="https://esolangs.org/wiki/Funge-98" title="Funge-98">Funge-98</a></i></dd></dl>
+<h4><span id="Hello.2C_world.21_.28without_string_reversion.29"></span><span class="mw-headline" id="Hello,_world!_(without_string_reversion)">Hello, world! (without string reversion)</span></h4>
+<pre>&lt;&gt;&gt;#;&gt;:#,_@#:"Hello, World!"
+</pre>
+<h4><span class="mw-headline" id="Shorter_version_of_the_previous_one">Shorter version of the previous one</span></h4>
+<pre>&lt;&gt;:#,_# @#"Hello, World!"
+</pre>
+<h4><span class="mw-headline" id="One_character_shorter">One character shorter</span></h4>
+<pre>&lt;&gt;:#,_@#:"Hello, World!"
+</pre>
+<h4><span class="mw-headline" id="Multi-line_Hello_World_without_string_reversion">Multi-line Hello World without string reversion</span></h4>
+<pre>&lt;v"Hello, World!"
+ &gt;:v
+ ^,_@
+</pre>
+<h4><span id="Yet_another_.22Hello.2C_world.22"></span><span class="mw-headline" id="Yet_another_&quot;Hello,_world&quot;">Yet another "Hello, world"</span></h4>
+<pre>;Hello, World!; &gt;00ga6*1--&gt;#@_1&gt;:#&lt;&gt;#&lt;0#&lt;g#&lt;:#&lt;a#&lt;6#&lt;*#&lt;1#&lt;-#&lt;-#&lt;&gt;#+&gt;#1&gt;#,_$$@
+</pre>
+<p>This basically prints the characters between the semicolons.
+</p>
+<h4><span class="mw-headline" id="1D_Factorial">1D Factorial</span></h4>
+<pre>5&nbsp;:&gt;&gt;#;1-:48*+01p*01g48*-#;1#+-#1:#&lt;_$.@
+</pre>
+<p>(the 5 is the input number)
+</p>
+<h4><span class="mw-headline" id="Convert_binary_number_to_decimal">Convert binary number to decimal</span></h4>
+<pre>v ;11101010;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;a0g68*-90g68*-2*+80g68*-4*+70g68*-8*+v
+@.+***288-*86g03+**88-*86g04+**84-*86g05+**44-*86g06&lt;
+</pre>
+<p>Just insert an 8-bit number between the semicolons in the first line.
+</p>
+<h4><span id="Looping_counter_.28with_newlines.29"></span><span class="mw-headline" id="Looping_counter_(with_newlines)"><a href="https://esolangs.org/wiki/Looping_counter" title="Looping counter">Looping counter</a> (with newlines)</span></h4>
+<pre>1v,*25&lt;                                                                         
+ 1    .                                                                         
+ &gt;+:  ^
+</pre>
+<h4><span class="mw-headline" id="The_Twelve_Days_of_Befungemas">The Twelve Days of Befungemas</span></h4>
+<p>Prints the entirety of the song "Twelve Days of Christmas".
+</p>
+<pre>0 &gt;: 0 " eht nO" &gt;:#,_ $&nbsp;:#v_"tsrif"       &gt;:#,_ $                                           v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+                           &gt;1-:#v_"dnoces" ^   &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                &gt;1-:#v_"driht" ^     &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+                                     &gt;1-:#v_"htruof" ^   &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+                                          &gt;1-:#v_"htfif" ^    &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+                                               &gt;1-:#v_"htxis" ^      &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+                                                    &gt;1-:#v_"htneves" ^   &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+                                                         &gt;1-:#v_"hthgie" ^   &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+                                                              &gt;1-:#v_"htnin" ^    &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+                                                                   &gt;1-:#v_"htnet" ^       &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+ &gt;^                                                                     &gt;1-:#v_"htnevele" ^                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+                                                                             &gt;1-"htflewt" ^                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+   v                                                                                         &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+   &gt; 0 49+ ",em ot evag evol eurt ym samtsirhc fo yad " &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+   v                                                            &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+   &gt; :92+\`#v_&gt; 0 49+ "gnimmurd sremmurd 21" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+   v        &lt;                                        &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+   &gt; :91+\`#v_&gt; 0 49+ "gnipip srepip nevelE" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+   v        &lt;                                        &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+   &gt; :9\`#v_&gt; 0 49+ "gnipael-a sdrol neT" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+   v      &lt;                                       &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+   &gt; :8\`#v_&gt; 0 49+ "gnicnad seidal eniN" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+   v      &lt;                                       &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+   &gt; :7\`#v_&gt; 0 49+ "gniklim a sdiam thgiE" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+   v      &lt;                                         &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+   &gt; :6\`#v_&gt; 0 49+ "gnimmiws-a snaws neveS" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+   v      &lt;                                          &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+ | &gt; :5\`#v_&gt; 0 49+ "gniyal-a eseeg xiS" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+ @ v      &lt;                                      &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+ # &gt; :4\`#v_&gt; 0 49+ "sgnir nedlog eviF" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+&nbsp;! v      &lt;                                     &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+ ` &gt; :3\`#v_&gt; 0 49+ "sdrib gnillac ruoF" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+ + v      &lt;                                      &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+ 2 &gt; :2\`#v_&gt; 0 49+ "sneh hcnerF eerhT" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+ 9 v      &lt;                                     &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+&nbsp;: &gt; :1\`#v_&gt; 0 49+ "dna sevod-eltrut owt" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+ + v      &lt;                                        &lt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+ 1 &gt; :0\`#v_&gt; 0 49+ ".eert raep a ni egdirtrap a" &gt;:#,_ $ v                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+ ^        &lt;                                               &lt;      
+</pre>
+<h2><span class="mw-headline" id="Interpreters">Interpreters</span></h2>
+<h3><span class="mw-headline" id="Befunge-93_Self-Interpreter">Befunge-93 Self-Interpreter</span></h3>
+<p>Reads a Befunge-93 program from stdin and runs it. Input program cannot be more than 20 lines high. Provide input to program in same file using <code>;</code> character to separate program from input. If you give the interpreter as input to itself, be sure to decrement the <code>4</code> in the middle of <code>*54p0</code> on the bottom line. Yes, you may provide it as input to itself running itself too, but decrement that number for each iteration.
+</p>
+<pre>&lt;xyXYvp01&lt;&gt;110vv5_v#`0+1:_v#+!-"g"\&lt;v"&lt;":::&lt;&gt;1v#p03-1_&gt;! g20gp00g1+0v25p
+v2g02 &lt; p0 20p&lt;+vp020p01-10$_:"p"-!^&gt;&gt;-!\ v^ &lt;&gt;0p20pv|!*-";"\+1::~p0&lt;
+v2-10&lt;^v# ^#&lt;  &lt;&lt;$&lt;       &lt; ^+!-"_"\+!-"?"&lt;&gt;#^_1v&gt;vp&lt;:^00 _$20g1+20p^
+v21p010&gt;#&lt;40g20v&gt;&nbsp;%:40p5+g:92p:75*1--00g!\#^_00p$v&gt;4v&gt;91+-^
+&lt;3+g01g 03p04+g&lt;^\++g04g02:*54p03:%\++g03g01:"P"&lt;&lt;p0&lt;
+</pre>
+<h3><span class="mw-headline" id="befunge93.js">befunge93.js</span></h3>
+<p><a rel="nofollow" class="external text" href="https://github.com/amicloud/befunge93">befunge93.js</a> is a Befunge-93 interpreter written in Javascript available as an <a rel="nofollow" class="external text" href="https://www.npmjs.com/package/befunge93">npm</a> package to use in your own applications or make your own IDE or interactive interpreter.
+</p><p><a rel="nofollow" class="external text" href="https://amicloud.github.io/fungide/">Fungide</a> is an interactive interpreter powered by befunge93.js.  
+</p><p>Features:
+</p>
+<ul><li>Decent UI</li>
+<li>Visual program execution</li>
+<li>Crawl or Step through your code</li>
+<li>Can run your program without UI updating for fast execution</li></ul>
+<h3><span class="mw-headline" id="BefunExec">BefunExec</span></h3>
+<p><a rel="nofollow" class="external text" href="http://www.mikescher.de/programs/view/BefunUtils">BefunExec</a> is a befunge-93 interpreter written in C#. (<a rel="nofollow" class="external text" href="https://github.com/Mikescher/BefunExec">On Github</a>)  
+It only understands the befunge-93 instruction set but can work with program sizes greater than 80x25.
+</p><p>It has advanced features like
+</p>
+<ul><li>breakpoints</li>
+<li>stepping the instruction pointer backwards</li>
+<li>showing a graph of the possible program flow paths</li>
+<li>context-aware syntax highlighting</li>
+<li>supporting programs with extended size (tested with an 2000x12039 program)</li></ul>
+<h3><span class="mw-headline" id="jsFunge_IDE">jsFunge IDE</span></h3>
+<p><a rel="nofollow" class="external text" href="http://esolang.rutteric.com/fungejs/">jsFunge</a> is a Befunge-93 interpreter written in Javascript.
+It also optionally allows use of some Befunge-97 instructions and can work with arbitrarily-sized programs.
+</p><p>It has most of the features of BefunExec, plus:
+</p>
+<ul><li>Multidirectional Grid Editing</li>
+<li>Cell Annotations</li>
+<li>Shareable links to annotated programs (a la TryItOnline)</li>
+<li>Continuously variable speed setting</li>
+<li>Non-blocking keyboard I/O</li>
+<li>I/O via xterm emulator</li>
+<li>Translation, rotation, and reflection of selected regions</li>
+<li>Somewhat usable on mobile devices</li></ul>
+<h3><span class="mw-headline" id="Befunge_JavaScript_interpreter"><a href="https://esolangs.org/wiki/Befunge_JavaScript_interpreter" title="Befunge JavaScript interpreter">Befunge JavaScript interpreter</a></span></h3>
+<p>It is a Befunge-93 interpreter by <a href="https://esolangs.org/wiki/User:None1" title="User:None1">User:None1</a>.
+</p><p>It has the following features:
+</p>
+<ul><li>Non-interactive I/O (since JavaScript doesn't have input)</li>
+<li>Division or modulo by 0 results in 0</li>
+<li>Unrestricted size of playfield</li></ul>
+<h2><span class="mw-headline" id="Related_languages">Related languages</span></h2>
+<p>Befunge was preceded in 1991 by a similar but less featureful language <a href="https://esolangs.org/wiki/Biota" title="Biota">Biota</a>, which was designed for experiments in self-reproduction.  It was followed soon after, in 1994, by another similar language, <a href="https://esolangs.org/wiki/Orthagonal" title="Orthagonal">Orthagonal</a>, the design of which was spurred by a discussion on alt.folklore.computers.  Each of these three languages originated (as far as anyone can tell) completely independently of the other two.
+</p><p>Befunge has also provided inspiration to the design of subsequent languages, the most similar of these are known as <a href="https://esolangs.org/wiki/Fungeoid" title="Fungeoid">fungeoids</a>.  Most of the languages are not similar enough to be called direct descendants, but often the author mentions the influence of Befunge in the accompanying commentary.  Fungeoid languages include
+</p>
+<ul><li><a href="https://esolangs.org/wiki/Wierd" title="Wierd">Wierd</a>, a two-dimensional <a href="https://esolangs.org/wiki/Turing_tarpit" title="Turing tarpit">Turing tarpit</a></li>
+<li><a href="https://esolangs.org/wiki/Befreak" title="Befreak">Befreak</a>, a reversible language</li>
+<li><a href="https://esolangs.org/wiki/PATH" title="PATH">PATH</a>, which adds elements of <a href="https://esolangs.org/wiki/Brainfuck" title="Brainfuck">Brainfuck</a></li>
+<li><a href="https://esolangs.org/wiki/Flobnar" title="Flobnar">Flobnar</a>, a "functional-programming" fungeoid</li>
+<li><a href="https://esolangs.org/wiki/Fish" title="Fish">&gt;&lt;&gt;</a>, a two-dimensional esolang inspired by Befunge</li>
+<li><a href="https://esolangs.org/wiki/Ndim" title="Ndim">Ndim</a>, a multidimensional language in which the only working memory available is the code space itself</li>
+<li><a href="https://esolangs.org/wiki/Nopfunge" title="Nopfunge">Nopfunge</a> is a minimalization of Befunge. It has only the direction changing commands but remains Turing complete.</li></ul>
+<h2><span class="mw-headline" id="External_resources">External resources</span></h2>
+<h3><span class="mw-headline" id="Befunge-93">Befunge-93</span></h3>
+<ul><li><a rel="nofollow" class="external text" href="https://catseye.tc/projects/befunge93/doc/befunge93.html">Befunge-93 documentation.</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.tutorialspoint.com/compile_befunge_online.php">Befunge-93 Online Compilation.</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.quirkster.com/iano/js/befunge.html">JavaScript Befunge-93 interpreter.</a></li>
+<li><a rel="nofollow" class="external text" href="https://github.com/programble/befungee">befungee</a>, a Befunge-93 interpreter written in python, with a debugger and a concurrent mode.</li>
+<li><a rel="nofollow" class="external text" href="http://bephunge.sadowl.com/">Bephunge</a>, an implementation of Befunge-93 in PHP (command-line) (<a rel="nofollow" class="external text" href="https://github.com/graue/esofiles/blob/master/befunge/impl/bephunge.phps">mirror</a> in <a href="https://esolangs.org/wiki/The_Esoteric_File_Archive" title="The Esoteric File Archive">the Esoteric File Archive</a>).</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/graue/esofiles/tree/master/befunge/src/">Befunge programs</a> in <a href="https://esolangs.org/wiki/The_Esoteric_File_Archive" title="The Esoteric File Archive">the Esoteric File Archive</a>.</li>
+<li><a rel="nofollow" class="external text" href="https://sourceforge.net/projects/yabi93/">YaBI93</a> - multiplatform Befunge93 interpreter (with IDE) for Java 1.5.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/serprex/Befunge">Marsh/Bejit/funge.py/bf.vim</a> Fast interpreters/quasi JITs &amp; a vim debug mode. <a rel="nofollow" class="external text" href="https://serprex.github.io/Befunge">now with a WASM JIT online</a></li>
+<li><a rel="nofollow" class="external text" href="http://befunge.aurlien.net/">Another interpreter in JavaScript</a> - (<a rel="nofollow" class="external text" href="https://github.com/arnemart/befungius">On GitHub</a>)</li>
+<li><a rel="nofollow" class="external text" href="https://adrianton3.github.io/befunjit/demos/visualizer-lazy/visualizer.html">Befunjit</a> - A just-in-time compiler for Befunge-93</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/nilp0inter/awkfunge">awkfunge</a> Befunge-93 interpreter written in AWK.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/CzechsMix/FungePP">FungePP</a> Interpreter for Funge++, a Procedural Befunge-93 Extension, written in C++</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/Mikescher/BefunCompile">BefunCompile</a> a restricted Befunge-93 to C (and C#, and Python) compiler</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/fbastos1/beefunge">Beefunge</a> A Befunge-93 graphical IDE written in C++. Features a field as large as Funge-98. Currently under testing and development.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/DarkKitsune/NemFunge93">NemFunge93</a> Command line Befunge-93 interpreter written in imperative Nemerle for .NET and Mono.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/FreedomSka/befunge">FreedomSka/befunge</a> - More befunge code examples</li>
+<li><a rel="nofollow" class="external text" href="https://befunje.ivan.sh/">Befunje</a> - Befunge-93 interpreter with visualization</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/amicloud/befunge93">befunge93.js</a> is a Befunge-93 interpreter written in Javascript available as an <a rel="nofollow" class="external text" href="https://www.npmjs.com/package/befunge93">npm</a> package</li>
+<li><a rel="nofollow" class="external text" href="https://amicloud.github.io/fungide/">Fungide</a> is a visual interactive interpreter powered by befunge93.js.</li>
+<li><a rel="nofollow" class="external text" href="http://esolang.rutteric.com/fungejs/index.html">jsFunge</a> is a fully-featured browser-based Befunge-93 development environment.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/Camroku/befunpy">BefunPY</a> is a Befunge-93 interpreter written in Python with extension support and a few built-in extensions</li>
+<li><a rel="nofollow" class="external text" href="https://git.filmroellchen.eu/filmroellchen/boxfunge">Boxfunge</a> is a Befunge-93 interpreter and just-in-time-compiler written in Rust.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/DoctorDanD/befunge-93-plus">Befunge-93+</a> is another interpreter for Befunge-93 written in Rust. It also expands the playing field to a near-infinite size.</li>
+<li><a rel="nofollow" class="external text" href="https://none-none1.github.io/Interpret-Esolangs-Online/">Interpret Esolangs Online</a> is a webpage by <a href="https://esolangs.org/wiki/User:None1" title="User:None1">User:None1</a> that can run programs in many esolangs including Befunge-93. It supports unrestricted size of playfield.</li>
+<li><a rel="nofollow" class="external text" href="https://www.luogu.com/article/82g3vjyv">A Chinese-language explanation of Befunge-93</a> on Luogu <b>NOTE</b>: This page may contain mistakes. The division command actually rounds down. The "skip" command actually skips a cell.</li>
+<li><a rel="nofollow" class="external text" href="https://codeberg.org/zhuriel/hardfunge">Hardfunge</a> - Befunge implemented in hardware via SpinalHDL.</li></ul>
+<h3><span class="mw-headline" id="Befunge-98_and_beyond">Befunge-98 and beyond</span></h3>
+<ul><li><a rel="nofollow" class="external text" href="https://catseye.tc/node/Funge-98.html">Funge-98 documentation.</a></li>
+<li><a rel="nofollow" class="external text" href="https://codeberg.org/catseye/Funge-98/src/branch/master/doc/funge98.markdown">Funge-98 specification</a></li>
+<li><a rel="nofollow" class="external text" href="http://quadium.net/funge/">vsync's Funge stuff.</a></li>
+<li><a rel="nofollow" class="external text" href="https://github.com/tngreene/BefungeSharp">BefungeSharp</a> A Funge-98 IDE written in C#. Features a command-line editor and a compliant interpreter.</li>
+<li><a rel="nofollow" class="external text" href="https://web.archive.org/web/20070322234225/http://www.teepop.net/fungus/">Fungus</a> <i>(from the <a href="https://en.wikipedia.org/wiki/Wayback_Machine" class="extiw" title="wikipedia:Wayback Machine">Wayback Machine</a>; retrieved on 22 March 2007)</i> - a nice Befunge-98 IDE for Win32.  Warning: its interperter is not fully standards compliant.</li>
+<li><a rel="nofollow" class="external text" href="https://web.archive.org/web/20060925154455/http://kotisivu.mtv3.fi/quux/befunge.html">mooz' Befunge page</a> <i>(from the <a href="https://en.wikipedia.org/wiki/Wayback_Machine" class="extiw" title="wikipedia:Wayback Machine">Wayback Machine</a>; retrieved on 25 September 2006)</i> - contains a Javascript interpreter and several interesting Befunge programs.</li>
+<li><a rel="nofollow" class="external text" href="http://www.purplehatstands.com/bequnge">BeQunge</a> A cross-platform Funge-98 interpreter, code editor, and debugger. Works in any number of dimensions.</li>
+<li><a rel="nofollow" class="external text" href="http://www.quote-egnufeb-quote-greaterthan-colon-hash-comma-underscore-at.info/befunge/">J^4: Befunge</a> Jeffrey Lee's Befunge site, features plenty of interesting programs.</li>
+<li><a rel="nofollow" class="external text" href="http://www.iki.fi/deewiant/">Mycology and CCBI</a> A complete Befunge-98 test suite based on the specification, and an interpreter which passes all the tests.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/VorpalBlade/cfunge">cfunge</a> - Small fast Befunge-98 interpreter in C, standard compliant.</li>
+<li><a rel="nofollow" class="external text" href="https://web.archive.org/web/20220426161352/http://rcfunge98.com/index.html">Rc/Funge-98</a> - Compliant Funge-98 implementation in C; diagnostics, tutorials and documentation, fingerprints include the TRDS time traveler.</li>
+<li><a rel="nofollow" class="external text" href="http://cubonegro.orgfree.com/sponge/sponge.html">Sponge</a> - a compiler (in Common Lisp) from a tiny subset of Scheme to Befunge 98.</li>
+<li><a rel="nofollow" class="external text" href="http://mearie.org/projects/pyfunge/">PyFunge</a> - A Befunge-93/Funge-98 interpreter in Python. Its goal is a fully functional, compliant and optimizing implementation of Funge-98.</li>
+<li><a rel="nofollow" class="external text" href="http://hackage.haskell.org/package/Fungi">Fungi</a> - A standards compliant Funge-98 interpreter and debugger written in Haskell.</li>
+<li><a rel="nofollow" class="external text" href="https://web.archive.org/web/20200426013923/https://tech.labs.oliverwyman.com/blog/2012/08/25/tdd-for-esoteric-programming-languages-using-clojure-and-befunge/">Closidrium</a> <i>(from the <a href="https://en.wikipedia.org/wiki/Wayback_Machine" class="extiw" title="wikipedia:Wayback Machine">Wayback Machine</a>; retrieved on 26 April 2020)</i> - Author retrospective of creating a Befunge-98 Interpreter in Clojure.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/TieSoul/Multilang">Multilang</a> - A shell supporting multiple languages, including Befunge-98.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/Mikescher/BefunGen">BefunGen</a> - A Befunge compiler / code generator, compiles to Befunge code from a c-like language</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/electrodude/fungewars">Fungewars</a> - A programming game in Funge-98.</li></ul>
+<!-- 
+NewPP limit report
+Cached time: 20260606073734
+Cache expiry: 86400
+Reduced expiry: false
+Complications: [show‐toc]
+CPU time usage: 0.061 seconds
+Real time usage: 0.091 seconds
+Preprocessor visited node count: 340/1000000
+Post‐expand include size: 3394/2097152 bytes
+Template argument size: 1087/2097152 bytes
+Highest expansion depth: 5/100
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 55429/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    8.396      1 -total
+ 64.77%    5.438      1 Template:Infobox_proglang
+ 15.47%    1.299      3 Template:Wayback
+  7.45%    0.626      3 Template:Catseye
+-->
+
+<!-- Saved in parser cache with key esolang_wiki:pcache:idhash:1005-0!canonical and timestamp 20260606073739 and revision id 183135. Rendering was triggered because: edit-page
+ -->
+</div>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://esolangs.org/w/index.php?title=Befunge&amp;oldid=183135">https://esolangs.org/w/index.php?title=Befunge&amp;oldid=183135</a>"</div></div>
+		<div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="https://esolangs.org/wiki/Special:Categories" title="Special:Categories">Categories</a>: <ul><li><a href="https://esolangs.org/wiki/Category:Languages" title="Category:Languages">Languages</a></li><li><a href="https://esolangs.org/wiki/Category:Stack-based" title="Category:Stack-based">Stack-based</a></li><li><a href="https://esolangs.org/wiki/Category:Push-down_automata" title="Category:Push-down automata">Push-down automata</a></li><li><a href="https://esolangs.org/wiki/Category:Turing_complete" title="Category:Turing complete">Turing complete</a></li><li><a href="https://esolangs.org/wiki/Category:Two-dimensional_languages" title="Category:Two-dimensional languages">Two-dimensional languages</a></li><li><a href="https://esolangs.org/wiki/Category:Implemented" title="Category:Implemented">Implemented</a></li><li><a href="https://esolangs.org/wiki/Category:Low-level" title="Category:Low-level">Low-level</a></li><li><a href="https://esolangs.org/wiki/Category:Self-modifying" title="Category:Self-modifying">Self-modifying</a></li><li><a href="https://esolangs.org/wiki/Category:1993" title="Category:1993">1993</a></li></ul></div></div>
+	</div>
+</div>
+
+<div id="mw-navigation">
+	<h2>Navigation menu</h2>
+	<div id="mw-head">
+		
+<nav id="p-personal" class="mw-portlet mw-portlet-personal vector-user-menu-legacy vector-menu" aria-labelledby="p-personal-label" role="navigation">
+	<h3 id="p-personal-label" class="vector-menu-heading ">
+		<span class="vector-menu-heading-label">Personal tools</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="pt-createaccount" class="mw-list-item"><a href="https://esolangs.org/w/index.php?title=Special:CreateAccount&amp;returnto=Befunge" title="You are encouraged to create an account and log in; however, it is not mandatory"><span>Create account</span></a></li><li id="pt-login" class="mw-list-item"><a href="https://esolangs.org/w/index.php?title=Special:UserLogin&amp;returnto=Befunge" title="You are encouraged to log in; however, it is not mandatory [alt-shift-o]" accesskey="o"><span>Log in</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+		<div id="left-navigation">
+			
+<nav id="p-namespaces" class="mw-portlet mw-portlet-namespaces vector-menu-tabs vector-menu-tabs-legacy vector-menu" aria-labelledby="p-namespaces-label" role="navigation">
+	<h3 id="p-namespaces-label" class="vector-menu-heading ">
+		<span class="vector-menu-heading-label">Namespaces</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-nstab-main" class="selected mw-list-item"><a href="https://esolangs.org/wiki/Befunge" title="View the content page [alt-shift-c]" accesskey="c"><span>Page</span></a></li><li id="ca-talk" class="mw-list-item"><a href="https://esolangs.org/wiki/Talk:Befunge" rel="discussion" title="Discussion about the content page [alt-shift-t]" accesskey="t"><span>Discussion</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+			
+<nav id="p-variants" class="mw-portlet mw-portlet-variants emptyPortlet vector-menu-dropdown vector-menu" aria-labelledby="p-variants-label" role="navigation">
+	<input type="checkbox" id="p-variants-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-p-variants" class="vector-menu-checkbox" aria-labelledby="p-variants-label">
+	<label id="p-variants-label" class="vector-menu-heading ">
+		<span class="vector-menu-heading-label">English</span>
+	</label>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</nav>
+
+		</div>
+		<div id="right-navigation">
+			
+<nav id="p-views" class="mw-portlet mw-portlet-views vector-menu-tabs vector-menu-tabs-legacy vector-menu" aria-labelledby="p-views-label" role="navigation">
+	<h3 id="p-views-label" class="vector-menu-heading ">
+		<span class="vector-menu-heading-label">Views</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-view" class="selected mw-list-item collapsible"><a href="https://esolangs.org/wiki/Befunge"><span>Read</span></a></li><li id="ca-viewsource" class="mw-list-item collapsible"><a href="https://esolangs.org/w/index.php?title=Befunge&amp;action=edit" title="This page is protected.
+You can view its source [alt-shift-e]" accesskey="e"><span>View source</span></a></li><li id="ca-history" class="mw-list-item collapsible"><a href="https://esolangs.org/w/index.php?title=Befunge&amp;action=history" title="Past revisions of this page [alt-shift-h]" accesskey="h"><span>View history</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+			
+<nav id="p-cactions" class="mw-portlet mw-portlet-cactions emptyPortlet vector-menu-dropdown vector-menu" aria-labelledby="p-cactions-label" role="navigation" title="More options">
+	<input type="checkbox" id="p-cactions-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-p-cactions" class="vector-menu-checkbox" aria-labelledby="p-cactions-label">
+	<label id="p-cactions-label" class="vector-menu-heading ">
+		<span class="vector-menu-heading-label">More</span>
+	</label>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</nav>
+
+			
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<h3>Search</h3>
+	<form action="https://esolangs.org/w/index.php" id="searchform" class="vector-search-box-form">
+		<div id="simpleSearch" class="vector-search-box-inner" data-search-loc="header-navigation">
+			<input class="vector-search-box-input" type="search" name="search" placeholder="Search Esolang" aria-label="Search Esolang" autocapitalize="sentences" title="Search Esolang [alt-shift-f]" accesskey="f" id="searchInput">
+			<input type="hidden" name="title" value="Special:Search">
+			<input id="mw-searchButton" class="searchButton mw-fallbackSearchButton" type="submit" name="fulltext" title="Search the pages for this text" value="Search">
+			<input id="searchButton" class="searchButton" type="submit" name="go" title="Go to a page with this exact name if it exists" value="Go">
+		</div>
+	</form>
+</div>
+
+		</div>
+	</div>
+	
+<div id="mw-panel" class="vector-legacy-sidebar">
+	<div id="p-logo" role="banner">
+		<a class="mw-wiki-logo" href="https://esolangs.org/wiki/Main_Page" title="Visit the main page"></a>
+	</div>
+	
+<nav id="p-navigation" class="mw-portlet mw-portlet-navigation vector-menu-portal portal vector-menu" aria-labelledby="p-navigation-label" role="navigation">
+	<h3 id="p-navigation-label" class="vector-menu-heading ">
+		<span class="vector-menu-heading-label">Navigation</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-mainpage-description" class="mw-list-item"><a href="https://esolangs.org/wiki/Main_Page" title="Visit the main page [alt-shift-z]" accesskey="z"><span>Main page</span></a></li><li id="n-portal" class="mw-list-item"><a href="https://esolangs.org/wiki/Esolang:Community_portal" title="About the project, what you can do, where to find things"><span>Community portal</span></a></li><li id="n-Language-list" class="mw-list-item"><a href="https://esolangs.org/wiki/Language_list"><span>Language list</span></a></li><li id="n-Browse-by-category" class="mw-list-item"><a href="https://esolangs.org/wiki/Esolang:Categorization"><span>Browse by category</span></a></li><li id="n-recentchanges" class="mw-list-item"><a href="https://esolangs.org/wiki/Special:RecentChanges" title="A list of recent changes in the wiki [alt-shift-r]" accesskey="r"><span>Recent changes</span></a></li><li id="n-randompage" class="mw-list-item"><a href="https://esolangs.org/wiki/Special:Random" title="Load a random page [alt-shift-x]" accesskey="x"><span>Random page</span></a></li><li id="n-help" class="mw-list-item"><a href="https://esolangs.org/wiki/Esolang:Help" title="The place to find out"><span>Help</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+	
+<nav id="p-tb" class="mw-portlet mw-portlet-tb vector-menu-portal portal vector-menu" aria-labelledby="p-tb-label" role="navigation">
+	<h3 id="p-tb-label" class="vector-menu-heading ">
+		<span class="vector-menu-heading-label">Tools</span>
+	</h3>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="https://esolangs.org/wiki/Special:WhatLinksHere/Befunge" title="A list of all wiki pages that link here [alt-shift-j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="https://esolangs.org/wiki/Special:RecentChangesLinked/Befunge" rel="nofollow" title="Recent changes in pages linked from this page [alt-shift-k]" accesskey="k"><span>Related changes</span></a></li><li id="t-specialpages" class="mw-list-item"><a href="https://esolangs.org/wiki/Special:SpecialPages" title="A list of all special pages [alt-shift-q]" accesskey="q"><span>Special pages</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [alt-shift-p]" accesskey="p"><span>Printable version</span></a></li><li id="t-permalink" class="mw-list-item"><a href="https://esolangs.org/w/index.php?title=Befunge&amp;oldid=183135" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="https://esolangs.org/w/index.php?title=Befunge&amp;action=info" title="More information about this page"><span>Page information</span></a></li>
+		</ul>
+		
+	</div>
+</nav>
+
+	
+</div>
+
+</div>
+
+<footer id="footer" class="mw-footer" role="contentinfo">
+	<ul id="footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 6 June 2026, at 07:37.</li>
+	<li id="footer-info-copyright">Content is available under <a href="https://esolangs.org/wiki/Esolang:Copyrights" title="Esolang:Copyrights">CC0 public domain dedication</a>.</li>
+</ul>
+
+	<ul id="footer-places">
+	<li id="footer-places-about"><a href="https://esolangs.org/wiki/Esolang:About">About Esolang</a></li>
+	<li id="footer-places-disclaimers"><a href="https://esolangs.org/wiki/Esolang:General_disclaimer">Disclaimers</a></li>
+</ul>
+
+	<ul id="footer-icons" class="noprint">
+	<li id="footer-copyrightico"><a href="http://creativecommons.org/publicdomain/zero/1.0/"><img src="./Befunge - Esolang_files/cc-0.png" alt="CC0 public domain dedication" width="88" height="31" loading="lazy"></a></li>
+	<li id="footer-poweredbyico"><a href="https://www.mediawiki.org/"><img src="./Befunge - Esolang_files/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31" loading="lazy"></a></li>
+	<li id="footer-hostedbyico"><a href="https://www.bytemark.co.uk/r/esolangs"><img src="./Befunge - Esolang_files/hosting_bytemark_88x31.png" srcset="/w/images/hosting_bytemark_132x47.png 1.5x, /w/images/hosting_bytemark_176x62.png 2x" alt="Hosting donated by Bytemark" width="88" height="31" loading="lazy"></a></li>
+</ul>
+
+</footer>
+
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":101,"wgPageParseReport":{"limitreport":{"cputime":"0.061","walltime":"0.091","ppvisitednodes":{"value":340,"limit":1000000},"postexpandincludesize":{"value":3394,"limit":2097152},"templateargumentsize":{"value":1087,"limit":2097152},"expansiondepth":{"value":5,"limit":100},"expensivefunctioncount":{"value":0,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":55429,"limit":5000000},"timingprofile":["100.00%    8.396      1 -total"," 64.77%    5.438      1 Template:Infobox_proglang"," 15.47%    1.299      3 Template:Wayback","  7.45%    0.626      3 Template:Catseye"]},"cachereport":{"timestamp":"20260606073734","ttl":86400,"transientcontent":false}}});});</script>
+
+
+<div id="mw-teleport-target" class="vector-body"></div></body><!-- Cached 20260606074459 --></html>

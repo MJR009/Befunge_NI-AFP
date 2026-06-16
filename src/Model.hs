@@ -12,17 +12,22 @@ TODO details
 -}
 module Model
     ( AppModel (..),
-      clickCount,
+      playfield,
+      posX,
+      posY,
     )
 where
 
 import Control.Lens
+import Data.Map (Map)
 
 -- | Model desription
 --
 -- TODO details
-newtype AppModel = AppModel
-    { _clickCount :: Int
+data AppModel = AppModel
+    { _playfield :: Map (Int, Int) Char,
+      _posX :: Int,
+      _posY :: Int
     }
     deriving (Eq, Show)
 

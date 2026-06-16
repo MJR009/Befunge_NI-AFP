@@ -28,5 +28,5 @@ handleEvent ::
     [AppEventResponse AppModel AppEvent]
 handleEvent _ _ model evt = case evt of
     AppInit -> []
-    AppIncrease -> [Model (model & clickCount +~ 1)]
-    AppDecrease -> [Model (model & clickCount -~ 1)]
+    Increment -> [Model (posX +~ 1 $ model)]
+    Decrement -> [Model (posY +~ 1 $ model)]

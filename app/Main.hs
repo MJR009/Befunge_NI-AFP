@@ -16,6 +16,7 @@ For examples, refer to the TODO
 -}
 module Main (main) where
 
+import Data.Map (Map, fromList)
 import GUI.View (buildUI)
 import Interpreter.Update (handleEvent)
 import Model
@@ -35,8 +36,15 @@ main = startApp model handleEvent buildUI config
     where
         config =
             [ appWindowTitle "Befunge Interpreter",
-              appTheme lightTheme,
+              appWindowResizable False,
+              appTheme darkTheme,
               appFontDef "Regular" "./assets/fonts/CourierPrime-Regular.ttf",
               appInitEvent AppInit
             ]
-        model = AppModel 0
+        model = AppModel emptyPlayfield 0 0
+
+emptyPlayfield :: Map (Int, Int) Char
+emptyPlayfield =
+    fromList
+        [ ((x, y), placeholderChar) | x <- [0 .. (playfieldWidth - 1)], y <- [0 .. (playfieldHeight - 1)]
+        ]
