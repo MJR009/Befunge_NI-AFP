@@ -12,12 +12,14 @@ module Types
     ( module Model,
       AppEvent (..),
       MoveDirection (..),
+      keyboardInteract,
       placeholderChar,
       playfieldWidth,
       playfieldHeight,
     )
 where
 
+import Data.Text
 import Model
 
 -- | Events used to pass messages between GUI and the interpreter
@@ -34,6 +36,17 @@ data MoveDirection
     | MoveLeft
     | MoveRight
     deriving (Eq, Show)
+
+-- | TODO
+--
+-- TODO details
+keyboardInteract :: [(Text, AppEvent)]
+keyboardInteract =
+    [ ("Up", ShiftPos MoveUp),
+      ("Down", ShiftPos MoveDown),
+      ("Left", ShiftPos MoveLeft),
+      ("Right", ShiftPos MoveRight)
+    ]
 
 placeholderChar :: Char
 placeholderChar = ' '

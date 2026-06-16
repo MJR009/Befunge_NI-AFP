@@ -16,7 +16,7 @@ For examples, refer to the TODO
 -}
 module Main (main) where
 
-import Data.Map (Map, fromList)
+import qualified Data.Map as Map
 import GUI.View (buildUI)
 import Interpreter.Update (handleEvent)
 import Model
@@ -43,8 +43,8 @@ main = startApp model handleEvent buildUI config
             ]
         model = AppModel emptyPlayfield 0 0
 
-emptyPlayfield :: Map (Int, Int) Char
+emptyPlayfield :: Map.Map (Int, Int) Char
 emptyPlayfield =
-    fromList
+    Map.fromList
         [ ((x, y), placeholderChar) | x <- [0 .. (playfieldWidth - 1)], y <- [0 .. (playfieldHeight - 1)]
         ]

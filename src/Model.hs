@@ -15,20 +15,29 @@ module Model
       playfield,
       posX,
       posY,
+      getCell,
     )
 where
 
 import Control.Lens
-import Data.Map (Map)
+import qualified Data.Map as Map
 
 -- | Model desription
 --
 -- TODO details
 data AppModel = AppModel
-    { _playfield :: Map (Int, Int) Char,
+    { _playfield :: Map.Map (Int, Int) Char,
       _posX :: Int,
       _posY :: Int
     }
     deriving (Eq, Show)
 
 makeLenses ''AppModel
+
+-- | TODO
+--
+-- TODO details
+getCell :: Int -> Int -> AppModel -> Char
+getCell x y model = case Map.lookup (x, y) (model ^. playfield) of
+    Just c -> c
+    Nothing -> '\0'

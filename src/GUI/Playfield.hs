@@ -13,7 +13,6 @@ The playifield is an 80x25 grid of individual cells, each holding one instructio
 module GUI.Playfield (buildPlayfield) where
 
 import Control.Lens
-import qualified Data.Map as Map
 import qualified Data.Text as T
 import Monomer
 import Types
@@ -52,7 +51,7 @@ buildCell x y model =
     box_ [onClick (SetPos x y)] cellText
         `styleBasic` [ width $ fromIntegral cellWidth,
                        height $ fromIntegral cellHeight,
-                       bgColor $ getCellColor x y model,
+                       bgColor $ cellColor x y model,
                        border 0.5 darkGray
                      ]
     where
@@ -67,16 +66,8 @@ buildCell x y model =
 -- | TODO
 --
 -- TODO details
-getCell :: Int -> Int -> AppModel -> Char
-getCell x y model = case Map.lookup (x, y) (model ^. playfield) of
-    Just c -> c
-    Nothing -> placeholderChar
-
--- | TODO
---
--- TODO details
-getCellColor :: Int -> Int -> AppModel -> Color
-getCellColor x y model =
+cellColor :: Int -> Int -> AppModel -> Color
+cellColor x y model =
     if (x == model ^. posX) && (y == model ^. posY)
         then rgb 255 180 0
         else
