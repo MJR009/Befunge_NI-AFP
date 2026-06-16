@@ -15,6 +15,7 @@ module GUI.View (buildUI) where
 import Control.Lens
 import GUI.IOfields (ioFieldsUI)
 import GUI.Playfield (buildPlayfield)
+import GUI.Stack (stackUI)
 import Monomer
 import TextShow
 import Types
@@ -35,7 +36,11 @@ buildUI _ model = widgetTree
                   spacer,
                   ioFieldsUI,
                   spacer,
-                  label $ "Position: " <> showt coordinates
+                  stackUI model,
+                  spacer `styleBasic` [height 34], -- workaround to make the stack scrollable
+                  filler,
+                  label $ " Program counter: " <> showt coordinates,
+                  spacer
                 ]
                 `styleBasic` [padding 10]
         widgetTree = keystroke keyboardInteract windowLayout

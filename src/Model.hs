@@ -17,6 +17,7 @@ module Model
       posY,
       programInput,
       programOutput,
+      programStack,
       getCell,
     )
 where
@@ -33,7 +34,8 @@ data AppModel = AppModel
       _posX :: Int,
       _posY :: Int,
       _programInput :: Text,
-      _programOutput :: Text
+      _programOutput :: Text,
+      _programStack :: [Char]
     }
     deriving (Eq, Show)
 

@@ -27,7 +27,8 @@ fieldHeight = 80
 ioFieldsUI :: WidgetNode AppModel AppEvent
 ioFieldsUI =
     hstack
-        [ label " Input: ",
+        [ spacer,
+          label "Input: ",
           textArea programInput
             `styleBasic` [width fieldWidth, height fieldHeight],
           spacer,

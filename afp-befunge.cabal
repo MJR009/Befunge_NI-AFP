@@ -26,6 +26,7 @@ library
   exposed-modules:
       GUI.IOfields
       GUI.Playfield
+      GUI.Stack
       GUI.View
       Interpreter.Update
       Model
