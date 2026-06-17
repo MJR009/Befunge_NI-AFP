@@ -22,9 +22,10 @@ module Interpreter.Interpret
 where
 
 import Control.Lens
-import Data.Char (ord, chr)
+import Data.Char (chr, ord)
 import qualified Data.Map as Map
 import qualified Data.Text as T
+import qualified Data.Text.Read as TR
 import Model
 import Monomer
 import System.Random
@@ -72,8 +73,12 @@ interpret model =
                 '#' -> [Model (move $ move $ model)]
                 'g' -> []
                 'p' -> []
-                '&' -> []
-                '~' -> []
+                '&' ->
+                    let (newInput, newStack) = getInt (model ^. programInput) (model ^. programStack)
+                     in [Model (move $ programInput .~ newInput $ programStack .~ newStack $ model)]
+                '~' ->
+                    let (newInput, newStack) = getCharacter (model ^. programInput) (model ^. programStack)
+                     in [Model (move $ programInput .~ newInput $ programStack .~ newStack $ model)]
                 '@' -> [Model (mode .~ Edit $ interpreterMode .~ NormalMode $ programStack .~ [] $ direction .~ DirRight $ model)]
                 ((`elem` ['0' .. '9']) -> True) -> [Model (move $ programStack %~ ((ord inst - asciiDigitOffest) :) $ model)]
                 _ -> [Model (move $ model)]
@@ -156,6 +161,21 @@ outputInt (x : _) output = T.append output (showt x)
 outputChar :: [Int] -> T.Text -> T.Text
 outputChar [] output = T.append output (showt (0 :: Int))
 outputChar (x : _) output = T.append output (T.singleton $ chr x)
+
+-- | TODO
+getInt :: T.Text -> [Int] -> (T.Text, [Int])
+getInt "" stack = ("", 0 : stack)
+getInt input stack =
+    case TR.decimal input of
+        Right (n, remainder) -> (remainder, n : stack)
+        Left _ -> (input, 0 : stack)
+
+-- | TODO
+getCharacter :: T.Text -> [Int] -> (T.Text, [Int])
+getCharacter "" stack = ("", 0 : stack)
+getCharacter input stack =
+    let c = T.head input
+     in (T.tail input, (ord c) : stack)
 
 shiftUp :: Int -> Int
 shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1
