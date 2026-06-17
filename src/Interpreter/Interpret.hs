@@ -34,7 +34,7 @@ asciiDigitOffest = 0x30
 --
 -- TODO details
 --
--- TODO "make it work" way of programming, empty stack -> get 0, /0 -> skip, ...
+-- TODO "make it work" way of programming, empty stack -> result is 0, /0 -> skip, ...
 interpret ::
     AppModel ->
     [AppEventResponse AppModel AppEvent]
@@ -43,13 +43,13 @@ interpret model =
         y = model ^. posY
         inst = Map.findWithDefault '\0' (x, y) (model ^. playfield)
      in case inst of
-            '+' -> [Model (move $ over programStack (stackBinOperation (+)) $ model)]
-            '-' -> [Model (move $ over programStack (stackBinOperation (-)) $ model)]
-            '*' -> [Model (move $ over programStack (stackBinOperation (*)) $ model)]
-            '/' -> [Model (move $ over programStack (stackBinOperationSafe div) $ model)]
-            '%' -> [Model (move $ over programStack (stackBinOperationSafe mod) $ model)]
-            '!' -> []
-            '`' -> [Model (move $ over programStack (stackBinOperation ((fromEnum .) . (>))) $ model)]
+            '+' -> [Model (move $ over programStack (stackBinaryOperation (+)) $ model)]
+            '-' -> [Model (move $ over programStack (stackBinaryOperation (-)) $ model)]
+            '*' -> [Model (move $ over programStack (stackBinaryOperation (*)) $ model)]
+            '/' -> [Model (move $ over programStack (stackBinaryOperationSafe div) $ model)]
+            '%' -> [Model (move $ over programStack (stackBinaryOperationSafe mod) $ model)]
+            '!' -> [Model (move $ over programStack (stackUnaryOperation (fromEnum . (== 0))) $ model)]
+            '`' -> [Model (move $ over programStack (stackBinaryOperation ((fromEnum .) . (>))) $ model)]
             '>' -> [Model (move $ direction .~ DirRight $ model)]
             '<' -> [Model (move $ direction .~ DirLeft $ model)]
             '^' -> [Model (move $ direction .~ DirUp $ model)]
@@ -58,9 +58,9 @@ interpret model =
             '_' -> []
             '|' -> []
             '\"' -> []
-            ':' -> []
-            '\\' -> []
-            '$' -> []
+            ':' -> [Model (move $ over programStack duplicate $ model)]
+            '\\' -> [Model (move $ over programStack swap $ model)]
+            '$' -> [Model (move $ over programStack (drop 1) $ model)]
             '.' -> []
             ',' -> []
             '#' -> []
@@ -83,16 +83,29 @@ move model =
             DirRight -> over posX shiftRight $ model
 
 -- | TODO
-stackBinOperation :: (Int -> Int -> Int) -> [Int] -> [Int]
-stackBinOperation _ [] = [0] -- 0 <> 0
-stackBinOperation _ [a] = [a] -- x <> 0
-stackBinOperation oper (a : b : xs) = (b `oper` a) : xs
+stackBinaryOperation :: (Int -> Int -> Int) -> [Int] -> [Int]
+stackBinaryOperation _ [] = [0] -- 0 <> 0
+stackBinaryOperation _ [a] = [a] -- x <> 0
+stackBinaryOperation oper (a : b : xs) = (b `oper` a) : xs
 
 -- | TODO
-stackBinOperationSafe :: (Int -> Int -> Int) -> [Int] -> [Int]
-stackBinOperationSafe _ [] = [0]
-stackBinOperationSafe _ [a] = [a]
-stackBinOperationSafe oper (a : b : xs) = if a == 0 then 0 : xs else (b `oper` a) : xs
+stackBinaryOperationSafe :: (Int -> Int -> Int) -> [Int] -> [Int]
+stackBinaryOperationSafe _ [] = [0]
+stackBinaryOperationSafe _ [a] = [a]
+stackBinaryOperationSafe oper (a : b : xs) = if a == 0 then 0 : xs else (b `oper` a) : xs
+
+stackUnaryOperation :: (Int -> Int) -> [Int] -> [Int]
+stackUnaryOperation _ [] = [0]
+stackUnaryOperation oper (a : xs) = oper a : xs
+
+duplicate :: [Int] -> [Int]
+duplicate [] = [0]
+duplicate (a : xs) = a : a : xs
+
+swap :: [Int] -> [Int]
+swap [] = []
+swap [a] = [0, a]
+swap (a : b : xs) = b : a : xs
 
 shiftUp :: Int -> Int
 shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1
