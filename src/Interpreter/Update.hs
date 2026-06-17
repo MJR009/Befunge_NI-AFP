@@ -43,6 +43,8 @@ handleEvent _ _ model evt = case evt of
             c = if T.null inst then placeholderChar else T.head inst
          in [ Model (playfield %~ Map.insert (x, y) c $ over posX shiftRight $ model)
             ]
+    EditButton -> []
+    StepButton -> []
 
 shiftUp :: Int -> Int
 shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1

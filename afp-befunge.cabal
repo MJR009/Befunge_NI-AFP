@@ -24,6 +24,7 @@ source-repository head
 
 library
   exposed-modules:
+      GUI.Controls
       GUI.IOfields
       GUI.Playfield
       GUI.Stack

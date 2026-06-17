@@ -12,12 +12,11 @@ TODO details
 -}
 module GUI.View (buildUI) where
 
-import Control.Lens
+import GUI.Controls (controlUI)
 import GUI.IOfields (ioFieldsUI)
 import GUI.Playfield (buildPlayfield)
 import GUI.Stack (stackUI)
 import Monomer
-import TextShow
 import Types
 
 -- | Standard interface builder for a Monomer application
@@ -29,7 +28,6 @@ buildUI ::
     WidgetNode AppModel AppEvent
 buildUI _ model = widgetTree
     where
-        coordinates = (show (model ^. posX)) ++ ", " ++ (show (model ^. posY))
         windowLayout =
             vstack
                 [ buildPlayfield model,
@@ -39,15 +37,7 @@ buildUI _ model = widgetTree
                   stackUI model,
                   spacer `styleBasic` [height 16], -- workaround padding to make the stack scrollable
                   filler,
-                  hstack
-                    [ spacer,
-                      textField_ instruction [maxLength 1] `styleBasic` [width 30],
-                      spacer,
-                      button "ENTER" EnteredInstruction,
-                      filler,
-                      label $ " Program counter: " <> showt coordinates,
-                      spacer
-                    ],
+                  controlUI model,
                   spacer
                 ]
                 `styleBasic` [padding 10]
