@@ -47,7 +47,9 @@ handleEvent _ _ model evt = case evt of
             c = if T.null inst then placeholderChar else T.head inst
          in [ Model (playfield %~ Map.insert (x, y) c $ over posX shiftRight $ model)
             ]
-    EditModeButton -> [Model (mode .~ Edit $ model)]
+    EditModeButton ->
+        [ Model (mode .~ Edit $ programStack .~ [] $ model)
+        ]
     StepModeButton ->
         [ Model (mode .~ Step $ posX .~ 0 $ posY .~ 0 $ programOutput .~ T.empty $ model)
         ]

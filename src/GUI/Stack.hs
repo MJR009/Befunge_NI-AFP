@@ -47,9 +47,11 @@ stackContents ::
 stackContents model =
     scroll $
         hstack $
-            if (model ^. programStack) == []
-                then [emptyStackIndicator]
-                else Prelude.map stackItem (model ^. programStack)
+            ( if (model ^. programStack) /= []
+                then Prelude.map stackItem (reverse $ model ^. programStack)
+                else []
+            )
+                ++ [emptyStackIndicator]
 
 -- | TODO
 --
@@ -74,6 +76,7 @@ emptyStackIndicator =
     label (T.singleton ' ')
         `styleBasic` [ padding 8,
                        border 2 gray,
-                       width (itemWidth / 2),
-                       height itemHeight
+                       width 10,
+                       height itemHeight,
+                       bgColor gray
                      ]

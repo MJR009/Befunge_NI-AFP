@@ -43,11 +43,33 @@ interpret model =
         y = model ^. posY
         inst = Map.findWithDefault '\0' (x, y) (model ^. playfield)
      in case inst of
+            '+' -> [Model (move $ over programStack (stackBinOperation (+)) $ model)]
+            '-' -> [Model (move $ over programStack (stackBinOperation (-)) $ model)]
+            '*' -> [Model (move $ over programStack (stackBinOperation (*)) $ model)]
+            '/' -> [Model (move $ over programStack (stackBinOperationSafe div) $ model)]
+            '%' -> [Model (move $ over programStack (stackBinOperationSafe mod) $ model)]
+            '!' -> []
+            '`' -> [Model (move $ over programStack (stackBinOperation ((fromEnum .) . (>))) $ model)]
+            '>' -> [Model (move $ direction .~ DirRight $ model)]
+            '<' -> [Model (move $ direction .~ DirLeft $ model)]
             '^' -> [Model (move $ direction .~ DirUp $ model)]
             'v' -> [Model (move $ direction .~ DirDown $ model)]
-            '<' -> [Model (move $ direction .~ DirLeft $ model)]
-            '>' -> [Model (move $ direction .~ DirRight $ model)]
-            ((`elem` ['0' .. '9']) -> True) -> [Model (move $ over programStack (++ [ord inst - asciiDigitOffest]) $ model)]
+            '?' -> []
+            '_' -> []
+            '|' -> []
+            '\"' -> []
+            ':' -> []
+            '\\' -> []
+            '$' -> []
+            '.' -> []
+            ',' -> []
+            '#' -> []
+            'g' -> []
+            'p' -> []
+            '&' -> []
+            '~' -> []
+            '@' -> []
+            ((`elem` ['0' .. '9']) -> True) -> [Model (move $ over programStack ((ord inst - asciiDigitOffest) :) $ model)]
             _ -> [Model (move $ model)]
 
 -- | TODO
@@ -59,6 +81,18 @@ move model =
             DirDown -> over posY shiftDown $ model
             DirLeft -> over posX shiftLeft $ model
             DirRight -> over posX shiftRight $ model
+
+-- | TODO
+stackBinOperation :: (Int -> Int -> Int) -> [Int] -> [Int]
+stackBinOperation _ [] = [0] -- 0 <> 0
+stackBinOperation _ [a] = [a] -- x <> 0
+stackBinOperation oper (a : b : xs) = (b `oper` a) : xs
+
+-- | TODO
+stackBinOperationSafe :: (Int -> Int -> Int) -> [Int] -> [Int]
+stackBinOperationSafe _ [] = [0]
+stackBinOperationSafe _ [a] = [a]
+stackBinOperationSafe oper (a : b : xs) = if a == 0 then 0 : xs else (b `oper` a) : xs
 
 shiftUp :: Int -> Int
 shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1
