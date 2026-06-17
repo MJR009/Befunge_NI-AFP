@@ -52,19 +52,21 @@ handleEvent _ _ model evt = case evt of
             ( mode .~ Edit $
                 interpreterMode .~ NormalMode $
                     programInput .~ (model ^. originalInput) $
-                        programStack .~ [] $
-                            direction .~ DirRight $
-                                model
+                        playfield .~ (model ^. originalPlayfield) $
+                            programStack .~ [] $
+                                direction .~ DirRight $
+                                    model
             )
         ]
     StepModeButton ->
         [ Model
             ( mode .~ Step $
                 originalInput .~ (model ^. programInput) $
-                    posX .~ 0 $
-                        posY .~ 0 $
-                            programOutput .~ T.empty $
-                                model
+                    originalPlayfield .~ (model ^. playfield) $
+                        posX .~ 0 $
+                            posY .~ 0 $
+                                programOutput .~ T.empty $
+                                    model
             )
         ]
     MakeStep -> interpret model

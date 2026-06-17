@@ -26,6 +26,7 @@ module Model
       direction,
       interpreterMode,
       originalInput,
+      originalPlayfield,
       getCell,
     )
 where
@@ -74,7 +75,8 @@ data AppModel = AppModel
       _mode :: ProgramMode,
       _direction :: Direction,
       _interpreterMode :: InterpreterMode,
-      _originalInput :: Text
+      _originalInput :: Text,
+      _originalPlayfield :: Map.Map (Int, Int) Char
     }
     deriving (Eq, Show)
 

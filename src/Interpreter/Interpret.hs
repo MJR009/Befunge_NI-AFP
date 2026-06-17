@@ -71,8 +71,10 @@ interpret model =
                 '.' -> [Model (move $ programStack %~ (drop 1) $ programOutput %~ outputInt (model ^. programStack) $ model)]
                 ',' -> [Model (move $ programStack %~ (drop 1) $ programOutput %~ outputChar (model ^. programStack) $ model)]
                 '#' -> [Model (move $ move $ model)]
-                'g' -> []
-                'p' -> []
+                'g' -> [Model (move $ programStack %~ readPlayfield (model ^. playfield) $ model)]
+                'p' ->
+                    let (newPlayfield, newStack) = updatePlayfield (model ^. playfield) (model ^. programStack)
+                     in [Model (move $ playfield .~ newPlayfield $ programStack .~ newStack $ model)]
                 '&' ->
                     let (newInput, newStack) = getInt (model ^. programInput) (model ^. programStack)
                      in [Model (move $ programInput .~ newInput $ programStack .~ newStack $ model)]
@@ -185,6 +187,34 @@ getCharacter "" stack = ("", 0 : stack)
 getCharacter input stack =
     let c = T.head input
      in (T.tail input, (ord c) : stack)
+
+-- | TODO
+readPlayfield :: Map.Map (Int, Int) Char -> [Int] -> [Int]
+readPlayfield pf [] = [ord $ Map.findWithDefault '\0' (0, 0) pf]
+readPlayfield pf [y] =
+    if y > (playfieldHeight - 1) || y < 0
+        then [0]
+        else [ord $ Map.findWithDefault '\0' (0, y) pf]
+readPlayfield pf (y : x : xs) =
+    if y > (playfieldHeight - 1) || y < 0 || x > (playfieldWidth - 1) || x < 0
+        then 0 : xs
+        else (ord $ Map.findWithDefault '\0' (x, y) pf) : xs
+
+-- | TODO
+updatePlayfield :: Map.Map (Int, Int) Char -> [Int] -> (Map.Map (Int, Int) Char, [Int])
+updatePlayfield pf [] = (Map.insert (0, 0) '\0' pf, [])
+updatePlayfield pf [y] =
+    if y > (playfieldHeight - 1) || y < 0
+        then (pf, [])
+        else (Map.insert (0, y) '\0' pf, [])
+updatePlayfield pf [y, x] =
+    if y > (playfieldHeight - 1) || y < 0 || x > (playfieldWidth - 1) || x < 0
+        then (pf, [])
+        else (Map.insert (x, y) '\0' pf, [])
+updatePlayfield pf (y : x : v : xs) =
+    if y > (playfieldHeight - 1) || y < 0 || x > (playfieldWidth - 1) || x < 0
+        then (pf, xs)
+        else (Map.insert (x, y) (chr v) pf, xs)
 
 shiftUp :: Int -> Int
 shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1
