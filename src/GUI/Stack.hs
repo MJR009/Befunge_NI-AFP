@@ -13,7 +13,7 @@ TODO details
 module GUI.Stack (stackUI) where
 
 import Control.Lens
-import Data.Char (ord)
+import Data.Char (chr)
 import qualified Data.Text as T
 import Monomer
 import TextShow
@@ -54,7 +54,7 @@ stackContents model =
 -- | TODO
 --
 -- TODO details
-stackItem :: Char -> WidgetNode AppModel AppEvent
+stackItem :: Int -> WidgetNode AppModel AppEvent
 stackItem c =
     label labelText
         `styleBasic` [ padding 8,
@@ -65,9 +65,9 @@ stackItem c =
                      ]
     where
         labelText =
-            if (ord c) < 32
-                then showt $ ord c
-                else showt (ord c) <> " (" <> T.singleton c <> ")"
+            if c < 32
+                then showt c
+                else showt c <> " (" <> T.singleton (chr c) <> ")"
 
 emptyStackIndicator :: WidgetNode AppModel AppEvent
 emptyStackIndicator =

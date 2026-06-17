@@ -58,7 +58,7 @@ data AppModel = AppModel
       _posY :: Int,
       _programInput :: Text,
       _programOutput :: Text,
-      _programStack :: [Char],
+      _programStack :: [Int],
       _instruction :: Text, -- workaround to edit the program due to major issues with focused elements
       _mode :: ProgramMode,
       _direction :: Direction

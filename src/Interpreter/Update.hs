@@ -32,11 +32,14 @@ handleEvent ::
 handleEvent _ _ model evt = case evt of
     AppInit -> []
     SetPos x y -> if model ^. mode == Edit then [Model (posX .~ x $ posY .~ y $ model)] else []
-    ShiftPos d -> case d of
-        MoveUp -> [Model (over posY shiftUp $ model)]
-        MoveDown -> [Model (over posY shiftDown $ model)]
-        MoveLeft -> [Model (over posX shiftLeft $ model)]
-        MoveRight -> [Model (over posX shiftRight $ model)]
+    ShiftPos d ->
+        if model ^. mode /= Edit
+            then []
+            else case d of
+                MoveUp -> [Model (over posY shiftUp $ model)]
+                MoveDown -> [Model (over posY shiftDown $ model)]
+                MoveLeft -> [Model (over posX shiftLeft $ model)]
+                MoveRight -> [Model (over posX shiftRight $ model)]
     EnteredInstruction ->
         let x = model ^. posX
             y = model ^. posY

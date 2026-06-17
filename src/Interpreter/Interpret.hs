@@ -1,5 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
+{-# LANGUAGE ViewPatterns #-}
 
 {- |
 Module: src/Interpreter/Interpret.hs
@@ -20,14 +21,20 @@ module Interpreter.Interpret
 where
 
 import Control.Lens
+import Data.Char (ord)
 import qualified Data.Map as Map
 import Model
 import Monomer
 import Types
 
+asciiDigitOffest :: Int
+asciiDigitOffest = 0x30
+
 -- | TODO
 --
 -- TODO details
+--
+-- TODO "make it work" way of programming, empty stack -> get 0, /0 -> skip, ...
 interpret ::
     AppModel ->
     [AppEventResponse AppModel AppEvent]
@@ -40,6 +47,7 @@ interpret model =
             'v' -> [Model (move $ direction .~ DirDown $ model)]
             '<' -> [Model (move $ direction .~ DirLeft $ model)]
             '>' -> [Model (move $ direction .~ DirRight $ model)]
+            ((`elem` ['0' .. '9']) -> True) -> [Model (move $ over programStack (++ [ord inst - asciiDigitOffest]) $ model)]
             _ -> [Model (move $ model)]
 
 -- | TODO
