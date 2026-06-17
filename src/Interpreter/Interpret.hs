@@ -68,7 +68,7 @@ interpret model =
             'p' -> []
             '&' -> []
             '~' -> []
-            '@' -> []
+            '@' -> [Model (mode .~ Edit $ programStack .~ [] $ direction .~ DirRight $ model)]
             ((`elem` ['0' .. '9']) -> True) -> [Model (move $ over programStack ((ord inst - asciiDigitOffest) :) $ model)]
             _ -> [Model (move $ model)]
 
