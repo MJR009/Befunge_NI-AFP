@@ -32,7 +32,7 @@ buildUI _ model = widgetTree
             vstack
                 [ buildPlayfield model,
                   spacer,
-                  ioFieldsUI,
+                  ioFieldsUI model,
                   spacer,
                   stackUI model,
                   spacer `styleBasic` [height 16], -- workaround padding to make the stack scrollable

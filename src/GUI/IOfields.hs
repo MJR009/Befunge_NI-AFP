@@ -12,6 +12,7 @@ TODO details
 -}
 module GUI.IOfields (ioFieldsUI) where
 
+import Control.Lens
 import Monomer
 import Types
 
@@ -24,16 +25,20 @@ fieldHeight = 80
 -- | TODO
 --
 -- TODO details
-ioFieldsUI :: WidgetNode AppModel AppEvent
-ioFieldsUI =
+ioFieldsUI ::
+    AppModel ->
+    WidgetNode AppModel AppEvent
+ioFieldsUI model =
     hstack
         [ spacer,
           label "Input: ",
           textArea programInput
-            `styleBasic` [width fieldWidth, height fieldHeight],
+            `styleBasic` [width fieldWidth, height fieldHeight]
+            `nodeEnabled` (model ^. mode == Edit),
           spacer,
           label "Output: ",
           textArea_ programOutput [readOnly]
-            `styleBasic` [width fieldWidth, height fieldHeight],
+            `styleBasic` [width fieldWidth, height fieldHeight]
+            `nodeEnabled` (model ^. mode == Edit),
           spacer
         ]

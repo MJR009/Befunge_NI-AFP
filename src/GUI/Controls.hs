@@ -27,13 +27,18 @@ controlUI model =
     let coordinates = (show (model ^. posX)) ++ ", " ++ (show (model ^. posY))
      in hstack
             [ spacer,
-              textField_ instruction [maxLength 1] `styleBasic` [width 30],
+              textField_ instruction [maxLength 1]
+                `styleBasic` [width 30]
+                `nodeEnabled` (model ^. mode == Edit),
               spacer,
-              button "ENTER" EnteredInstruction,
+              button "ENTER" EnteredInstruction
+                `nodeEnabled` (model ^. mode == Edit),
               filler,
-              button "Edit" EditButton `nodeEnabled` (model ^. mode /= Edit),
+              button "Edit" EditButton
+                `nodeEnabled` (model ^. mode /= Edit),
               spacer,
-              button "Step" StepButton `nodeEnabled` (model ^. mode /= Step),
+              button "Step" StepButton
+                `nodeEnabled` (model ^. mode /= Step),
               spacer,
               label $ " Program counter: " <> showt coordinates,
               spacer
