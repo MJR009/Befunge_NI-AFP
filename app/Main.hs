@@ -44,7 +44,7 @@ main = startApp model handleEvent buildUI config
         model = initialModel
 
 initialModel :: AppModel
-initialModel = AppModel emptyPlayfield 0 0 "" "" [] "" Edit
+initialModel = AppModel emptyPlayfield 0 0 "" "" [] "" Edit DirRight
 
 emptyPlayfield :: Map.Map (Int, Int) Char
 emptyPlayfield =

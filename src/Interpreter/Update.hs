@@ -15,6 +15,7 @@ module Interpreter.Update (handleEvent) where
 import Control.Lens
 import qualified Data.Map as Map
 import qualified Data.Text as T
+import Interpreter.Interpret
 import Model
 import Monomer
 import Types
@@ -43,19 +44,8 @@ handleEvent _ _ model evt = case evt of
             c = if T.null inst then placeholderChar else T.head inst
          in [ Model (playfield %~ Map.insert (x, y) c $ over posX shiftRight $ model)
             ]
-    EditButton -> [Model (mode .~ Edit $ model)]
-    StepButton ->
-        [ Model (mode .~ Step $ posX .~ 0 $ posY .~ 0 $ model)
+    EditModeButton -> [Model (mode .~ Edit $ model)]
+    StepModeButton ->
+        [ Model (mode .~ Step $ posX .~ 0 $ posY .~ 0 $ programOutput .~ T.empty $ model)
         ]
-
-shiftUp :: Int -> Int
-shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1
-
-shiftDown :: Int -> Int
-shiftDown y = if y == (playfieldHeight - 1) then 0 else y + 1
-
-shiftLeft :: Int -> Int
-shiftLeft x = if x == 0 then playfieldWidth - 1 else x - 1
-
-shiftRight :: Int -> Int
-shiftRight x = if x == (playfieldWidth - 1) then 0 else x + 1
+    MakeStep -> interpret model

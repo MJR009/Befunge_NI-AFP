@@ -12,6 +12,7 @@ TODO details
 -}
 module Model
     ( ProgramMode (..),
+      Direction (..),
       AppModel (..),
       playfield,
       posX,
@@ -21,6 +22,7 @@ module Model
       programStack,
       instruction,
       mode,
+      direction,
       getCell,
     )
 where
@@ -37,6 +39,16 @@ data ProgramMode
     | Step
     deriving (Eq, Show)
 
+-- | TODO
+--
+-- TODO details
+data Direction
+    = DirUp
+    | DirDown
+    | DirLeft
+    | DirRight
+    deriving (Eq, Show)
+
 -- | Model desription
 --
 -- TODO details
@@ -48,7 +60,8 @@ data AppModel = AppModel
       _programOutput :: Text,
       _programStack :: [Char],
       _instruction :: Text, -- workaround to edit the program due to major issues with focused elements
-      _mode :: ProgramMode
+      _mode :: ProgramMode,
+      _direction :: Direction
     }
     deriving (Eq, Show)
 

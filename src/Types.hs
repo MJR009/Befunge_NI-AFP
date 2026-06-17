@@ -28,8 +28,9 @@ data AppEvent
     | SetPos Int Int
     | ShiftPos MoveDirection
     | EnteredInstruction
-    | EditButton
-    | StepButton
+    | EditModeButton
+    | StepModeButton
+    | MakeStep
     deriving (Eq, Show)
 
 -- | TODO

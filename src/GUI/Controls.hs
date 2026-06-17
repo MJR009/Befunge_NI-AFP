@@ -13,6 +13,7 @@ TODO details
 module GUI.Controls (controlUI) where
 
 import Control.Lens
+import qualified Data.Text as T
 import Monomer
 import TextShow
 import Types
@@ -34,12 +35,27 @@ controlUI model =
               button "ENTER" EnteredInstruction
                 `nodeEnabled` (model ^. mode == Edit),
               filler,
-              button "Edit" EditButton
+              button "Edit" EditModeButton
                 `nodeEnabled` (model ^. mode /= Edit),
               spacer,
-              button "Step" StepButton
+              button "Walk" StepModeButton
                 `nodeEnabled` (model ^. mode /= Step),
+              button "STEP" MakeStep
+                `nodeEnabled` (model ^. mode == Step),
               spacer,
-              label $ " Program counter: " <> showt coordinates,
+              vstack
+                [ label $ " Program counter: " <> showt coordinates,
+                  label $ " Direction: " <> (T.singleton $ showStep model)
+                ],
               spacer
             ]
+
+showStep :: AppModel -> Char
+showStep model =
+    if model ^. mode == Edit
+        then placeholderChar
+        else case model ^. direction of
+            DirUp -> '^'
+            DirDown -> 'v'
+            DirLeft -> '<'
+            DirRight -> '>'

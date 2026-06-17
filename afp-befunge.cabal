@@ -29,6 +29,7 @@ library
       GUI.Playfield
       GUI.Stack
       GUI.View
+      Interpreter.Interpret
       Interpreter.Update
       Model
       Types
