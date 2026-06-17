@@ -27,6 +27,7 @@ data AppEvent
     = AppInit
     | SetPos Int Int
     | ShiftPos MoveDirection
+    | EnteredInstruction
     deriving (Eq, Show)
 
 -- | TODO

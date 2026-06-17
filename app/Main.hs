@@ -41,7 +41,10 @@ main = startApp model handleEvent buildUI config
               appFontDef "Regular" "./assets/fonts/CourierPrime-Regular.ttf",
               appInitEvent AppInit
             ]
-        model = AppModel emptyPlayfield 0 0 "" "" []
+        model = initialModel
+
+initialModel :: AppModel
+initialModel = AppModel emptyPlayfield 0 0 "" "" [] "" Edit
 
 emptyPlayfield :: Map.Map (Int, Int) Char
 emptyPlayfield =

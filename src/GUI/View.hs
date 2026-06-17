@@ -37,9 +37,17 @@ buildUI _ model = widgetTree
                   ioFieldsUI,
                   spacer,
                   stackUI model,
-                  spacer `styleBasic` [height 34], -- workaround to make the stack scrollable
+                  spacer `styleBasic` [height 16], -- workaround padding to make the stack scrollable
                   filler,
-                  label $ " Program counter: " <> showt coordinates,
+                  hstack
+                    [ spacer,
+                      textField_ instruction [maxLength 1] `styleBasic` [width 30],
+                      spacer,
+                      button "ENTER" EnteredInstruction,
+                      filler,
+                      label $ " Program counter: " <> showt coordinates,
+                      spacer
+                    ],
                   spacer
                 ]
                 `styleBasic` [padding 10]

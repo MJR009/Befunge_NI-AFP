@@ -13,6 +13,8 @@ TODO details
 module Interpreter.Update (handleEvent) where
 
 import Control.Lens
+import qualified Data.Map as Map
+import qualified Data.Text as T
 import Model
 import Monomer
 import Types
@@ -34,6 +36,13 @@ handleEvent _ _ model evt = case evt of
         MoveDown -> [Model (over posY shiftDown $ model)]
         MoveLeft -> [Model (over posX shiftLeft $ model)]
         MoveRight -> [Model (over posX shiftRight $ model)]
+    EnteredInstruction ->
+        let x = model ^. posX
+            y = model ^. posY
+            inst = model ^. instruction
+            c = if T.null inst then placeholderChar else T.head inst
+         in [ Model (playfield %~ Map.insert (x, y) c $ over posX shiftRight $ model)
+            ]
 
 shiftUp :: Int -> Int
 shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1

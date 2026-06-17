@@ -11,13 +11,16 @@ Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
 TODO details
 -}
 module Model
-    ( AppModel (..),
+    ( ProgramMode (..),
+      AppModel (..),
       playfield,
       posX,
       posY,
       programInput,
       programOutput,
       programStack,
+      instruction,
+      mode,
       getCell,
     )
 where
@@ -25,6 +28,14 @@ where
 import Control.Lens
 import qualified Data.Map as Map
 import Data.Text
+
+-- | TODO
+--
+-- TODO details
+data ProgramMode
+    = Edit
+    | Step
+    deriving (Eq, Show)
 
 -- | Model desription
 --
@@ -35,7 +46,9 @@ data AppModel = AppModel
       _posY :: Int,
       _programInput :: Text,
       _programOutput :: Text,
-      _programStack :: [Char]
+      _programStack :: [Char],
+      _instruction :: Text, -- workaround to edit the program due to major issues with focused elements
+      _mode :: ProgramMode
     }
     deriving (Eq, Show)
 

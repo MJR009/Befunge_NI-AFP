@@ -33,8 +33,7 @@ ioFieldsUI =
             `styleBasic` [width fieldWidth, height fieldHeight],
           spacer,
           label "Output: ",
-          textArea programOutput
-            `nodeEnabled` False
+          textArea_ programOutput [readOnly]
             `styleBasic` [width fieldWidth, height fieldHeight],
           spacer
         ]
