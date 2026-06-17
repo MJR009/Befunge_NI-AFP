@@ -22,11 +22,13 @@ module Interpreter.Interpret
 where
 
 import Control.Lens
-import Data.Char (ord)
+import Data.Char (ord, chr)
 import qualified Data.Map as Map
+import qualified Data.Text as T
 import Model
 import Monomer
 import System.Random
+import TextShow
 import Types
 
 asciiDigitOffest :: Int
@@ -36,7 +38,7 @@ asciiDigitOffest = 0x30
 --
 -- TODO details
 --
--- TODO "make it work" way of programming, empty stack -> result is 0, /0 -> skip, ...
+-- TODO "make it work" way of programming, empty stack -> result is 0, /0 -> skip, missing output -> do 0, ...
 interpret ::
     AppModel ->
     [AppEventResponse AppModel AppEvent]
@@ -65,9 +67,9 @@ interpret model =
                 ':' -> [Model (move $ programStack %~ duplicate $ model)]
                 '\\' -> [Model (move $ programStack %~ swap $ model)]
                 '$' -> [Model (move $ programStack %~ (drop 1) $ model)]
-                '.' -> []
-                ',' -> []
-                '#' -> []
+                '.' -> [Model (move $ programStack %~ (drop 1) $ programOutput %~ outputInt (model ^. programStack) $ model)]
+                ',' -> [Model (move $ programStack %~ (drop 1) $ programOutput %~ outputChar (model ^. programStack) $ model)]
+                '#' -> [Model (move $ move $ model)]
                 'g' -> []
                 'p' -> []
                 '&' -> []
@@ -80,10 +82,10 @@ interpret model =
 --
 -- TODO details
 stringMode :: AppModel -> Char -> [AppEventResponse AppModel AppEvent]
-stringMode model c = 
+stringMode model c =
     if c == '\"'
-    then [Model (move $ interpreterMode %~ flipMode $ model)]
-    else [Model (move $ programStack %~ ((ord c) :) $ model)]
+        then [Model (move $ interpreterMode %~ flipMode $ model)]
+        else [Model (move $ programStack %~ ((ord c) :) $ model)]
 
 -- | TODO
 move :: AppModel -> AppModel
@@ -144,6 +146,16 @@ verticalIf stack =
 flipMode :: InterpreterMode -> InterpreterMode
 flipMode NormalMode = StringMode
 flipMode StringMode = NormalMode
+
+-- | TODO
+outputInt :: [Int] -> T.Text -> T.Text
+outputInt [] output = T.append output (showt (0 :: Int))
+outputInt (x : _) output = T.append output (showt x)
+
+-- | TODO
+outputChar :: [Int] -> T.Text -> T.Text
+outputChar [] output = T.append output (showt (0 :: Int))
+outputChar (x : _) output = T.append output (T.singleton $ chr x)
 
 shiftUp :: Int -> Int
 shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1
