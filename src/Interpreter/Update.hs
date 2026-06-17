@@ -36,16 +36,16 @@ handleEvent _ _ model evt = case evt of
         if model ^. mode /= Edit
             then []
             else case d of
-                MoveUp -> [Model (over posY shiftUp $ model)]
-                MoveDown -> [Model (over posY shiftDown $ model)]
-                MoveLeft -> [Model (over posX shiftLeft $ model)]
-                MoveRight -> [Model (over posX shiftRight $ model)]
+                MoveUp -> [Model (posY %~ shiftUp $ model)]
+                MoveDown -> [Model (posY %~ shiftDown $ model)]
+                MoveLeft -> [Model (posX %~ shiftLeft $ model)]
+                MoveRight -> [Model (posX %~ shiftRight $ model)]
     EnteredInstruction ->
         let x = model ^. posX
             y = model ^. posY
             inst = model ^. instruction
             c = if T.null inst then placeholderChar else T.head inst
-         in [ Model (playfield %~ Map.insert (x, y) c $ over posX shiftRight $ model)
+         in [ Model (playfield %~ Map.insert (x, y) c $ posX %~ shiftRight $ model)
             ]
     EditModeButton ->
         [ Model (mode .~ Edit $ programStack .~ [] $ direction .~ DirRight $ model)
@@ -54,3 +54,4 @@ handleEvent _ _ model evt = case evt of
         [ Model (mode .~ Step $ posX .~ 0 $ posY .~ 0 $ programOutput .~ T.empty $ model)
         ]
     MakeStep -> interpret model
+    RandomDirection idx -> [Model (move $ direction .~ [DirUp, DirDown, DirLeft, DirRight] !! idx $ model)]

@@ -25,6 +25,7 @@ dependencies:
 - lens
 - text
 - text-show
+- random
 
 ghc-options:
 - -Wall

@@ -13,6 +13,7 @@ TODO details
 -}
 module Interpreter.Interpret
     ( interpret,
+      move,
       shiftUp,
       shiftDown,
       shiftLeft,
@@ -25,6 +26,7 @@ import Data.Char (ord)
 import qualified Data.Map as Map
 import Model
 import Monomer
+import System.Random
 import Types
 
 asciiDigitOffest :: Int
@@ -43,24 +45,24 @@ interpret model =
         y = model ^. posY
         inst = Map.findWithDefault '\0' (x, y) (model ^. playfield)
      in case inst of
-            '+' -> [Model (move $ over programStack (stackBinaryOperation (+)) $ model)]
-            '-' -> [Model (move $ over programStack (stackBinaryOperation (-)) $ model)]
-            '*' -> [Model (move $ over programStack (stackBinaryOperation (*)) $ model)]
-            '/' -> [Model (move $ over programStack (stackBinaryOperationSafe div) $ model)]
-            '%' -> [Model (move $ over programStack (stackBinaryOperationSafe mod) $ model)]
-            '!' -> [Model (move $ over programStack (stackUnaryOperation (fromEnum . (== 0))) $ model)]
-            '`' -> [Model (move $ over programStack (stackBinaryOperation ((fromEnum .) . (>))) $ model)]
+            '+' -> [Model (move $ programStack %~ (stackBinaryOperation (+)) $ model)]
+            '-' -> [Model (move $ programStack %~ (stackBinaryOperation (-)) $ model)]
+            '*' -> [Model (move $ programStack %~ (stackBinaryOperation (*)) $ model)]
+            '/' -> [Model (move $ programStack %~ (stackBinaryOperationSafe div) $ model)]
+            '%' -> [Model (move $ programStack %~ (stackBinaryOperationSafe mod) $ model)]
+            '!' -> [Model (move $ programStack %~ (stackUnaryOperation (fromEnum . (== 0))) $ model)]
+            '`' -> [Model (move $ programStack %~ (stackBinaryOperation ((fromEnum .) . (>))) $ model)]
             '>' -> [Model (move $ direction .~ DirRight $ model)]
             '<' -> [Model (move $ direction .~ DirLeft $ model)]
             '^' -> [Model (move $ direction .~ DirUp $ model)]
             'v' -> [Model (move $ direction .~ DirDown $ model)]
-            '?' -> []
-            '_' -> []
-            '|' -> []
+            '?' -> [Task $ RandomDirection <$> randomRIO (0, 3)]
+            '_' -> [Model (move $ programStack %~ (drop 1) $ direction .~ horizontalIf (model ^. programStack) $ model)]
+            '|' -> [Model (move $ programStack %~ (drop 1) $ direction .~ verticalIf (model ^. programStack) $ model)]
             '\"' -> []
-            ':' -> [Model (move $ over programStack duplicate $ model)]
-            '\\' -> [Model (move $ over programStack swap $ model)]
-            '$' -> [Model (move $ over programStack (drop 1) $ model)]
+            ':' -> [Model (move $ programStack %~ duplicate $ model)]
+            '\\' -> [Model (move $ programStack %~ swap $ model)]
+            '$' -> [Model (move $ programStack %~ (drop 1) $ model)]
             '.' -> []
             ',' -> []
             '#' -> []
@@ -69,7 +71,7 @@ interpret model =
             '&' -> []
             '~' -> []
             '@' -> [Model (mode .~ Edit $ programStack .~ [] $ direction .~ DirRight $ model)]
-            ((`elem` ['0' .. '9']) -> True) -> [Model (move $ over programStack ((ord inst - asciiDigitOffest) :) $ model)]
+            ((`elem` ['0' .. '9']) -> True) -> [Model (move $ programStack %~ ((ord inst - asciiDigitOffest) :) $ model)]
             _ -> [Model (move $ model)]
 
 -- | TODO
@@ -77,10 +79,10 @@ move :: AppModel -> AppModel
 move model =
     let dir = model ^. direction
      in case dir of
-            DirUp -> over posY shiftUp $ model
-            DirDown -> over posY shiftDown $ model
-            DirLeft -> over posX shiftLeft $ model
-            DirRight -> over posX shiftRight $ model
+            DirUp -> posY %~ shiftUp $ model
+            DirDown -> posY %~ shiftDown $ model
+            DirLeft -> posX %~ shiftLeft $ model
+            DirRight -> posX %~ shiftRight $ model
 
 -- | TODO
 stackBinaryOperation :: (Int -> Int -> Int) -> [Int] -> [Int]
@@ -106,6 +108,26 @@ swap :: [Int] -> [Int]
 swap [] = []
 swap [a] = [0, a]
 swap (a : b : xs) = b : a : xs
+
+-- | TODO
+horizontalIf :: [Int] -> Direction
+horizontalIf stack =
+    if length stack == 0
+        then DirRight
+        else
+            if (stack !! 0) == 0
+                then DirRight
+                else DirLeft
+
+-- | TODO
+verticalIf :: [Int] -> Direction
+verticalIf stack =
+    if length stack == 0
+        then DirDown
+        else
+            if (stack !! 0) == 0
+                then DirDown
+                else DirUp
 
 shiftUp :: Int -> Int
 shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1

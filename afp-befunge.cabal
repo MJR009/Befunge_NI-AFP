@@ -43,6 +43,7 @@ library
     , containers
     , lens
     , monomer
+    , random
     , text
     , text-show
   default-language: Haskell2010
@@ -60,6 +61,7 @@ executable afp-befunge-exe
     , containers
     , lens
     , monomer
+    , random
     , text
     , text-show
   default-language: Haskell2010
@@ -79,6 +81,7 @@ test-suite afp-befunge-test
     , hspec
     , lens
     , monomer
+    , random
     , text
     , text-show
   default-language: Haskell2010

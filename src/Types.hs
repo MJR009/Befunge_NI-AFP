@@ -31,6 +31,7 @@ data AppEvent
     | EditModeButton
     | StepModeButton
     | MakeStep
+    | RandomDirection Int
     deriving (Eq, Show)
 
 -- | TODO
