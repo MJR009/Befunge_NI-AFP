@@ -44,35 +44,46 @@ interpret model =
     let x = model ^. posX
         y = model ^. posY
         inst = Map.findWithDefault '\0' (x, y) (model ^. playfield)
-     in case inst of
-            '+' -> [Model (move $ programStack %~ (stackBinaryOperation (+)) $ model)]
-            '-' -> [Model (move $ programStack %~ (stackBinaryOperation (-)) $ model)]
-            '*' -> [Model (move $ programStack %~ (stackBinaryOperation (*)) $ model)]
-            '/' -> [Model (move $ programStack %~ (stackBinaryOperationSafe div) $ model)]
-            '%' -> [Model (move $ programStack %~ (stackBinaryOperationSafe mod) $ model)]
-            '!' -> [Model (move $ programStack %~ (stackUnaryOperation (fromEnum . (== 0))) $ model)]
-            '`' -> [Model (move $ programStack %~ (stackBinaryOperation ((fromEnum .) . (>))) $ model)]
-            '>' -> [Model (move $ direction .~ DirRight $ model)]
-            '<' -> [Model (move $ direction .~ DirLeft $ model)]
-            '^' -> [Model (move $ direction .~ DirUp $ model)]
-            'v' -> [Model (move $ direction .~ DirDown $ model)]
-            '?' -> [Task $ RandomDirection <$> randomRIO (0, 3)]
-            '_' -> [Model (move $ programStack %~ (drop 1) $ direction .~ horizontalIf (model ^. programStack) $ model)]
-            '|' -> [Model (move $ programStack %~ (drop 1) $ direction .~ verticalIf (model ^. programStack) $ model)]
-            '\"' -> []
-            ':' -> [Model (move $ programStack %~ duplicate $ model)]
-            '\\' -> [Model (move $ programStack %~ swap $ model)]
-            '$' -> [Model (move $ programStack %~ (drop 1) $ model)]
-            '.' -> []
-            ',' -> []
-            '#' -> []
-            'g' -> []
-            'p' -> []
-            '&' -> []
-            '~' -> []
-            '@' -> [Model (mode .~ Edit $ programStack .~ [] $ direction .~ DirRight $ model)]
-            ((`elem` ['0' .. '9']) -> True) -> [Model (move $ programStack %~ ((ord inst - asciiDigitOffest) :) $ model)]
-            _ -> [Model (move $ model)]
+     in if (model ^. interpreterMode) == StringMode
+            then stringMode model inst
+            else case inst of
+                '+' -> [Model (move $ programStack %~ (stackBinaryOperation (+)) $ model)]
+                '-' -> [Model (move $ programStack %~ (stackBinaryOperation (-)) $ model)]
+                '*' -> [Model (move $ programStack %~ (stackBinaryOperation (*)) $ model)]
+                '/' -> [Model (move $ programStack %~ (stackBinaryOperationSafe div) $ model)]
+                '%' -> [Model (move $ programStack %~ (stackBinaryOperationSafe mod) $ model)]
+                '!' -> [Model (move $ programStack %~ (stackUnaryOperation (fromEnum . (== 0))) $ model)]
+                '`' -> [Model (move $ programStack %~ (stackBinaryOperation ((fromEnum .) . (>))) $ model)]
+                '>' -> [Model (move $ direction .~ DirRight $ model)]
+                '<' -> [Model (move $ direction .~ DirLeft $ model)]
+                '^' -> [Model (move $ direction .~ DirUp $ model)]
+                'v' -> [Model (move $ direction .~ DirDown $ model)]
+                '?' -> [Task $ RandomDirection <$> randomRIO (0, 3)]
+                '_' -> [Model (move $ programStack %~ (drop 1) $ direction .~ horizontalIf (model ^. programStack) $ model)]
+                '|' -> [Model (move $ programStack %~ (drop 1) $ direction .~ verticalIf (model ^. programStack) $ model)]
+                '\"' -> [Model (move $ interpreterMode %~ flipMode $ model)]
+                ':' -> [Model (move $ programStack %~ duplicate $ model)]
+                '\\' -> [Model (move $ programStack %~ swap $ model)]
+                '$' -> [Model (move $ programStack %~ (drop 1) $ model)]
+                '.' -> []
+                ',' -> []
+                '#' -> []
+                'g' -> []
+                'p' -> []
+                '&' -> []
+                '~' -> []
+                '@' -> [Model (mode .~ Edit $ interpreterMode .~ NormalMode $ programStack .~ [] $ direction .~ DirRight $ model)]
+                ((`elem` ['0' .. '9']) -> True) -> [Model (move $ programStack %~ ((ord inst - asciiDigitOffest) :) $ model)]
+                _ -> [Model (move $ model)]
+
+-- | TODO
+--
+-- TODO details
+stringMode :: AppModel -> Char -> [AppEventResponse AppModel AppEvent]
+stringMode model c = 
+    if c == '\"'
+    then [Model (move $ interpreterMode %~ flipMode $ model)]
+    else [Model (move $ programStack %~ ((ord c) :) $ model)]
 
 -- | TODO
 move :: AppModel -> AppModel
@@ -128,6 +139,11 @@ verticalIf stack =
             if (stack !! 0) == 0
                 then DirDown
                 else DirUp
+
+-- | TODO
+flipMode :: InterpreterMode -> InterpreterMode
+flipMode NormalMode = StringMode
+flipMode StringMode = NormalMode
 
 shiftUp :: Int -> Int
 shiftUp y = if y == 0 then playfieldHeight - 1 else y - 1

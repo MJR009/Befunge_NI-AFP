@@ -20,7 +20,7 @@ import TextShow
 import Types
 
 itemWidth :: Double
-itemWidth = 80
+itemWidth = 100
 
 itemHeight :: Double
 itemHeight = 40
@@ -67,7 +67,7 @@ stackItem c =
                      ]
     where
         labelText =
-            if c < 32
+            if (c < 32) || (c > 126)
                 then showt c
                 else showt c <> " (" <> T.singleton (chr c) <> ")"
 

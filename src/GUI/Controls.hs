@@ -26,6 +26,7 @@ controlUI ::
     WidgetNode AppModel AppEvent
 controlUI model =
     let coordinates = (show (model ^. posX)) ++ ", " ++ (show (model ^. posY))
+        labelTextSize = 11
      in hstack
             [ spacer,
               textField_ instruction [maxLength 1]
@@ -44,8 +45,15 @@ controlUI model =
                 `nodeEnabled` (model ^. mode == Step),
               spacer,
               vstack
-                [ label $ " Program counter: " <> showt coordinates,
-                  label $ " Direction: " <> (T.singleton $ showStep model)
+                [ label
+                    (" Program counter: " <> showt coordinates)
+                    `styleBasic` [textSize labelTextSize],
+                  label
+                    (" Direction: " <> (T.singleton $ showStep model))
+                    `styleBasic` [textSize labelTextSize],
+                  label
+                    (" Mode: " <> showMode model)
+                    `styleBasic` [textSize labelTextSize]
                 ],
               spacer
             ]
@@ -59,3 +67,12 @@ showStep model =
             DirDown -> 'v'
             DirLeft -> '<'
             DirRight -> '>'
+
+showMode :: AppModel -> T.Text
+showMode model =
+    if model ^. mode == Edit
+        then ""
+        else
+            if (model ^. interpreterMode) == NormalMode
+                then "normal mode"
+                else "string mode"

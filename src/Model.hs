@@ -13,6 +13,7 @@ TODO details
 module Model
     ( ProgramMode (..),
       Direction (..),
+      InterpreterMode (..),
       AppModel (..),
       playfield,
       posX,
@@ -23,6 +24,7 @@ module Model
       instruction,
       mode,
       direction,
+      interpreterMode,
       getCell,
     )
 where
@@ -49,6 +51,14 @@ data Direction
     | DirRight
     deriving (Eq, Show)
 
+-- | TODO
+--
+-- TODO details
+data InterpreterMode
+    = NormalMode
+    | StringMode
+    deriving (Eq, Show)
+
 -- | Model desription
 --
 -- TODO details
@@ -61,7 +71,8 @@ data AppModel = AppModel
       _programStack :: [Int],
       _instruction :: Text, -- workaround to edit the program due to major issues with focused elements
       _mode :: ProgramMode,
-      _direction :: Direction
+      _direction :: Direction,
+      _interpreterMode :: InterpreterMode
     }
     deriving (Eq, Show)
 
