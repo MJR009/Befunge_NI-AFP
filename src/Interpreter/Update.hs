@@ -48,10 +48,24 @@ handleEvent _ _ model evt = case evt of
          in [ Model (playfield %~ Map.insert (x, y) c $ posX %~ shiftRight $ model)
             ]
     EditModeButton ->
-        [ Model (mode .~ Edit $ interpreterMode .~ NormalMode $ programStack .~ [] $ direction .~ DirRight $ model)
+        [ Model
+            ( mode .~ Edit $
+                interpreterMode .~ NormalMode $
+                    programInput .~ (model ^. originalInput) $
+                        programStack .~ [] $
+                            direction .~ DirRight $
+                                model
+            )
         ]
     StepModeButton ->
-        [ Model (mode .~ Step $ posX .~ 0 $ posY .~ 0 $ programOutput .~ T.empty $ model)
+        [ Model
+            ( mode .~ Step $
+                originalInput .~ (model ^. programInput) $
+                    posX .~ 0 $
+                        posY .~ 0 $
+                            programOutput .~ T.empty $
+                                model
+            )
         ]
     MakeStep -> interpret model
     RandomDirection idx -> [Model (move $ direction .~ [DirUp, DirDown, DirLeft, DirRight] !! idx $ model)]

@@ -79,7 +79,16 @@ interpret model =
                 '~' ->
                     let (newInput, newStack) = getCharacter (model ^. programInput) (model ^. programStack)
                      in [Model (move $ programInput .~ newInput $ programStack .~ newStack $ model)]
-                '@' -> [Model (mode .~ Edit $ interpreterMode .~ NormalMode $ programStack .~ [] $ direction .~ DirRight $ model)]
+                '@' ->
+                    [ Model
+                        ( mode .~ Edit $
+                            interpreterMode .~ NormalMode $
+                                programInput .~ (model ^. originalInput) $
+                                    programStack .~ [] $
+                                        direction .~ DirRight $
+                                            model
+                        )
+                    ]
                 ((`elem` ['0' .. '9']) -> True) -> [Model (move $ programStack %~ ((ord inst - asciiDigitOffest) :) $ model)]
                 _ -> [Model (move $ model)]
 
