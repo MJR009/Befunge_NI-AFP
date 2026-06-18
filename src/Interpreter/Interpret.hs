@@ -89,7 +89,8 @@ interpret model =
                                     playfield .~ (model ^. originalPlayfield) $
                                         programStack .~ [] $
                                             direction .~ DirRight $
-                                                model
+                                                isTimerRunning .~ False $
+                                                    model
                         )
                     ]
                 ((`elem` ['0' .. '9']) -> True) -> [Model (move $ programStack %~ ((ord inst - asciiDigitOffest) :) $ model)]

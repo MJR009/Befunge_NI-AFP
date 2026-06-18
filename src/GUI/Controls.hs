@@ -49,13 +49,13 @@ controlUI model =
               button "Edit" StopInterpretation
                 `nodeEnabled` (model ^. mode /= Edit && model ^. mode /= Run),
               spacer,
-              button "Walk" (InterpretationModeActivate Step)
+              button "Walk" InterpreterStepMode
                 `nodeEnabled` (model ^. mode /= Step && model ^. mode /= Run),
               button "STEP" MakeStep
                 `nodeEnabled` (model ^. mode == Step)
                 `styleBasic` [textSize 10],
               spacer,
-              button "Run" (InterpretationModeActivate Run)
+              button "Run" InterpreterRunMode
                 `nodeEnabled` (model ^. mode /= Run && model ^. mode /= Step),
               button "STOP" StopInterpretation -- same functionality
                 `nodeEnabled` (model ^. mode == Run)

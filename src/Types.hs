@@ -28,8 +28,10 @@ data AppEvent
     | SetPos Int Int
     | ShiftPos MoveDirection
     | StopInterpretation
-    | InterpretationModeActivate ProgramMode
+    | InterpreterStepMode
+    | InterpreterRunMode
     | MakeStep
+    | RunModeTimerStep
     | RandomDirection Int
     | UpdateEnteredCharacter Text
     | TMP

@@ -20,6 +20,7 @@ import Model
 import Monomer
 import TextShow
 import Types
+import Control.Concurrent (threadDelay)
 
 -- | Standard event handle for Monomer application
 --
@@ -62,12 +63,13 @@ handleEvent _ _ model evt = case evt of
                         playfield .~ (model ^. originalPlayfield) $
                             programStack .~ [] $
                                 direction .~ DirRight $
-                                    model
+                                    isTimerRunning .~ False $
+                                        model
             )
         ]
-    InterpretationModeActivate newMode ->
+    InterpreterStepMode ->
         [ Model
-            ( mode .~ newMode $
+            ( mode .~ Step $
                 originalInput .~ (model ^. programInput) $
                     originalPlayfield .~ (model ^. playfield) $
                         posX .~ 0 $
@@ -76,7 +78,25 @@ handleEvent _ _ model evt = case evt of
                                     model
             )
         ]
-    MakeStep -> interpret model
+    InterpreterRunMode ->
+        [ Model
+            ( mode .~ Run $
+                originalInput .~ (model ^. programInput) $
+                    originalPlayfield .~ (model ^. playfield) $
+                        posX .~ 0 $
+                            posY .~ 0 $
+                                programOutput .~ T.empty $
+                                    isTimerRunning .~ True $
+                                        model
+            ),
+          Producer runTimerProducer
+        ]
+    MakeStep ->
+        interpret model
+    RunModeTimerStep ->
+        if model ^. isTimerRunning
+            then interpret model ++ [Producer runTimerProducer]
+            else []
     RandomDirection idx -> [Model (move $ direction .~ [DirUp, DirDown, DirLeft, DirRight] !! idx $ model)]
     UpdateEnteredCharacter input ->
         let x = model ^. posX
@@ -96,3 +116,14 @@ handleEvent _ _ model evt = case evt of
               SetFocusOnKey (WidgetKey cellKey)
             ]
     TMP -> []
+
+halfSecond :: Int
+halfSecond = 500000
+
+-- | TODO
+--
+-- TODO details
+runTimerProducer :: (AppEvent -> IO ()) -> IO ()
+runTimerProducer sendMsg = do
+    threadDelay halfSecond
+    sendMsg RunModeTimerStep
