@@ -39,20 +39,26 @@ controlUI model =
                 `nodeEnabled` False,
               spacer,
               button "Save as" TMP
-                `styleBasic` [textSize 10],
+                `styleBasic` [textSize 10]
+                `nodeEnabled` (model ^. mode == Edit),
               spacer,
-              hstack
-                [ button "Open" TMP
-                    `styleBasic` [textSize 10, height 5]
-                ],
+              button "Open" TMP
+                `styleBasic` [textSize 10, height 5]
+                `nodeEnabled` (model ^. mode == Edit),
               filler,
-              button "Edit" EditModeButton
-                `nodeEnabled` (model ^. mode /= Edit),
+              button "Edit" StopInterpretation
+                `nodeEnabled` (model ^. mode /= Edit && model ^. mode /= Run),
               spacer,
-              button "Walk" StepModeButton
-                `nodeEnabled` (model ^. mode /= Step),
+              button "Walk" (InterpretationModeActivate Step)
+                `nodeEnabled` (model ^. mode /= Step && model ^. mode /= Run),
               button "STEP" MakeStep
                 `nodeEnabled` (model ^. mode == Step)
+                `styleBasic` [textSize 10],
+              spacer,
+              button "Run" (InterpretationModeActivate Run)
+                `nodeEnabled` (model ^. mode /= Run && model ^. mode /= Step),
+              button "STOP" StopInterpretation -- same functionality
+                `nodeEnabled` (model ^. mode == Run)
                 `styleBasic` [textSize 10],
               spacer,
               vstack
@@ -60,7 +66,7 @@ controlUI model =
                     (" Program counter: " <> showt coordinates)
                     `styleBasic` [textSize labelTextSize],
                   label
-                    (" Direction: " <> (T.singleton $ showStep model))
+                    (" Direction: " <> showStep model)
                     `styleBasic` [textSize labelTextSize],
                   label
                     (" Mode: " <> showMode model)
@@ -69,15 +75,15 @@ controlUI model =
               spacer
             ]
 
-showStep :: AppModel -> Char
+showStep :: AppModel -> T.Text
 showStep model =
     if model ^. mode == Edit
-        then placeholderChar
+        then ""
         else case model ^. direction of
-            DirUp -> '^'
-            DirDown -> 'v'
-            DirLeft -> '<'
-            DirRight -> '>'
+            DirUp -> "^"
+            DirDown -> "v"
+            DirLeft -> "<"
+            DirRight -> ">"
 
 showMode :: AppModel -> T.Text
 showMode model =

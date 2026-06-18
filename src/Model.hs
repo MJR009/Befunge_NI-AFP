@@ -26,7 +26,7 @@ module Model
       direction,
       interpreterMode,
       originalInput,
-      originalPlayfield
+      originalPlayfield,
     )
 where
 
@@ -40,6 +40,7 @@ import Data.Text
 data ProgramMode
     = Edit
     | Step
+    | Run
     deriving (Eq, Show)
 
 -- | TODO

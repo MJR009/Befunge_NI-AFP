@@ -27,8 +27,8 @@ data AppEvent
     = AppInit
     | SetPos Int Int
     | ShiftPos MoveDirection
-    | EditModeButton
-    | StepModeButton
+    | StopInterpretation
+    | InterpretationModeActivate ProgramMode
     | MakeStep
     | RandomDirection Int
     | UpdateEnteredCharacter Text

@@ -54,7 +54,7 @@ handleEvent _ _ model evt = case evt of
                     cellKey = "cell_" <> showt (newModel ^. posX) <> "_" <> showt (newModel ^. posY) <> "_key"
                  in [Model newModel, SetFocusOnKey (WidgetKey cellKey)]
             else []
-    EditModeButton ->
+    StopInterpretation ->
         [ Model
             ( mode .~ Edit $
                 interpreterMode .~ NormalMode $
@@ -65,9 +65,9 @@ handleEvent _ _ model evt = case evt of
                                     model
             )
         ]
-    StepModeButton ->
+    InterpretationModeActivate newMode ->
         [ Model
-            ( mode .~ Step $
+            ( mode .~ newMode $
                 originalInput .~ (model ^. programInput) $
                     originalPlayfield .~ (model ^. playfield) $
                         posX .~ 0 $

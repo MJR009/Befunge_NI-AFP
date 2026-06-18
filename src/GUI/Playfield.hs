@@ -13,11 +13,11 @@ The playifield is an 80x25 grid of individual cells, each holding one instructio
 module GUI.Playfield (playfieldUI) where
 
 import Control.Lens
+import qualified Data.Map as Map
 import qualified Data.Text as T
 import Monomer
 import TextShow
 import Types
-import qualified Data.Map as Map
 
 cellWidth :: Int
 cellWidth = 10

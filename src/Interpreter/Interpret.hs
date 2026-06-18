@@ -86,9 +86,10 @@ interpret model =
                         ( mode .~ Edit $
                             interpreterMode .~ NormalMode $
                                 programInput .~ (model ^. originalInput) $
-                                    programStack .~ [] $
-                                        direction .~ DirRight $
-                                            model
+                                    playfield .~ (model ^. originalPlayfield) $
+                                        programStack .~ [] $
+                                            direction .~ DirRight $
+                                                model
                         )
                     ]
                 ((`elem` ['0' .. '9']) -> True) -> [Model (move $ programStack %~ ((ord inst - asciiDigitOffest) :) $ model)]
