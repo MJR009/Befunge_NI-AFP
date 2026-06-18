@@ -21,6 +21,7 @@ import Model
 import Monomer
 import TextShow
 import Types
+import Graphics.UI.TinyFileDialogs (saveFileDialog, openFileDialog)
 
 -- | Standard event handle for Monomer application
 --
@@ -37,14 +38,14 @@ handleEvent _ _ model evt = case evt of
         ]
     SetPos x y ->
         let cellKey = "cell_" <> showt x <> "_" <> showt y <> "_key"
-         in if model ^. mode == Edit
+         in if model ^. mode == Edit && model ^. isInteractionActive == True
                 then
                     [ Model (posX .~ x $ posY .~ y $ model),
                       SetFocusOnKey (WidgetKey cellKey)
                     ]
                 else []
     ShiftPos d ->
-        if model ^. mode == Edit
+        if model ^. mode == Edit && model ^. isInteractionActive == True
             then
                 let newModel =
                         case d of
@@ -115,7 +116,26 @@ handleEvent _ _ model evt = case evt of
                 ),
               SetFocusOnKey (WidgetKey cellKey)
             ]
-    TMP -> []
+    SaveAsDialog -> [Task $ do
+        saveResult <- saveFileDialog "Save as" "" [] ""
+        return $ SaveFile saveResult
+        ] ++ [Model (isInteractionActive .~ False $ model)]
+    SaveFile (Just path) -> [
+        Model (isInteractionActive .~ True $ model)
+        ] -- TODO
+    SaveFile Nothing -> [
+        Model (isInteractionActive .~ True $ model)
+        ] -- cancel, do nothing
+    OpenDialog -> [Task $ do
+        openResult <- openFileDialog "Open" "" [] "" False
+        return $ OpenFile openResult
+        ] ++ [Model (isInteractionActive .~ False $ model)]
+    OpenFile (Just [path]) -> [
+        Model (isInteractionActive .~ True $ model)
+        ] -- TODO
+    OpenFile Nothing -> [
+        Model (isInteractionActive .~ True $ model)
+        ] -- cancel
 
 uSecInSecond :: Double
 uSecInSecond = 1e6

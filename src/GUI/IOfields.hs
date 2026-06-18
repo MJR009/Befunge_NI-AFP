@@ -34,11 +34,11 @@ ioFieldsUI model =
           label "Input: ",
           textArea programInput
             `styleBasic` [width fieldWidth, height fieldHeight]
-            `nodeEnabled` (model ^. mode == Edit),
+            `nodeEnabled` (model ^. mode == Edit && model ^. isInteractionActive == True),
           spacer,
           label "Output: ",
           textArea_ programOutput [readOnly]
             `styleBasic` [width fieldWidth, height fieldHeight]
-            `nodeEnabled` (model ^. mode == Edit),
+            `nodeEnabled` (model ^. mode == Edit && model ^. isInteractionActive == True),
           spacer
         ]

@@ -34,7 +34,10 @@ data AppEvent
     | RunModeTimerStep
     | RandomDirection Int
     | UpdateEnteredCharacter Text
-    | TMP
+    | SaveAsDialog
+    | SaveFile (Maybe Text)
+    | OpenDialog
+    | OpenFile (Maybe [Text])
     deriving (Eq, Show)
 
 -- | TODO

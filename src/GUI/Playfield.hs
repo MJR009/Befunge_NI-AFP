@@ -62,6 +62,7 @@ buildCell x y model =
             if x == (model ^. posX) && y == (model ^. posY) && (model ^. mode) == Edit
                 then
                     textField_ instruction [onChange UpdateEnteredCharacter]
+                        `nodeEnabled` (model ^. isInteractionActive == True)
                         `styleBasic` [textSize 4]
                         `nodeKey` ("cell_" <> showt x <> "_" <> showt y <> "_key")
                 else

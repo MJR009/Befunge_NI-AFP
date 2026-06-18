@@ -38,32 +38,32 @@ controlUI model =
                              ]
                 `nodeEnabled` False,
               spacer,
-              button "Save as" TMP
+              button "Save as" SaveAsDialog
                 `styleBasic` [textSize 10]
-                `nodeEnabled` (model ^. mode == Edit),
+                `nodeEnabled` (model ^. mode == Edit && model ^. isInteractionActive == True),
               spacer,
-              button "Open" TMP
+              button "Open" OpenDialog
                 `styleBasic` [textSize 10, height 5]
-                `nodeEnabled` (model ^. mode == Edit),
+                `nodeEnabled` (model ^. mode == Edit && model ^. isInteractionActive == True),
               spacer_ [width 65],
               button "Edit" StopInterpretation
-                `nodeEnabled` (model ^. mode /= Edit && model ^. mode /= Run),
+                `nodeEnabled` (model ^. mode /= Edit && model ^. mode /= Run && model ^. isInteractionActive == True),
               spacer,
               button "Walk" InterpreterStepMode
-                `nodeEnabled` (model ^. mode /= Step && model ^. mode /= Run),
+                `nodeEnabled` (model ^. mode /= Step && model ^. mode /= Run && model ^. isInteractionActive == True),
               button "STEP" MakeStep
-                `nodeEnabled` (model ^. mode == Step)
-                `styleBasic` [textSize 10, textCenter],
+                `styleBasic` [textSize 10, textCenter]
+                `nodeEnabled` (model ^. mode == Step && model ^. isInteractionActive == True),
               spacer,
               button "Run" InterpreterRunMode
-                `nodeEnabled` (model ^. mode /= Run && model ^. mode /= Step),
+                `nodeEnabled` (model ^. mode /= Run && model ^. mode /= Step && model ^. isInteractionActive == True),
               button "STOP" StopInterpretation -- same functionality
-                `nodeEnabled` (model ^. mode == Run)
-                `styleBasic` [textSize 10],
+                `styleBasic` [textSize 10]
+                `nodeEnabled` (model ^. mode == Run && model ^. isInteractionActive == True),
               spacer_ [width 5],
               numericField intervalSetting
-                `nodeEnabled` (model ^. mode /= Run && model ^. mode /= Step)
-                `styleBasic` [width 70],
+                `styleBasic` [width 70]
+                `nodeEnabled` (model ^. mode /= Run && model ^. mode /= Step && model ^. isInteractionActive == True),
               spacer_ [width 5],
               label "[s]" `styleBasic` [textColor gray],
               spacer_ [width 5],
