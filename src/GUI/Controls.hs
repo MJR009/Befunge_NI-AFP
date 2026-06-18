@@ -45,7 +45,7 @@ controlUI model =
               button "Open" TMP
                 `styleBasic` [textSize 10, height 5]
                 `nodeEnabled` (model ^. mode == Edit),
-              filler,
+              spacer_ [width 65],
               button "Edit" StopInterpretation
                 `nodeEnabled` (model ^. mode /= Edit && model ^. mode /= Run),
               spacer,
@@ -66,7 +66,7 @@ controlUI model =
                 `styleBasic` [width 70],
               spacer_ [width 5],
               label "[s]" `styleBasic` [textColor gray],
-              spacer,
+              spacer_ [width 5],
               vstack
                 [ label
                     (" Program counter: " <> showt coordinates)
@@ -78,7 +78,7 @@ controlUI model =
                     (" Mode: " <> showMode model)
                     `styleBasic` [textSize labelTextSize]
                 ],
-              spacer
+              filler
             ]
 
 showStep :: AppModel -> T.Text

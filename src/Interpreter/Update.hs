@@ -127,6 +127,6 @@ runTimerProducer :: Double -> (AppEvent -> IO ()) -> IO ()
 runTimerProducer interval sendMsg = do
     threadDelay $ Prelude.round (correctedInterval * uSecInSecond)
     sendMsg RunModeTimerStep
-        where
-            correctedInterval =
-                if interval < 0.01 then 0.01 else interval
+    where
+        correctedInterval =
+            if interval < 0.01 then 0.01 else interval
