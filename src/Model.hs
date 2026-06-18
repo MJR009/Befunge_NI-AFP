@@ -71,7 +71,7 @@ data AppModel = AppModel
       _programInput :: Text,
       _programOutput :: Text,
       _programStack :: [Int],
-      _instruction :: Text, -- workaround to edit the program due to major issues with focused elements
+      _instruction :: Text,
       _mode :: ProgramMode,
       _direction :: Direction,
       _interpreterMode :: InterpreterMode,

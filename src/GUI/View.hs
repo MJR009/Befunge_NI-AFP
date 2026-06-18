@@ -14,7 +14,7 @@ module GUI.View (buildUI) where
 
 import GUI.Controls (controlUI)
 import GUI.IOfields (ioFieldsUI)
-import GUI.Playfield (buildPlayfield)
+import GUI.Playfield (playfieldUI)
 import GUI.Stack (stackUI)
 import Monomer
 import Types
@@ -30,13 +30,12 @@ buildUI _ model = widgetTree
     where
         windowLayout =
             vstack
-                [ buildPlayfield model,
+                [ playfieldUI model,
                   spacer,
                   ioFieldsUI model,
                   spacer,
                   stackUI model,
-                  spacer `styleBasic` [height 16], -- workaround padding to make the stack scrollable
-                  filler,
+                  spacer `styleBasic` [height 35], -- workaround padding to make the stack scrollable,
                   controlUI model,
                   spacer
                 ]

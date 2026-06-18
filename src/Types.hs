@@ -27,11 +27,12 @@ data AppEvent
     = AppInit
     | SetPos Int Int
     | ShiftPos MoveDirection
-    | EnteredInstruction
     | EditModeButton
     | StepModeButton
     | MakeStep
     | RandomDirection Int
+    | UpdateEnteredCharacter Text
+    | TMP
     deriving (Eq, Show)
 
 -- | TODO

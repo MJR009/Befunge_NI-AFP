@@ -17,6 +17,7 @@ import qualified Data.Text as T
 import Monomer
 import TextShow
 import Types
+import qualified Data.Map as Map
 
 -- | TODO
 --
@@ -29,12 +30,22 @@ controlUI model =
         labelTextSize = 11
      in hstack
             [ spacer,
-              textField_ instruction [maxLength 1]
-                `styleBasic` [width 30]
-                `nodeEnabled` (model ^. mode == Edit),
+              label (showCurrentChar model)
+                `styleBasic` 
+                  [ width 30,
+                    bgColor darkGray,
+                    border 1 gray,
+                    textCenter
+                  ]
+                `nodeEnabled` False,
               spacer,
-              button "ENTER" EnteredInstruction
-                `nodeEnabled` (model ^. mode == Edit),
+              button "Save as" TMP
+                `styleBasic` [textSize 10],
+              spacer,
+              hstack
+                [ button "Open" TMP
+                    `styleBasic` [textSize 10, height 5]
+                ],
               filler,
               button "Edit" EditModeButton
                 `nodeEnabled` (model ^. mode /= Edit),
@@ -42,7 +53,8 @@ controlUI model =
               button "Walk" StepModeButton
                 `nodeEnabled` (model ^. mode /= Step),
               button "STEP" MakeStep
-                `nodeEnabled` (model ^. mode == Step),
+                `nodeEnabled` (model ^. mode == Step)
+                `styleBasic` [textSize 10],
               spacer,
               vstack
                 [ label
@@ -76,3 +88,12 @@ showMode model =
             if (model ^. interpreterMode) == NormalMode
                 then "normal mode"
                 else "string mode"
+
+showCurrentChar :: AppModel -> T.Text
+showCurrentChar model = 
+  let 
+    x = model ^. posX
+    y = model ^. posY
+    c = Map.findWithDefault ' ' (x, y) (model ^. playfield)
+  in
+    T.singleton c

@@ -18,6 +18,7 @@ import qualified Data.Text as T
 import Interpreter.Interpret
 import Model
 import Monomer
+import TextShow
 import Types
 
 -- | Standard event handle for Monomer application
@@ -30,23 +31,29 @@ handleEvent ::
     AppEvent ->
     [AppEventResponse AppModel AppEvent]
 handleEvent _ _ model evt = case evt of
-    AppInit -> []
-    SetPos x y -> if model ^. mode == Edit then [Model (posX .~ x $ posY .~ y $ model)] else []
+    AppInit ->
+        [ SetFocusOnKey "cell_0_0_key"
+        ]
+    SetPos x y ->
+        let cellKey = "cell_" <> showt x <> "_" <> showt y <> "_key"
+         in if model ^. mode == Edit
+                then
+                    [ Model (posX .~ x $ posY .~ y $ model),
+                      SetFocusOnKey (WidgetKey cellKey)
+                    ]
+                else []
     ShiftPos d ->
-        if model ^. mode /= Edit
-            then []
-            else case d of
-                MoveUp -> [Model (posY %~ shiftUp $ model)]
-                MoveDown -> [Model (posY %~ shiftDown $ model)]
-                MoveLeft -> [Model (posX %~ shiftLeft $ model)]
-                MoveRight -> [Model (posX %~ shiftRight $ model)]
-    EnteredInstruction ->
-        let x = model ^. posX
-            y = model ^. posY
-            inst = model ^. instruction
-            c = if T.null inst then placeholderChar else T.head inst
-         in [ Model (playfield %~ Map.insert (x, y) c $ posX %~ shiftRight $ model)
-            ]
+        if model ^. mode == Edit
+            then
+                let newModel =
+                        case d of
+                            MoveUp -> posY %~ shiftUp $ model
+                            MoveDown -> posY %~ shiftDown $ model
+                            MoveLeft -> posX %~ shiftLeft $ model
+                            MoveRight -> posX %~ shiftRight $ model
+                    cellKey = "cell_" <> showt (newModel ^. posX) <> "_" <> showt (newModel ^. posY) <> "_key"
+                 in [Model newModel, SetFocusOnKey (WidgetKey cellKey)]
+            else []
     EditModeButton ->
         [ Model
             ( mode .~ Edit $
@@ -71,3 +78,21 @@ handleEvent _ _ model evt = case evt of
         ]
     MakeStep -> interpret model
     RandomDirection idx -> [Model (move $ direction .~ [DirUp, DirDown, DirLeft, DirRight] !! idx $ model)]
+    UpdateEnteredCharacter input ->
+        let x = model ^. posX
+            y = model ^. posY
+            newX = shiftRight x
+            c =
+                case T.uncons input of
+                    Just (character, _) -> character
+                    Nothing -> placeholderChar              
+            cellKey = "cell_" <> showt newX <> "_" <> showt y <> "_key"
+         in [ Model
+                ( playfield %~ Map.insert (x, y) c $
+                    posX %~ shiftRight $
+                        instruction .~ T.empty $
+                            model
+                ),
+              SetFocusOnKey (WidgetKey cellKey)
+            ]
+    TMP -> []

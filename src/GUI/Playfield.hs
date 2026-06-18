@@ -10,11 +10,12 @@ Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
 
 The playifield is an 80x25 grid of individual cells, each holding one instruction of the program.
 -}
-module GUI.Playfield (buildPlayfield) where
+module GUI.Playfield (playfieldUI) where
 
 import Control.Lens
 import qualified Data.Text as T
 import Monomer
+import TextShow
 import Types
 
 cellWidth :: Int
@@ -26,10 +27,10 @@ cellHeight = 15
 -- | TODO
 --
 -- TODO details
-buildPlayfield ::
+playfieldUI ::
     AppModel ->
     WidgetNode AppModel AppEvent
-buildPlayfield model =
+playfieldUI model =
     box (vgrid rows)
         `styleBasic` [ width $ fromIntegral (playfieldWidth * cellWidth),
                        height $ fromIntegral (playfieldHeight * cellHeight),
@@ -57,11 +58,17 @@ buildCell x y model =
     where
         c = getCell x y model
         cellText =
-            label (T.singleton c)
-                `styleBasic` [ textColor black,
-                               textSize 12,
-                               textCenter
-                             ]
+            if x == (model ^. posX) && y == (model ^. posY) && (model ^. mode) == Edit
+                then
+                    textField_ instruction [onChange UpdateEnteredCharacter]
+                        `styleBasic` [textSize 4]
+                        `nodeKey` ("cell_" <> showt x <> "_" <> showt y <> "_key")
+                else
+                    label (T.singleton c)
+                        `styleBasic` [ textColor black,
+                                       textSize 12,
+                                       textCenter
+                                     ]
 
 -- | TODO
 --

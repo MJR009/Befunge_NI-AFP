@@ -20,7 +20,7 @@ fieldWidth :: Double
 fieldWidth = 300
 
 fieldHeight :: Double
-fieldHeight = 80
+fieldHeight = 72
 
 -- | TODO
 --

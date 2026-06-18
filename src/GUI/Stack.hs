@@ -23,7 +23,7 @@ itemWidth :: Double
 itemWidth = 100
 
 itemHeight :: Double
-itemHeight = 40
+itemHeight = 20
 
 -- | TODO
 --
