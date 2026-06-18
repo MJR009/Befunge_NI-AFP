@@ -26,8 +26,7 @@ module Model
       direction,
       interpreterMode,
       originalInput,
-      originalPlayfield,
-      getCell,
+      originalPlayfield
     )
 where
 
@@ -65,7 +64,9 @@ data InterpreterMode
 --
 -- TODO details
 data AppModel = AppModel
-    { _playfield :: Map.Map (Int, Int) Char,
+    { -- | TODO
+      _playfield :: Map.Map (Int, Int) Char,
+      -- | TODO
       _posX :: Int,
       _posY :: Int,
       _programInput :: Text,
@@ -81,11 +82,3 @@ data AppModel = AppModel
     deriving (Eq, Show)
 
 makeLenses ''AppModel
-
--- | TODO
---
--- TODO details
-getCell :: Int -> Int -> AppModel -> Char
-getCell x y model = case Map.lookup (x, y) (model ^. playfield) of
-    Just c -> c
-    Nothing -> '\0'

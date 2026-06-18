@@ -13,11 +13,11 @@ TODO details
 module GUI.Controls (controlUI) where
 
 import Control.Lens
+import qualified Data.Map as Map
 import qualified Data.Text as T
 import Monomer
 import TextShow
 import Types
-import qualified Data.Map as Map
 
 -- | TODO
 --
@@ -31,12 +31,11 @@ controlUI model =
      in hstack
             [ spacer,
               label (showCurrentChar model)
-                `styleBasic` 
-                  [ width 30,
-                    bgColor darkGray,
-                    border 1 gray,
-                    textCenter
-                  ]
+                `styleBasic` [ width 30,
+                               bgColor darkGray,
+                               border 1 gray,
+                               textCenter
+                             ]
                 `nodeEnabled` False,
               spacer,
               button "Save as" TMP
@@ -90,10 +89,8 @@ showMode model =
                 else "string mode"
 
 showCurrentChar :: AppModel -> T.Text
-showCurrentChar model = 
-  let 
-    x = model ^. posX
-    y = model ^. posY
-    c = Map.findWithDefault ' ' (x, y) (model ^. playfield)
-  in
-    T.singleton c
+showCurrentChar model =
+    let x = model ^. posX
+        y = model ^. posY
+        c = Map.findWithDefault ' ' (x, y) (model ^. playfield)
+     in T.singleton c

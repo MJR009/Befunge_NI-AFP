@@ -17,6 +17,7 @@ import qualified Data.Text as T
 import Monomer
 import TextShow
 import Types
+import qualified Data.Map as Map
 
 cellWidth :: Int
 cellWidth = 10
@@ -56,7 +57,7 @@ buildCell x y model =
                        border 0.5 darkGray
                      ]
     where
-        c = getCell x y model
+        c = Map.findWithDefault placeholderChar (x, y) (model ^. playfield)
         cellText =
             if x == (model ^. posX) && y == (model ^. posY) && (model ^. mode) == Edit
                 then

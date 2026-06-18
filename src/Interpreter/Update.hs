@@ -85,7 +85,7 @@ handleEvent _ _ model evt = case evt of
             c =
                 case T.uncons input of
                     Just (character, _) -> character
-                    Nothing -> placeholderChar              
+                    Nothing -> placeholderChar
             cellKey = "cell_" <> showt newX <> "_" <> showt y <> "_key"
          in [ Model
                 ( playfield %~ Map.insert (x, y) c $
