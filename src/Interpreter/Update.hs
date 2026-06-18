@@ -12,6 +12,7 @@ TODO details
 -}
 module Interpreter.Update (handleEvent) where
 
+import Control.Concurrent (threadDelay)
 import Control.Lens
 import qualified Data.Map as Map
 import qualified Data.Text as T
@@ -20,7 +21,6 @@ import Model
 import Monomer
 import TextShow
 import Types
-import Control.Concurrent (threadDelay)
 
 -- | Standard event handle for Monomer application
 --
@@ -89,13 +89,13 @@ handleEvent _ _ model evt = case evt of
                                     isTimerRunning .~ True $
                                         model
             ),
-          Producer runTimerProducer
+          Producer (runTimerProducer (model ^. intervalSetting))
         ]
     MakeStep ->
         interpret model
     RunModeTimerStep ->
         if model ^. isTimerRunning
-            then interpret model ++ [Producer runTimerProducer]
+            then interpret model ++ [Producer (runTimerProducer (model ^. intervalSetting))]
             else []
     RandomDirection idx -> [Model (move $ direction .~ [DirUp, DirDown, DirLeft, DirRight] !! idx $ model)]
     UpdateEnteredCharacter input ->
@@ -117,13 +117,16 @@ handleEvent _ _ model evt = case evt of
             ]
     TMP -> []
 
-halfSecond :: Int
-halfSecond = 500000
+uSecInSecond :: Double
+uSecInSecond = 1e6
 
 -- | TODO
 --
 -- TODO details
-runTimerProducer :: (AppEvent -> IO ()) -> IO ()
-runTimerProducer sendMsg = do
-    threadDelay halfSecond
+runTimerProducer :: Double -> (AppEvent -> IO ()) -> IO ()
+runTimerProducer interval sendMsg = do
+    threadDelay $ Prelude.round (correctedInterval * uSecInSecond)
     sendMsg RunModeTimerStep
+        where
+            correctedInterval =
+                if interval < 0.01 then 0.01 else interval

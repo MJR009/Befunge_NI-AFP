@@ -53,13 +53,19 @@ controlUI model =
                 `nodeEnabled` (model ^. mode /= Step && model ^. mode /= Run),
               button "STEP" MakeStep
                 `nodeEnabled` (model ^. mode == Step)
-                `styleBasic` [textSize 10],
+                `styleBasic` [textSize 10, textCenter],
               spacer,
               button "Run" InterpreterRunMode
                 `nodeEnabled` (model ^. mode /= Run && model ^. mode /= Step),
               button "STOP" StopInterpretation -- same functionality
                 `nodeEnabled` (model ^. mode == Run)
                 `styleBasic` [textSize 10],
+              spacer_ [width 5],
+              numericField intervalSetting
+                `nodeEnabled` (model ^. mode /= Run && model ^. mode /= Step)
+                `styleBasic` [width 70],
+              spacer_ [width 5],
+              label "[s]" `styleBasic` [textColor gray],
               spacer,
               vstack
                 [ label

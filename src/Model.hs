@@ -28,6 +28,7 @@ module Model
       originalInput,
       originalPlayfield,
       isTimerRunning,
+      intervalSetting,
     )
 where
 
@@ -80,7 +81,8 @@ data AppModel = AppModel
       _interpreterMode :: InterpreterMode,
       _originalInput :: Text,
       _originalPlayfield :: Map.Map (Int, Int) Char,
-      _isTimerRunning :: Bool
+      _isTimerRunning :: Bool,
+      _intervalSetting :: Double
     }
     deriving (Eq, Show)
 
