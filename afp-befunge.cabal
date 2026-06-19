@@ -5,9 +5,9 @@ cabal-version: 1.12
 -- see: https://github.com/sol/hpack
 
 name:           afp-befunge
-version:        0.1.0.0
-description:    Please see the README on GitHub at <https://github.com/githubuser/afp-befunge#readme>
-homepage:       https://github.com/jaburma1/ni-afp_befunge#readme
+version:        1.0
+description:    Please see the README on GitHub at <https://github.com/jaburma1/ni-afp_befunge#readme>
+homepage:       https://github.com/jaburma1/ni-afp_befunge
 bug-reports:    https://github.com/jaburma1/ni-afp_befunge/issues
 author:         Martin Jabůrek
 maintainer:     jaburma1@fit.cvut.cz
