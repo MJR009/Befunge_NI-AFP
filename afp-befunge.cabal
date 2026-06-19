@@ -30,6 +30,7 @@ library
       GUI.Stack
       GUI.View
       Interpreter.Interpret
+      Interpreter.Timer
       Interpreter.Update
       Model
       Types

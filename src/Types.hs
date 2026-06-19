@@ -56,7 +56,9 @@ keyboardInteract =
     [ ("Up", ShiftPos MoveUp),
       ("Down", ShiftPos MoveDown),
       ("Left", ShiftPos MoveLeft),
-      ("Right", ShiftPos MoveRight)
+      ("Right", ShiftPos MoveRight),
+      ("Backspace", ShiftPos MoveLeft),
+      ("Delete", ShiftPos MoveRight)
     ]
 
 placeholderChar :: Char

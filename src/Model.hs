@@ -29,7 +29,7 @@ module Model
       originalPlayfield,
       isTimerRunning,
       intervalSetting,
-      isInteractionActive
+      isInteractionActive,
     )
 where
 

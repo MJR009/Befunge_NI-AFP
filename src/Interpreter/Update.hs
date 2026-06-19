@@ -12,16 +12,16 @@ TODO details
 -}
 module Interpreter.Update (handleEvent) where
 
-import Control.Concurrent (threadDelay)
 import Control.Lens
 import qualified Data.Map as Map
 import qualified Data.Text as T
-import Interpreter.Interpret
+import Graphics.UI.TinyFileDialogs (openFileDialog, saveFileDialog)
+import Interpreter.Interpret (interpret, move, shiftDown, shiftLeft, shiftRight, shiftUp)
+import Interpreter.Timer (runTimerProducer)
 import Model
 import Monomer
 import TextShow
 import Types
-import Graphics.UI.TinyFileDialogs (saveFileDialog, openFileDialog)
 
 -- | Standard event handle for Monomer application
 --
@@ -54,7 +54,9 @@ handleEvent _ _ model evt = case evt of
                             MoveLeft -> posX %~ shiftLeft $ model
                             MoveRight -> posX %~ shiftRight $ model
                     cellKey = "cell_" <> showt (newModel ^. posX) <> "_" <> showt (newModel ^. posY) <> "_key"
-                 in [Model newModel, SetFocusOnKey (WidgetKey cellKey)]
+                 in [ Model newModel,
+                      SetFocusOnKey (WidgetKey cellKey)
+                    ]
             else []
     StopInterpretation ->
         [ Model
@@ -116,37 +118,27 @@ handleEvent _ _ model evt = case evt of
                 ),
               SetFocusOnKey (WidgetKey cellKey)
             ]
-    SaveAsDialog -> [Task $ do
-        saveResult <- saveFileDialog "Save as" "" [] ""
-        return $ SaveFile saveResult
-        ] ++ [Model (isInteractionActive .~ False $ model)]
-    SaveFile (Just path) -> [
-        Model (isInteractionActive .~ True $ model)
+    SaveAsDialog ->
+        [ Task $ do
+            saveResult <- saveFileDialog "Save as" "" [] ""
+            return $ SaveFile saveResult
+        ]
+            ++ [Model (isInteractionActive .~ False $ model)]
+    SaveFile (Just path) ->
+        [ Model (isInteractionActive .~ True $ model)
         ] -- TODO
-    SaveFile Nothing -> [
-        Model (isInteractionActive .~ True $ model)
+    SaveFile _ ->
+        [ Model (isInteractionActive .~ True $ model)
         ] -- cancel, do nothing
-    OpenDialog -> [Task $ do
-        openResult <- openFileDialog "Open" "" [] "" False
-        return $ OpenFile openResult
-        ] ++ [Model (isInteractionActive .~ False $ model)]
-    OpenFile (Just [path]) -> [
-        Model (isInteractionActive .~ True $ model)
+    OpenDialog ->
+        [ Task $ do
+            openResult <- openFileDialog "Open" "" [] "" False
+            return $ OpenFile openResult
+        ]
+            ++ [Model (isInteractionActive .~ False $ model)]
+    OpenFile (Just [path]) ->
+        [ Model (isInteractionActive .~ True $ model)
         ] -- TODO
-    OpenFile Nothing -> [
-        Model (isInteractionActive .~ True $ model)
+    OpenFile _ ->
+        [ Model (isInteractionActive .~ True $ model)
         ] -- cancel
-
-uSecInSecond :: Double
-uSecInSecond = 1e6
-
--- | TODO
---
--- TODO details
-runTimerProducer :: Double -> (AppEvent -> IO ()) -> IO ()
-runTimerProducer interval sendMsg = do
-    threadDelay $ Prelude.round (correctedInterval * uSecInSecond)
-    sendMsg RunModeTimerStep
-    where
-        correctedInterval =
-            if interval < 0.01 then 0.01 else interval
