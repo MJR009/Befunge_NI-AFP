@@ -61,11 +61,16 @@ buildCell x y model =
         cellText =
             if x == (model ^. posX) && y == (model ^. posY) && (model ^. mode) == Edit
                 then
+                    zstack [writableField, shownCharacter]
+                else
+                    shownCharacter
+            where
+                writableField =
                     textField_ instruction [onChange UpdateEnteredCharacter]
                         `nodeEnabled` (model ^. isInteractionActive == True)
-                        `styleBasic` [textSize 4]
+                        `styleBasic` [textSize 4, bgColor transparent, border 0 transparent]
                         `nodeKey` ("cell_" <> showt x <> "_" <> showt y <> "_key")
-                else
+                shownCharacter =
                     label (T.singleton c)
                         `styleBasic` [ textColor black,
                                        textSize 12,
