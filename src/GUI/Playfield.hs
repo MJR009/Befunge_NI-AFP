@@ -60,10 +60,8 @@ buildCell x y model =
         c = Map.findWithDefault placeholderChar (x, y) (model ^. playfield)
         cellText =
             if x == (model ^. posX) && y == (model ^. posY) && (model ^. mode) == Edit
-                then
-                    zstack [writableField, shownCharacter]
-                else
-                    shownCharacter
+                then zstack [writableField, shownCharacter]
+                else shownCharacter
             where
                 writableField =
                     textField_ instruction [onChange UpdateEnteredCharacter]

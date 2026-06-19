@@ -44,6 +44,12 @@ https://github.com/fjvallarino/monomer
 Initially, this example application from the librarys author was used as a reference: <br>
 https://github.com/fjvallarino/monomer-starter
 
+For filesystem insteraction `tinyfiledialogs` were used: <br>
+https://hackage.haskell.org/package/tinyfiledialogs
+
+Other elements and utilities used in the application can be viewed in `package.yaml` under `dependencies`
+and in `stack.yaml` under `extra-deps`.
+
 ## General remarks
 
 The implementation description above may be adjusted within reasonable boundaries in clearly justified situations or extended.
