@@ -16,6 +16,7 @@ import Control.Lens
 import qualified Data.Map as Map
 import qualified Data.Text as T
 import Graphics.UI.TinyFileDialogs (openFileDialog, saveFileDialog)
+import Interpreter.Files (processFileOpen, processFileSave)
 import Interpreter.Interpret (interpret, move, shiftDown, shiftLeft, shiftRight, shiftUp)
 import Interpreter.Timer (runTimerProducer)
 import Model
@@ -36,6 +37,7 @@ handleEvent _ _ model evt = case evt of
     AppInit ->
         [ SetFocusOnKey "cell_0_0_key"
         ]
+    Nop -> [] -- trigger after file save
     SetPos x y ->
         let cellKey = "cell_" <> showt x <> "_" <> showt y <> "_key"
          in if model ^. mode == Edit && model ^. isInteractionActive == True
@@ -120,13 +122,14 @@ handleEvent _ _ model evt = case evt of
             ]
     SaveAsDialog ->
         [ Task $ do
-            saveResult <- saveFileDialog "Save as" "" [] ""
+            saveResult <- saveFileDialog "Save as" "" [] "text files"
             return $ SaveFile saveResult
         ]
             ++ [Model (isInteractionActive .~ False $ model)]
     SaveFile (Just path) ->
-        [ Model (isInteractionActive .~ True $ model)
-        ] -- TODO
+        [ Model (isInteractionActive .~ True $ model),
+          Task $ processFileSave path (model ^. playfield)
+        ]
     SaveFile _ ->
         [ Model (isInteractionActive .~ True $ model)
         ] -- cancel, do nothing
@@ -137,8 +140,12 @@ handleEvent _ _ model evt = case evt of
         ]
             ++ [Model (isInteractionActive .~ False $ model)]
     OpenFile (Just [path]) ->
-        [ Model (isInteractionActive .~ True $ model)
-        ] -- TODO
+        [ Model (isInteractionActive .~ True $ model),
+          Task $ processFileOpen path
+        ] -- force to open only one file
     OpenFile _ ->
         [ Model (isInteractionActive .~ True $ model)
         ] -- cancel
+    UpdatePlayfield pf ->
+        [ Model (playfield .~ pf $ model)
+        ]

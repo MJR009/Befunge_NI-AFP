@@ -29,6 +29,7 @@ library
       GUI.Playfield
       GUI.Stack
       GUI.View
+      Interpreter.Files
       Interpreter.Interpret
       Interpreter.Timer
       Interpreter.Update

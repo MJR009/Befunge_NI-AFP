@@ -15,6 +15,7 @@ module Model
       Direction (..),
       InterpreterMode (..),
       AppModel (..),
+      Playfield,
       playfield,
       posX,
       posY,
@@ -64,12 +65,15 @@ data InterpreterMode
     | StringMode
     deriving (Eq, Show)
 
+-- | TODO
+type Playfield = Map.Map (Int, Int) Char
+
 -- | Model desription
 --
 -- TODO details
 data AppModel = AppModel
     { -- | TODO
-      _playfield :: Map.Map (Int, Int) Char,
+      _playfield :: Playfield,
       -- | TODO
       _posX :: Int,
       _posY :: Int,
@@ -81,7 +85,7 @@ data AppModel = AppModel
       _direction :: Direction,
       _interpreterMode :: InterpreterMode,
       _originalInput :: Text,
-      _originalPlayfield :: Map.Map (Int, Int) Char,
+      _originalPlayfield :: Playfield,
       _isTimerRunning :: Bool,
       _intervalSetting :: Double,
       _isInteractionActive :: Bool

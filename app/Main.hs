@@ -46,7 +46,7 @@ main = startApp model handleEvent buildUI config
 initialModel :: AppModel
 initialModel = AppModel emptyPlayfield 0 0 "" "" [] "" Edit DirRight NormalMode "" emptyPlayfield False 0.5 True
 
-emptyPlayfield :: Map.Map (Int, Int) Char
+emptyPlayfield :: Playfield
 emptyPlayfield =
     Map.fromList
         [ ((x, y), placeholderChar) | x <- [0 .. (playfieldWidth - 1)], y <- [0 .. (playfieldHeight - 1)]

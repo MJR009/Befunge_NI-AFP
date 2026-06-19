@@ -191,7 +191,7 @@ getCharacter input stack =
      in (T.tail input, (ord c) : stack)
 
 -- | TODO
-readPlayfield :: Map.Map (Int, Int) Char -> [Int] -> [Int]
+readPlayfield :: Playfield -> [Int] -> [Int]
 readPlayfield pf [] = [ord $ Map.findWithDefault '\0' (0, 0) pf]
 readPlayfield pf [y] =
     if y > (playfieldHeight - 1) || y < 0
@@ -203,7 +203,7 @@ readPlayfield pf (y : x : xs) =
         else (ord $ Map.findWithDefault '\0' (x, y) pf) : xs
 
 -- | TODO
-updatePlayfield :: Map.Map (Int, Int) Char -> [Int] -> (Map.Map (Int, Int) Char, [Int])
+updatePlayfield :: Playfield -> [Int] -> (Playfield, [Int])
 updatePlayfield pf [] = (Map.insert (0, 0) '\0' pf, [])
 updatePlayfield pf [y] =
     if y > (playfieldHeight - 1) || y < 0

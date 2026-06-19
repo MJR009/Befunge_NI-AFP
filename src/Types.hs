@@ -25,6 +25,7 @@ import Model
 -- | Events used to pass messages between GUI and the interpreter
 data AppEvent
     = AppInit
+    | Nop
     | SetPos Int Int
     | ShiftPos MoveDirection
     | StopInterpretation
@@ -38,6 +39,7 @@ data AppEvent
     | SaveFile (Maybe Text)
     | OpenDialog
     | OpenFile (Maybe [Text])
+    | UpdatePlayfield Playfield
     deriving (Eq, Show)
 
 -- | TODO
@@ -58,7 +60,8 @@ keyboardInteract =
       ("Left", ShiftPos MoveLeft),
       ("Right", ShiftPos MoveRight),
       ("Backspace", ShiftPos MoveLeft),
-      ("Delete", ShiftPos MoveRight)
+      ("Delete", ShiftPos MoveRight),
+      ("Enter", ShiftPos MoveDown)
     ]
 
 placeholderChar :: Char

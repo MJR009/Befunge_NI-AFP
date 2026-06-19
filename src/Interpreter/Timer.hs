@@ -23,7 +23,7 @@ uSecInSecond = 1e6
 -- TODO details
 runTimerProducer :: Double -> (AppEvent -> IO ()) -> IO ()
 runTimerProducer interval sendMsg = do
-    threadDelay $ Prelude.round (correctedInterval * uSecInSecond)
+    threadDelay $ round (correctedInterval * uSecInSecond)
     sendMsg RunModeTimerStep
     where
         correctedInterval =
