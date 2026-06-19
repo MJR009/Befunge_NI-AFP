@@ -6,7 +6,7 @@ cabal-version: 1.12
 
 name:           afp-befunge
 version:        1.0
-description:    Please see the README on GitHub at <https://github.com/githubuser/afp-befunge#readme>
+description:    Please see the README on GitLab at <https://gitlab.fit.cvut.cz/jaburma1/ni-afp_befunge#readme>
 homepage:       https://github.com/jaburma1/ni-afp_befunge#readme
 bug-reports:    https://github.com/jaburma1/ni-afp_befunge/issues
 author:         Martin Jabůrek

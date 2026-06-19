@@ -43,9 +43,11 @@ main = startApp model handleEvent buildUI config
             ]
         model = initialModel
 
+-- | The form of the model upon application start. For meaing of each argument, refer to the AppModel.
 initialModel :: AppModel
 initialModel = AppModel emptyPlayfield 0 0 "" "" [] "" Edit DirRight NormalMode "" emptyPlayfield False 0.5 True
 
+-- | Initial playfield.
 emptyPlayfield :: Playfield
 emptyPlayfield =
     Map.fromList
