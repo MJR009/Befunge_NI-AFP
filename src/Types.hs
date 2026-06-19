@@ -28,6 +28,7 @@ data AppEvent
     | Nop
     | SetPos Int Int
     | ShiftPos MoveDirection
+    | ShiftAndErase MoveDirection
     | StopInterpretation
     | InterpreterStepMode
     | InterpreterRunMode
@@ -59,8 +60,8 @@ keyboardInteract =
       ("Down", ShiftPos MoveDown),
       ("Left", ShiftPos MoveLeft),
       ("Right", ShiftPos MoveRight),
-      ("Backspace", ShiftPos MoveLeft),
-      ("Delete", ShiftPos MoveRight),
+      ("Backspace", ShiftAndErase MoveLeft),
+      ("Delete", ShiftAndErase MoveRight),
       ("Enter", ShiftPos MoveDown)
     ]
 

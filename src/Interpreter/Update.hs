@@ -60,6 +60,25 @@ handleEvent _ _ model evt = case evt of
                       SetFocusOnKey (WidgetKey cellKey)
                     ]
             else []
+    ShiftAndErase d ->
+        if model ^. mode == Edit && model ^. isInteractionActive == True
+            then
+                let oldX = model ^. posX
+                    oldY = model ^. posY
+                    newModel =
+                        playfield %~ Map.insert (oldX, oldY) placeholderChar
+                            $ ( case d of
+                                    MoveUp -> posY %~ shiftUp
+                                    MoveDown -> posY %~ shiftDown
+                                    MoveLeft -> posX %~ shiftLeft
+                                    MoveRight -> posX %~ shiftRight
+                              )
+                            $ model
+                    cellKey = "cell_" <> showt (newModel ^. posX) <> "_" <> showt (newModel ^. posY) <> "_key"
+                 in [ Model newModel,
+                      SetFocusOnKey (WidgetKey cellKey)
+                    ]
+            else []
     StopInterpretation ->
         [ Model
             ( mode .~ Edit $
