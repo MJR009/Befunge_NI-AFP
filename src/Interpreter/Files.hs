@@ -17,6 +17,7 @@ import qualified Data.Text as T
 import qualified Data.Text.IO as TIO
 import Model
 import Types
+import Data.List (dropWhileEnd)
 
 -- | TODO
 --
@@ -31,8 +32,8 @@ processFileSave path pf = do
 -- TODO details
 playfieldToText :: Playfield -> T.Text
 playfieldToText pf =
-    T.unlines
-        [ T.pack
+    T.unlines $ dropWhileEnd (== T.empty) $ -- shave off empty lines
+        [ T.stripEnd $ T.pack -- shave off empty collumns
             [ Map.findWithDefault placeholderChar (x, y) pf | x <- [0 .. (playfieldWidth - 1)]
             ]
           | y <- [0 .. (playfieldHeight - 1)]
