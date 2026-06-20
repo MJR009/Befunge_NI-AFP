@@ -36,6 +36,9 @@ import Types
 asciiDigitOffest :: Int
 asciiDigitOffest = 0x30
 
+eof :: Int
+eof = -1
+
 -- | Process one instruction at the position of the program counter and advance the model.
 --
 -- The Befunge language works under a "make it work" convention. This means that
@@ -57,7 +60,7 @@ interpret model =
                 '*' -> [Model (move $ programStack %~ (stackBinaryOperation (*)) $ model)]
                 '/' -> [Model (move $ programStack %~ (stackBinaryOperationSafe div) $ model)]
                 '%' -> [Model (move $ programStack %~ (stackBinaryOperationSafe mod) $ model)]
-                '!' -> [Model (move $ programStack %~ (stackUnaryOperation (fromEnum . (== 0))) $ model)]
+                '!' -> [Model (move $ programStack %~ stackNegate $ model)]
                 '`' -> [Model (move $ programStack %~ (stackBinaryOperation ((fromEnum .) . (>))) $ model)]
                 '>' -> [Model (move $ direction .~ DirRight $ model)]
                 '<' -> [Model (move $ direction .~ DirLeft $ model)]
@@ -128,17 +131,17 @@ stackBinaryOperationSafe _ [] = [0]
 stackBinaryOperationSafe _ [a] = [a]
 stackBinaryOperationSafe oper (a : b : xs) = if a == 0 then 0 : xs else (b `oper` a) : xs
 
--- | General function to apply an unary operation to the top stack item.
-stackUnaryOperation :: (Int -> Int) -> [Int] -> [Int]
-stackUnaryOperation _ [] = [0]
-stackUnaryOperation oper (a : xs) = oper a : xs
+stackNegate :: [Int] -> [Int]
+stackNegate [] = [1]
+stackNegate (0 : xs) = 1 : xs
+stackNegate (_ : xs) = 0 : xs
 
 duplicate :: [Int] -> [Int]
-duplicate [] = [0]
+duplicate [] = [0, 0]
 duplicate (a : xs) = a : a : xs
 
 swap :: [Int] -> [Int]
-swap [] = []
+swap [] = [0, 0]
 swap [a] = [0, a]
 swap (a : b : xs) = b : a : xs
 
@@ -175,21 +178,22 @@ outputChar [] output = T.append output (showt (0 :: Int))
 outputChar (x : _) output = T.append output (T.singleton $ chr x)
 
 getInt :: T.Text -> [Int] -> (T.Text, [Int])
-getInt "" stack = ("", 0 : stack)
+getInt "" stack = ("", eof : stack)
 getInt input stack =
     case TR.decimal input of
         Right (n, remainder) -> (remainder, n : stack)
         Left _ -> (input, 0 : stack)
 
 getCharacter :: T.Text -> [Int] -> (T.Text, [Int])
-getCharacter "" stack = ("", 0 : stack)
+getCharacter "" stack = ("", eof : stack)
 getCharacter input stack =
     let c = T.head input
      in (T.tail input, (ord c) : stack)
 
 -- | Used for the 'g' instruction.
 readPlayfield :: Playfield -> [Int] -> [Int]
-readPlayfield pf [] = [ord $ Map.findWithDefault '\0' (0, 0) pf]
+readPlayfield pf [] =
+    [ord $ Map.findWithDefault '\0' (0, 0) pf]
 readPlayfield pf [y] =
     if y > (playfieldHeight - 1) || y < 0
         then [0]
@@ -201,7 +205,8 @@ readPlayfield pf (y : x : xs) =
 
 -- | Used for the 'p' self modification instruction.
 updatePlayfield :: Playfield -> [Int] -> (Playfield, [Int])
-updatePlayfield pf [] = (Map.insert (0, 0) '\0' pf, [])
+updatePlayfield pf [] =
+    (Map.insert (0, 0) '\0' pf, [])
 updatePlayfield pf [y] =
     if y > (playfieldHeight - 1) || y < 0
         then (pf, [])
