@@ -4,12 +4,13 @@
 
 {- |
 Module: src/Interpreter/Interpret.hs
-Description: The actual instruction interpreteation functionality
+Description: The actual instruction interpreteation functionality.
 Copyright: (c) 2026 Martin Jabůrek
 License: MIT
 Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
 
-TODO details
+Each instruction modifies the model in some way. Possible instructions
+are patter matched.
 -}
 module Interpreter.Interpret
     ( interpret,
@@ -35,11 +36,12 @@ import Types
 asciiDigitOffest :: Int
 asciiDigitOffest = 0x30
 
--- | TODO
+-- | Process one instruction at the position of the program counter and advance the model.
 --
--- TODO details
---
--- TODO "make it work" way of programming, empty stack -> result is 0, /0 -> skip, missing output -> do 0, ...
+-- The Befunge language works under a "make it work" convention. This means that
+-- unless explicitly terminated, the program should not fail. When there is a value
+-- missing, it it typically replaced by 0. This includes missing stack values,
+-- division by 0, etc.
 interpret ::
     AppModel ->
     [AppEventResponse AppModel AppEvent]
@@ -61,7 +63,7 @@ interpret model =
                 '<' -> [Model (move $ direction .~ DirLeft $ model)]
                 '^' -> [Model (move $ direction .~ DirUp $ model)]
                 'v' -> [Model (move $ direction .~ DirDown $ model)]
-                '?' -> [Task $ RandomDirection <$> randomRIO (0, 3)]
+                '?' -> [Task $ RandomDirection <$> randomRIO (0, 3)] -- randomness is generated via a task, as it is not pure
                 '_' -> [Model (move $ programStack %~ (drop 1) $ direction .~ horizontalIf (model ^. programStack) $ model)]
                 '|' -> [Model (move $ programStack %~ (drop 1) $ direction .~ verticalIf (model ^. programStack) $ model)]
                 '\"' -> [Model (move $ interpreterMode %~ flipMode $ model)]
@@ -82,6 +84,7 @@ interpret model =
                     let (newInput, newStack) = getCharacter (model ^. programInput) (model ^. programStack)
                      in [Model (move $ programInput .~ newInput $ programStack .~ newStack $ model)]
                 '@' ->
+                    -- functionally equivalent to switching to "edit" mode
                     [ Model
                         ( mode .~ Edit $
                             interpreterMode .~ NormalMode $
@@ -96,16 +99,14 @@ interpret model =
                 ((`elem` ['0' .. '9']) -> True) -> [Model (move $ programStack %~ ((ord inst - asciiDigitOffest) :) $ model)]
                 _ -> [Model (move $ model)]
 
--- | TODO
---
--- TODO details
+-- | Method for interpretation when string mode is active.
 stringMode :: AppModel -> Char -> [AppEventResponse AppModel AppEvent]
 stringMode model c =
     if c == '\"'
         then [Model (move $ interpreterMode %~ flipMode $ model)]
         else [Model (move $ programStack %~ ((ord c) :) $ model)]
 
--- | TODO
+-- | Advance the control flow by one step according to the current direction.
 move :: AppModel -> AppModel
 move model =
     let dir = model ^. direction
@@ -115,18 +116,19 @@ move model =
             DirLeft -> posX %~ shiftLeft $ model
             DirRight -> posX %~ shiftRight $ model
 
--- | TODO
+-- | General function to apply a binary operation to the top two stack items.
 stackBinaryOperation :: (Int -> Int -> Int) -> [Int] -> [Int]
 stackBinaryOperation _ [] = [0] -- 0 <> 0
 stackBinaryOperation _ [a] = [a] -- x <> 0
 stackBinaryOperation oper (a : b : xs) = (b `oper` a) : xs
 
--- | TODO
+-- | Similar to stackBinaryOperation, but checks for second argument being 0 in case of 0 division.
 stackBinaryOperationSafe :: (Int -> Int -> Int) -> [Int] -> [Int]
 stackBinaryOperationSafe _ [] = [0]
 stackBinaryOperationSafe _ [a] = [a]
 stackBinaryOperationSafe oper (a : b : xs) = if a == 0 then 0 : xs else (b `oper` a) : xs
 
+-- | General function to apply an unary operation to the top stack item.
 stackUnaryOperation :: (Int -> Int) -> [Int] -> [Int]
 stackUnaryOperation _ [] = [0]
 stackUnaryOperation oper (a : xs) = oper a : xs
@@ -140,7 +142,7 @@ swap [] = []
 swap [a] = [0, a]
 swap (a : b : xs) = b : a : xs
 
--- | TODO
+-- | Change program counter direction according to the top stack value horizontally.
 horizontalIf :: [Int] -> Direction
 horizontalIf stack =
     if length stack == 0
@@ -150,7 +152,7 @@ horizontalIf stack =
                 then DirRight
                 else DirLeft
 
--- | TODO
+-- | Change program counter direction according to the top stack value vertically.
 verticalIf :: [Int] -> Direction
 verticalIf stack =
     if length stack == 0
@@ -160,22 +162,18 @@ verticalIf stack =
                 then DirDown
                 else DirUp
 
--- | TODO
 flipMode :: InterpreterMode -> InterpreterMode
 flipMode NormalMode = StringMode
 flipMode StringMode = NormalMode
 
--- | TODO
 outputInt :: [Int] -> T.Text -> T.Text
 outputInt [] output = T.append output (showt (0 :: Int))
 outputInt (x : _) output = T.append output (showt x)
 
--- | TODO
 outputChar :: [Int] -> T.Text -> T.Text
 outputChar [] output = T.append output (showt (0 :: Int))
 outputChar (x : _) output = T.append output (T.singleton $ chr x)
 
--- | TODO
 getInt :: T.Text -> [Int] -> (T.Text, [Int])
 getInt "" stack = ("", 0 : stack)
 getInt input stack =
@@ -183,14 +181,13 @@ getInt input stack =
         Right (n, remainder) -> (remainder, n : stack)
         Left _ -> (input, 0 : stack)
 
--- | TODO
 getCharacter :: T.Text -> [Int] -> (T.Text, [Int])
 getCharacter "" stack = ("", 0 : stack)
 getCharacter input stack =
     let c = T.head input
      in (T.tail input, (ord c) : stack)
 
--- | TODO
+-- | Used for the 'g' instruction.
 readPlayfield :: Playfield -> [Int] -> [Int]
 readPlayfield pf [] = [ord $ Map.findWithDefault '\0' (0, 0) pf]
 readPlayfield pf [y] =
@@ -202,7 +199,7 @@ readPlayfield pf (y : x : xs) =
         then 0 : xs
         else (ord $ Map.findWithDefault '\0' (x, y) pf) : xs
 
--- | TODO
+-- | Used for the 'p' self modification instruction.
 updatePlayfield :: Playfield -> [Int] -> (Playfield, [Int])
 updatePlayfield pf [] = (Map.insert (0, 0) '\0' pf, [])
 updatePlayfield pf [y] =

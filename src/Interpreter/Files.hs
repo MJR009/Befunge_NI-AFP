@@ -3,12 +3,13 @@
 
 {- |
 Module: src/Interpreter/Files.hs
-Description: TODO
+Description: File system interaction for saving and opening files.
 Copyright: (c) 2026 Martin Jabůrek
 License: MIT
 Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
 
-TODO details
+To get the file path, tinyfiledialogs were used for better usability.
+The actual processing is then done manually fromthe path.
 -}
 module Interpreter.Files (processFileSave, processFileOpen) where
 
@@ -19,49 +20,43 @@ import qualified Data.Text.IO as TIO
 import Model
 import Types
 
--- | TODO
---
--- TODO details
+-- | Write into the selected file.
 processFileSave :: T.Text -> Playfield -> IO AppEvent
 processFileSave path pf = do
     TIO.writeFile (T.unpack path) $ playfieldToText pf
-    return $ Nop
+    return $ Nop -- writing triggers no application action, the file was already written
 
--- | TODO
+-- | Transform the playfield map representation to textual file.
 --
--- TODO details
+-- To create a sensical output, unnecessary empty parts are shaved off.
 playfieldToText :: Playfield -> T.Text
 playfieldToText pf =
     T.unlines $
         dropWhileEnd (== T.empty) $ -- shave off empty lines
-            [ T.stripEnd $
-                T.pack -- shave off empty collumns
+            [ T.stripEnd $ -- shave off empty columns
+                T.pack
                     [ Map.findWithDefault placeholderChar (x, y) pf | x <- [0 .. (playfieldWidth - 1)]
                     ]
               | y <- [0 .. (playfieldHeight - 1)]
             ]
 
--- | TODO
---
--- TODO details
+-- | Open selected file and load the playfield from it.
 processFileOpen :: T.Text -> IO AppEvent
 processFileOpen path = do
     fileContents <- TIO.readFile $ T.unpack path
     let newPf = textToPlayfield fileContents
     return $ UpdatePlayfield newPf
 
--- | TODO
---
--- TODO details
+-- | Transform textual lattice representation into a playfield map.
 textToPlayfield :: T.Text -> Playfield
 textToPlayfield fileContents =
     Map.fromList
         [ ((x, y), (((textToCharGrid fileContents) !! y) !! x)) | x <- [0 .. (playfieldWidth - 1)], y <- [0 .. (playfieldHeight - 1)]
         ]
 
--- | TODO
+-- | Align the loaded file to the playfield dimensions.
 --
--- This guarantees correct dimensions, making the Playfield creation easy, allowing the usage of (!!)
+-- This guarantees correct dimensions, making the Playfield creation easy, allowing the usage of (!!).
 textToCharGrid :: T.Text -> [String]
 textToCharGrid fileContents =
     gridHead ++ gridRemainingRows

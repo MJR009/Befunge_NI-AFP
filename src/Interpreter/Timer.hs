@@ -3,12 +3,10 @@
 
 {- |
 Module: src/Interpreter/Timer.hs
-Description: TODO
+Description: Timer triggered action for stepping in regular interpretation.
 Copyright: (c) 2026 Martin Jabůrek
 License: MIT
 Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
-
-TODO details
 -}
 module Interpreter.Timer (runTimerProducer) where
 
@@ -18,9 +16,7 @@ import Types
 uSecInSecond :: Double
 uSecInSecond = 1e6
 
--- | TODO
---
--- TODO details
+-- | Generate an event after a given delay.
 runTimerProducer :: Double -> (AppEvent -> IO ()) -> IO ()
 runTimerProducer interval sendMsg = do
     threadDelay $ round (correctedInterval * uSecInSecond)
