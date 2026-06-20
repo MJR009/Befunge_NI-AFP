@@ -174,13 +174,13 @@ outputInt [] output = T.append output (showt (0 :: Int))
 outputInt (x : _) output = T.append output (showt x)
 
 outputChar :: [Int] -> T.Text -> T.Text
-outputChar [] output = T.append output (showt (0 :: Int))
+outputChar [] output = T.append output "\0"
 outputChar (x : _) output = T.append output (T.singleton $ chr x)
 
 getInt :: T.Text -> [Int] -> (T.Text, [Int])
 getInt "" stack = ("", eof : stack)
 getInt input stack =
-    case TR.decimal input of
+    case TR.signed TR.decimal input of
         Right (n, remainder) -> (remainder, n : stack)
         Left _ -> (input, 0 : stack)
 

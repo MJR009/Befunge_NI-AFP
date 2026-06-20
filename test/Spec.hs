@@ -18,5 +18,5 @@ main = hspec specs
 specs :: Spec
 specs = do
     describe "General" GeneralSpec.spec
-    describe "Interpreter" InterpreterSpec.spec
     describe "Files" FilesSpec.spec
+    describe "Interpreter" InterpreterSpec.spec

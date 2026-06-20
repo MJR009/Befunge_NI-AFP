@@ -16,12 +16,12 @@ For examples, refer to the TODO
 -}
 module Main (main) where
 
+import qualified Data.Text as T
 import GUI.View (buildUI)
 import Interpreter.Update (handleEvent)
 import Model
 import Monomer
 import Types
-import qualified Data.Text as T;
 
 -- | Original application entry point
 --
