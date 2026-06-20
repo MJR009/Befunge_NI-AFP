@@ -3,7 +3,7 @@
 
 {- |
 Module: src/GUI/Playfield.hs
-Description: The view of the Befunge playfield grid
+Description: The view of the Befunge playfield grid.
 Copyright: (c) 2026 Martin Jabůrek
 License: MIT
 Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
@@ -25,25 +25,28 @@ cellWidth = 10
 cellHeight :: Int
 cellHeight = 15
 
--- | TODO
+-- | Visual element representing the program prlayfield
 --
--- TODO details
+-- The playfield consists of a lattice of indivually rendered cells. Each cell has
+-- its own interaction, thus needs to be separate.
 playfieldUI ::
     AppModel ->
     WidgetNode AppModel AppEvent
 playfieldUI model =
-    box (vgrid rows)
+    box rows
         `styleBasic` [ width $ fromIntegral (playfieldWidth * cellWidth),
                        height $ fromIntegral (playfieldHeight * cellHeight),
                        border 1.5 black
                      ]
     where
-        rows = map row [0 .. (playfieldHeight - 1)]
+        rows = vgrid $ map row [0 .. (playfieldHeight - 1)]
         row y = hgrid [buildCell x y model | x <- [0 .. (playfieldWidth - 1)]]
 
--- | TODO
+-- | Individual cell visualization logic.
 --
--- TODO details
+-- Normally cell only renders its containing character. When being selected
+-- it also gets an invisible interactive textfield, which will update the
+-- character under it and move the program counter to the right.
 buildCell ::
     Int ->
     Int ->
@@ -57,16 +60,18 @@ buildCell x y model =
                        border 0.5 darkGray
                      ]
     where
-        c = Map.findWithDefault placeholderChar (x, y) (model ^. playfield)
         cellText =
             if x == (model ^. posX) && y == (model ^. posY) && (model ^. mode) == Edit
-                then zstack [writableField, shownCharacter]
-                else shownCharacter
+                then zstack [writableField, shownCharacter] -- selected cell
+                else shownCharacter -- all other cells
             where
+                c = Map.findWithDefault placeholderChar (x, y) (model ^. playfield)
                 writableField =
                     textField_ instruction [onChange UpdateEnteredCharacter]
                         `nodeEnabled` (model ^. isInteractionActive == True)
+                        -- The actual text field is made invisable as it is denoted by the colors.
                         `styleBasic` [textSize 4, bgColor transparent, border 0 transparent]
+                        -- To allow automatic focus changes, each cell gets a generated key ID on the fly.
                         `nodeKey` ("cell_" <> showt x <> "_" <> showt y <> "_key")
                 shownCharacter =
                     label (T.singleton c)
@@ -75,9 +80,7 @@ buildCell x y model =
                                        textCenter
                                      ]
 
--- | TODO
---
--- TODO details
+-- | To differentiate the selected cell, it and its lateral neighbour are color coded.
 cellColor :: Int -> Int -> AppModel -> Color
 cellColor x y model =
     if (x == model ^. posX) && (y == model ^. posY)

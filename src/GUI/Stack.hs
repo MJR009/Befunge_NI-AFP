@@ -3,12 +3,10 @@
 
 {- |
 Module: src/GUI/Stack.hs
-Description: Visualization for program stack
+Description: Visualization for program stack.
 Copyright: (c) 2026 Martin Jabůrek
 License: MIT
 Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
-
-TODO details
 -}
 module GUI.Stack (stackUI) where
 
@@ -25,9 +23,7 @@ itemWidth = 100
 itemHeight :: Double
 itemHeight = 20
 
--- | TODO
---
--- TODO details
+-- | The main element for stack visualization.
 stackUI ::
     AppModel ->
     WidgetNode AppModel AppEvent
@@ -38,9 +34,10 @@ stackUI model =
           stackContents model
         ]
 
--- | TODO
+-- | Definition of the visual representation of the array of items in the stack.
 --
--- TODO details
+-- The stack is terminated by a "top" indicator. When it becomes to long for the
+-- screen to hold, it becomes scrollable.
 stackContents ::
     AppModel ->
     WidgetNode AppModel AppEvent
@@ -48,14 +45,15 @@ stackContents model =
     scroll $
         hstack $
             ( if (model ^. programStack) /= []
-                then Prelude.map stackItem (reverse $ model ^. programStack)
+                then map stackItem (reverse $ model ^. programStack)
                 else []
             )
                 ++ [emptyStackIndicator]
 
--- | TODO
+-- | Visualization logic for a single stack item.
 --
--- TODO details
+-- Normally the values are represented numerically. If an ASCII chracter is loaded
+-- it also gets an indication what character it actually is beside the numeric value.
 stackItem :: Int -> WidgetNode AppModel AppEvent
 stackItem c =
     label labelText

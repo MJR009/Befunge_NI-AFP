@@ -3,12 +3,13 @@
 
 {- |
 Module: src/GUI/View.hs
-Description: User interface logic
+Description: User interface logic.
 Copyright: (c) 2026 Martin Jabůrek
 License: MIT
 Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
 
-TODO details
+The buildUI function follows the standard format used in Monomer.
+This function also resolves special keyboard interaction (arrow keys, etc.)
 -}
 module GUI.View (buildUI) where
 
@@ -19,9 +20,11 @@ import GUI.Stack (stackUI)
 import Monomer
 import Types
 
--- | Standard interface builder for a Monomer application
+-- | Standard interface builder for a Monomer application.
 --
--- TODO details
+-- The user interface consists of vertically arranged elements defined in
+-- separate files, together constituting all the applicationn functionality in
+-- a single window.
 buildUI ::
     WidgetEnv AppModel AppEvent ->
     AppModel ->
@@ -40,4 +43,5 @@ buildUI _ model = widgetTree
                   spacer
                 ]
                 `styleBasic` [padding 10]
+        -- keyboard interaction is caught in here
         widgetTree = keystroke keyboardInteract windowLayout
