@@ -75,6 +75,8 @@ test-suite afp-befunge-test
   main-is: Spec.hs
   other-modules:
       Tests.FilesSpec
+      Tests.GeneralSpec
+      Tests.InterpreterSpec
       Paths_afp_befunge
   hs-source-dirs:
       test

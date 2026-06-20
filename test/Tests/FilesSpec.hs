@@ -1,6 +1,6 @@
 {- |
 Module: test/Tests/FilesSpec.hs
-Description: Top level file for file interaction unit tests.
+Description: File interaction unit tests.
 Copyright: (c) 2026 Martin Jabůrek
 License: MIT
 Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
@@ -56,10 +56,6 @@ cornerPFtext =
 
 spec :: Spec
 spec = do
-    describe "Initial playfield" $ do
-        -- emptyPlayfield
-        it "has the correct size" $ do
-            Map.size emptyPlayfield `shouldBe` 2000
     describe "File interaction" $ do
         -- playfieldToText
         it "transforms to text representation correctly" $ do
@@ -92,7 +88,7 @@ spec = do
             (length $ concat (textToCharGrid (T.unlines $ map T.pack $ replicate 100 (replicate 100 '@'))))
                 `shouldBe` 2000
         -- textToPlayfield
-        it "load sa playfield from text correctly" $ do
+        it "loads a playfield from text correctly" $ do
             textToPlayfield T.empty
                 `shouldBe` emptyPlayfield
             textToPlayfield fullPFText

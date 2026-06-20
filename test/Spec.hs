@@ -9,10 +9,14 @@ module Main (main) where
 
 import Test.Hspec
 import qualified Tests.FilesSpec as FilesSpec
+import qualified Tests.GeneralSpec as GeneralSpec
+import qualified Tests.InterpreterSpec as InterpreterSpec
 
 main :: IO ()
 main = hspec specs
 
 specs :: Spec
 specs = do
+    describe "General" GeneralSpec.spec
+    describe "Interpreter" InterpreterSpec.spec
     describe "Files" FilesSpec.spec

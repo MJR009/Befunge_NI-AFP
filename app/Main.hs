@@ -21,6 +21,7 @@ import Interpreter.Update (handleEvent)
 import Model
 import Monomer
 import Types
+import qualified Data.Text as T;
 
 -- | Original application entry point
 --
@@ -44,4 +45,4 @@ main = startApp model handleEvent buildUI config
 
 -- | The form of the model upon application start. For meaing of each argument, refer to the AppModel.
 initialModel :: AppModel
-initialModel = AppModel emptyPlayfield 0 0 "" "" [] "" Edit DirRight NormalMode "" emptyPlayfield False 0.5 True
+initialModel = AppModel emptyPlayfield 0 0 T.empty T.empty [] T.empty Edit DirRight NormalMode T.empty emptyPlayfield False 0.5 True
