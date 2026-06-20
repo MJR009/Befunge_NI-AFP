@@ -8,7 +8,7 @@ Copyright: (c) 2026 Martin Jabůrek
 License: MIT
 Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
 
-TODO details
+Most of the application interaction is done via button inputs in this bar.
 -}
 module GUI.Controls (controlUI) where
 
@@ -19,9 +19,7 @@ import Monomer
 import TextShow
 import Types
 
--- | TODO
---
--- TODO details
+-- | Interactive elements of the application control bar.
 controlUI ::
     AppModel ->
     WidgetNode AppModel AppEvent
@@ -30,6 +28,7 @@ controlUI model =
         labelTextSize = 11
      in hstack
             [ spacer,
+              -- zoom on the currently selected cell
               label (showCurrentChar model)
                 `styleBasic` [ width 30,
                                bgColor darkGray,
@@ -38,6 +37,7 @@ controlUI model =
                              ]
                 `nodeEnabled` False,
               spacer,
+              -- file system interaction
               button "Save as" SaveAsDialog
                 `styleBasic` [textSize 10]
                 `nodeEnabled` (model ^. mode == Edit && model ^. isInteractionActive == True),
@@ -46,6 +46,7 @@ controlUI model =
                 `styleBasic` [textSize 10, height 5]
                 `nodeEnabled` (model ^. mode == Edit && model ^. isInteractionActive == True),
               spacer_ [width 65],
+              -- program run mode triggers
               button "Edit" StopInterpretation
                 `nodeEnabled` (model ^. mode /= Edit && model ^. mode /= Run && model ^. isInteractionActive == True),
               spacer,
@@ -61,12 +62,14 @@ controlUI model =
                 `styleBasic` [textSize 10]
                 `nodeEnabled` (model ^. mode == Run && model ^. isInteractionActive == True),
               spacer_ [width 5],
+              -- interval length setting
               numericField intervalSetting
                 `styleBasic` [width 70]
                 `nodeEnabled` (model ^. mode /= Run && model ^. mode /= Step && model ^. isInteractionActive == True),
               spacer_ [width 5],
               label "[s]" `styleBasic` [textColor gray],
               spacer_ [width 5],
+              -- runtime information section
               vstack
                 [ label
                     (" Program counter: " <> showt coordinates)
