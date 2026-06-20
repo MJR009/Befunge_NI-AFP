@@ -11,7 +11,14 @@ Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
 To get the file path, tinyfiledialogs were used for better usability.
 The actual processing is then done manually fromthe path.
 -}
-module Interpreter.Files (processFileSave, processFileOpen) where
+module Interpreter.Files
+    ( processFileSave,
+      processFileOpen,
+      playfieldToText,
+      textToPlayfield,
+      textToCharGrid,
+    )
+where
 
 import Data.List (dropWhileEnd)
 import qualified Data.Map as Map

@@ -8,12 +8,11 @@ Maintainer: Martin Jabůrek, jaburma1@fit.cvut.cz
 module Main (main) where
 
 import Test.Hspec
+import qualified Tests.FilesSpec as FilesSpec
 
 main :: IO ()
-main = hspec spec
+main = hspec specs
 
-spec :: Spec
-spec = do
-    describe "TODO" $ do
-        it "todo" $ do
-            not False `shouldBe` True
+specs :: Spec
+specs = do
+    describe "Files" FilesSpec.spec

@@ -16,9 +16,11 @@ module Types
       placeholderChar,
       playfieldWidth,
       playfieldHeight,
+      emptyPlayfield,
     )
 where
 
+import qualified Data.Map as Map
 import Data.Text
 import Model
 
@@ -89,3 +91,10 @@ playfieldWidth = 80
 
 playfieldHeight :: Int
 playfieldHeight = 25
+
+-- | Initial playfield.
+emptyPlayfield :: Playfield
+emptyPlayfield =
+    Map.fromList
+        [ ((x, y), placeholderChar) | x <- [0 .. (playfieldWidth - 1)], y <- [0 .. (playfieldHeight - 1)]
+        ]

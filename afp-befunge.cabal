@@ -74,6 +74,7 @@ test-suite afp-befunge-test
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   other-modules:
+      Tests.FilesSpec
       Paths_afp_befunge
   hs-source-dirs:
       test

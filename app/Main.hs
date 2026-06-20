@@ -16,7 +16,6 @@ For examples, refer to the TODO
 -}
 module Main (main) where
 
-import qualified Data.Map as Map
 import GUI.View (buildUI)
 import Interpreter.Update (handleEvent)
 import Model
@@ -46,10 +45,3 @@ main = startApp model handleEvent buildUI config
 -- | The form of the model upon application start. For meaing of each argument, refer to the AppModel.
 initialModel :: AppModel
 initialModel = AppModel emptyPlayfield 0 0 "" "" [] "" Edit DirRight NormalMode "" emptyPlayfield False 0.5 True
-
--- | Initial playfield.
-emptyPlayfield :: Playfield
-emptyPlayfield =
-    Map.fromList
-        [ ((x, y), placeholderChar) | x <- [0 .. (playfieldWidth - 1)], y <- [0 .. (playfieldHeight - 1)]
-        ]
